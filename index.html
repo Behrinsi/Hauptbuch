@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16242e">
+<meta name="theme-color" content="#14232b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hauptbuch">
 <title>Hauptbuch — Persönliche Finanzübersicht</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316242e'/%3E%3Cpath d='M20 44V20h6v10h12V20h6v24h-6V35H26v9z' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%239c7b3c' stroke-width='2' opacity='.5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314232b'/%3E%3Cpath d='M20 44V20h6v10h12V20h6v24h-6V35H26v9z' fill='%234a9caf'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%239c7b3c' stroke-width='2' opacity='.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#e9edf0;--surface:#ffffff;--surface-2:#f2f6f8;--surface-3:#e7eef1;
-  --ink:#16242e;--ink-2:#3f525d;--muted:#75858f;--line:#dbe4e9;--line-2:#eef3f5;
-  --accent:#0f766e;--accent-d:#0b5a54;--accent-w:#e4f0ef;
-  --positive:#15803d;--positive-w:#e7f3ec;--warn:#b45309;--warn-w:#fbeede;
-  --danger:#b3261e;--danger-w:#fae9e7;--gold:#9c7b3c;
-  --de:#1f6feb;--ch:#d64541;
+  --bg:#ebeff1;--surface:#ffffff;--surface-2:#f3f6f7;--surface-3:#e4eaed;
+  --ink:#14232b;--ink-2:#3e4c55;--muted:#4f5e68;--line:#d3dade;--line-2:#e6ebee;
+  --accent:#00768d;--accent-d:#005a6c;--accent-w:#e6f1f4;
+  --positive:#005a6c;--positive-w:#d9ecf0;--warn:#7a5a00;--warn-w:#fcf1cf;
+  --danger:#c23b33;--danger-d:#8e2a23;--danger-w:#f8e1df;--gold:#d29e00;
+  --de:#1f6feb;--ch:#c23b33;
   --radius:14px;--radius-s:9px;
   --shadow:0 1px 2px rgba(20,38,46,.06), 0 8px 24px -16px rgba(20,38,46,.28);
   --shadow-lg:0 24px 64px -24px rgba(20,38,46,.45);
@@ -38,17 +38,17 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
 .side{background:var(--ink);color:#cdd9df;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:22px 16px 16px;border-right:1px solid #0d181f}
 .brand{display:flex;align-items:center;gap:11px;padding:0 8px 22px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:14px}
-.brand-mark{width:38px;height:38px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;background:linear-gradient(150deg,#1d3340,#16242e);border:1px solid rgba(156,123,60,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.brand-mark{width:38px;height:38px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;background:linear-gradient(150deg,#1d3340,#14232b);border:1px solid rgba(156,123,60,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .brand-mark svg{width:22px;height:22px}
 .brand-name{font-family:var(--serif);font-weight:600;font-size:1.18rem;color:#fff;letter-spacing:.01em;line-height:1.1}
 .brand-sub{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#7d919b;margin-top:2px}
 .nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
-.nav-label{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#5f747f;padding:14px 12px 6px}
+.nav-label{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:14px 12px 6px}
 .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:none;background:none;color:#c3d0d7;font-size:.93rem;font-weight:500;text-align:left;width:100%;position:relative;transition:background .14s,color .14s}
 .nav-item svg{width:19px;height:19px;flex:0 0 auto;opacity:.85}
 .nav-item:hover{background:rgba(255,255,255,.05);color:#fff}
-.nav-item.active{background:rgba(15,118,110,.18);color:#fff}
-.nav-item.active::before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.nav-item.active{background:rgba(74,156,175,.24);color:#fff}
+.nav-item.active::before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#7fbac7}
 .nav-item .badge{margin-left:auto;background:var(--warn);color:#fff;font-size:.66rem;font-weight:600;font-family:var(--mono);min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
 .side-foot{border-top:1px solid rgba(255,255,255,.07);padding-top:12px;display:flex;flex-direction:column;gap:5px}
 .side-foot button{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;border:none;background:none;color:#9fb1ba;font-size:.84rem;text-align:left;width:100%;transition:background .14s,color .14s}
@@ -82,7 +82,7 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .kpi .lbl svg{width:15px;height:15px;opacity:.7}
 .kpi .val{font-family:var(--mono);font-size:1.7rem;font-weight:600;letter-spacing:-.02em;margin-top:10px;line-height:1}
 .kpi .meta{font-size:.78rem;color:var(--muted);margin-top:8px;font-family:var(--mono)}
-.kpi.feature{grid-column:span 2;background:linear-gradient(155deg,#16242e,#1d3340);border-color:#0d181f;color:#fff}
+.kpi.feature{grid-column:span 2;background:linear-gradient(155deg,#14232b,#1d3340);border-color:#0d181f;color:#fff}
 .kpi.feature .lbl{color:#90a4ae}
 .kpi.feature .val{font-size:2.4rem;color:#fff}
 .kpi.feature .meta{color:#9fb6c0}
@@ -120,13 +120,13 @@ tr:hover .row-actions{opacity:1}
 
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--surface-3);color:var(--ink-2);white-space:nowrap}
 .tag.accent{background:var(--accent-w);color:var(--accent-d)}
-.tag.gold{background:#f4eddc;color:var(--gold)}
+.tag.gold{background:#fff;color:#3d7a5f;box-shadow:inset 0 0 0 1px #8cc7ae}
 .tag.warn{background:var(--warn-w);color:var(--warn)}
-.tag.danger{background:var(--danger-w);color:var(--danger)}
+.tag.danger{background:var(--danger-w);color:var(--danger-d)}
 .tag.pos{background:var(--positive-w);color:var(--positive)}
 .tag.muted{background:var(--surface-2);color:var(--muted)}
-.tag.de{background:#e7f0fe;color:var(--de)}
-.tag.ch{background:#fdeaea;color:var(--ch)}
+.tag.de{background:#e7f0fe;color:#1a56b8}
+.tag.ch{background:#f8e1df;color:var(--danger-d)}
 .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
 
 .radar{display:flex;flex-direction:column}
@@ -176,8 +176,8 @@ tr:hover .row-actions{opacity:1}
 .kv .v.mono{font-family:var(--mono)}
 .icard-note{font-size:.8rem;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:8px 10px;line-height:1.45}
 .icard-foot{padding:10px 12px;border-top:1px solid var(--line-2);display:flex;gap:6px;justify-content:flex-end;background:var(--surface-2)}
-.flag-line{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;padding:8px 16px;background:var(--warn-w);color:var(--warn);border-bottom:1px solid #f0dcc2}
-.flag-line.over{background:var(--danger-w);color:var(--danger);border-color:#f2cfca}
+.flag-line{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;padding:8px 16px;background:var(--warn-w);color:var(--warn);border-bottom:1px solid #f7dc8a}
+.flag-line.over{background:var(--danger-w);color:var(--danger-d);border-color:#e8a39c}
 .flag-line svg{width:15px;height:15px;flex:0 0 auto}
 
 .empty{text-align:center;padding:46px 24px;color:var(--muted)}
@@ -231,7 +231,7 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 .taskrow:hover .row-actions{opacity:1}
 
 /* Lock-Screen */
-.lockscreen{position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,#16242e,#0f1a22);display:none;align-items:center;justify-content:center;padding:24px}
+.lockscreen{position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,#14232b,#0f1a22);display:none;align-items:center;justify-content:center;padding:24px}
 .lockscreen.show{display:flex}
 .lockbox{width:100%;max-width:380px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow-lg);padding:34px 30px;text-align:center}
 .lockmark{width:60px;height:60px;border-radius:15px;background:var(--accent-w);display:grid;place-items:center;margin:0 auto 18px}
@@ -284,7 +284,7 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 .toasts{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;gap:10px;z-index:200}
 .toast{background:var(--ink);color:#fff;padding:13px 18px;border-radius:11px;box-shadow:var(--shadow-lg);font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:10px;animation:slidein .25s ease;max-width:340px}
 .toast svg{width:18px;height:18px;flex:0 0 auto}
-.toast.ok svg{color:#5fd6a0}.toast.warn svg{color:#f5b96b}
+.toast.ok svg{color:#90dbbc}.toast.warn svg{color:#f7dc8a}
 @keyframes slidein{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -382,7 +382,7 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 .ib-tags .tag .spin{margin-right:2px}
 .ib-card>.icon-btn{position:absolute;top:6px;right:6px}
 .cc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 auto;font-style:normal}
-.ib-dropov{position:fixed;inset:0;z-index:250;background:rgba(15,118,110,.12);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;pointer-events:none}
+.ib-dropov{position:fixed;inset:0;z-index:250;background:rgba(0,118,141,.12);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;pointer-events:none}
 .ib-dropov.show{display:flex}
 .ib-dropov div{background:var(--surface);padding:18px 26px;border-radius:14px;box-shadow:var(--shadow-lg);font-weight:600;color:var(--accent-d);font-size:1.02rem}
 .ib-rev{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;max-height:74vh}
@@ -433,8 +433,101 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 .guide .copy pre{flex:1;font-family:var(--mono);font-size:.76rem;background:var(--surface-2);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;white-space:pre-wrap;margin:0;user-select:all}
 .guide .tipbox{font-size:.82rem;background:var(--accent-w);color:var(--accent-d);border-radius:10px;padding:10px 12px;margin:10px 0}
 @media(max-width:820px){ .ib-capture{grid-template-columns:1fr} .ib-rev{grid-template-columns:1fr;max-height:none} .ib-prev{position:static;max-height:46vh;min-height:220px} }
+/* Status: überall gleich, immer Farbe und Wort (bzw. Zeichen im Monatsraster) */
+.tag.st-ok,.sc.st-ok{background:var(--positive-w);color:var(--positive)}
+.tag.st-open,.sc.st-open{background:var(--warn-w);color:var(--warn)}
+.tag.st-over,.sc.st-over{background:var(--danger);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav .nav-label{color:#87959d}
+.fg-row,.fg-row-3{align-items:end}
+.fg-row:has(.ib-chips,.ib-inline){align-items:start} /* Vorschläge unter dem Feld dürfen das Nachbarfeld nicht nach unten schieben */
+.st-yh-note:empty{display:none}
+.icard-top .ti .tt{font-weight:600;font-size:1.02rem;line-height:1.3;overflow-wrap:anywhere}
+.icard-top .ti .td{font-size:.82rem;color:var(--muted);margin-top:3px}
+@media(hover:none){.row-actions{opacity:1}}
+tr:focus-within .row-actions{opacity:1}
+.kv .v small{display:block;font-weight:400;font-size:.76rem;color:var(--muted)}
+.side-foot .badge{margin-left:auto;background:var(--warn);color:#fff;font-size:.7rem;font-weight:600;font-family:var(--mono);min-width:19px;height:19px;border-radius:10px;place-items:center;padding:0 5px}
+.nav-item .badge.over{background:var(--danger)}
+/* Hinweise und Sicherung */
+.safety{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;background:var(--positive-w);color:var(--ink);border-radius:var(--radius);padding:15px 18px;margin-bottom:20px;font-size:.9rem;line-height:1.5}
+.safety .sh-act{margin-top:10px}
+.safety .lnk{flex:0 0 auto;white-space:nowrap}
+.safety .lnk:hover{color:var(--accent-d)}
+.bk-state{background:var(--surface-2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.bk-msg{margin-top:12px;font-size:.87rem;line-height:1.55;color:var(--ink-2)}
+.bk-msg:empty{display:none}
+.bk-more{display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.bk-more>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bk-more .btn{border-color:var(--line);background:var(--surface)}
+.bk-more span{font-size:.8rem;color:var(--muted)}
+/* Mieteingang */
+.rent-head{flex-wrap:wrap}
+.rent-nav{display:flex;align-items:center;gap:4px}
+.rent-nav b{min-width:140px;text-align:center;font-size:.95rem}
+.rent-nav .icon-btn{border-color:var(--line);color:var(--ink-2)}
+.panel.rent .panel-body,.panel.rent{padding:0}
+.rent-sum{display:flex;gap:6px 28px;flex-wrap:wrap;padding:12px 20px;background:var(--surface-2);font-size:.86rem;color:var(--ink-2)}
+.rent-sum b{color:var(--ink);margin-left:5px}
+.rent-row{display:grid;grid-template-columns:minmax(0,1.5fr) 112px minmax(0,1.35fr) 178px;gap:8px 18px;align-items:center;padding:11px 20px;border-bottom:1px solid var(--line-2)}
+.rent-row:last-child{border-bottom:none}
+.rr-main{min-width:0;display:flex;flex-direction:column}
+.rr-main b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr-main span{font-size:.8rem;color:var(--muted)}
+.rr-main strong{color:var(--ink-2)}
+.rr-amt{text-align:right;font-weight:600;white-space:nowrap}
+.rr-st{display:flex;flex-wrap:wrap;gap:5px}
+.rr-act{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.rent-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;font-size:.86rem;color:var(--ink-2);background:var(--surface-2)}
+.rent-alt{padding:15px 20px 7px;font-size:.86rem;font-weight:600;color:var(--danger-d);border-top:1px solid var(--line)}
+.immo-bar{display:flex;gap:10px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0 14px}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .sc{width:22px;min-height:22px;font-size:.8rem;font-weight:700}
+.propgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.nk-frist{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--warn-w);color:var(--warn);border-radius:9px;padding:10px 12px;font-size:.84rem;line-height:1.45}
+.nk-frist.over{background:var(--danger-w);color:var(--danger-d)}
+.nk-frist .btn{flex:0 0 auto}
+.unit{border-top:1px solid var(--line-2);padding-top:11px;margin-top:3px}
+.u-head{display:flex;align-items:center;gap:9px;min-height:30px}
+.u-head .t-sub{margin:0}
+.u-lease{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;text-align:left;border:none;background:none;color:var(--ink-2);font-size:.85rem;padding:5px 6px;margin:0 -6px 5px;width:calc(100% + 12px);border-radius:7px}
+.u-lease:hover{background:var(--surface-2)}
+.u-lease b{color:var(--ink);font-weight:600}
+.u-lease .num{text-align:right;color:var(--ink);font-weight:600;white-space:nowrap}
+.u-lease small{display:block;font-weight:400;font-size:.74rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-bottom:9px}
+.sc{border:none;border-radius:6px;min-height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 0;background:var(--surface-3);color:var(--ink-2);font-style:normal;overflow:hidden}
+.sc b{font-weight:500;font-size:.66rem;letter-spacing:0}
+.sc i{font-style:normal;font-weight:700;font-size:.86rem;line-height:1}
+.sc.none{background:none;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--muted)}
+button.sc:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.termrow{display:grid;grid-template-columns:150px 1fr 1fr 32px;gap:8px;align-items:center;margin-bottom:8px}
+.termrow input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
+.termrow input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-w)}
+.termrow.th{font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:5px}
+.tm_first{font-size:.86rem;color:var(--ink-2);padding-left:2px}
+.rs .panel-head h3{font-size:1rem}
+.rs .panel-body{padding:0}
+.rs details{border-bottom:1px solid var(--line-2)}
+.rs details:last-child{border-bottom:none}
+.rs summary{display:flex;gap:12px;align-items:baseline;padding:11px 20px;cursor:pointer;font-size:.88rem;color:var(--ink-2)}
+.rs summary .n{flex:1;min-width:0}
+.rs summary b{color:var(--ink)}
+.rs summary .c{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.rs summary .num{font-weight:600;color:var(--ink);white-space:nowrap}
+@media(max-width:760px){
+  .rent-row{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px;gap:8px 12px}
+  .rent-sum,.rent-foot{padding:11px 14px}
+  .rent-head{padding:14px}
+  .rent-alt{padding:14px 14px 6px}
+  .termrow{grid-template-columns:118px 1fr 1fr 28px;gap:6px}
+  .termrow input{padding:9px 7px}
+  .safety{flex-direction:column;gap:8px}
+  .rs summary{padding:11px 14px;flex-wrap:wrap}
+}
 /* Offene Posten · Erstattungen · Aufgaben · Übersicht */
-.panel.op{margin-bottom:12px;border-color:#f0d9b5}
+.panel.op{margin-bottom:12px;border-color:#f7dc8a}
 .panel.op .panel-head h3{font-size:1rem}
 .op-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2)}
 .op-row:last-child{border-bottom:none}
@@ -483,7 +576,7 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 .jr-kpi .v + .v{font-size:1.02rem;margin-top:4px;color:var(--ink-2)}
 .jr-kpi .v.neg{color:var(--danger)} .jr-kpi .v.pos{color:var(--positive)} .jr-kpi .v.muted{color:var(--muted)}
 .jr-kpi .m{font-size:.76rem;color:var(--muted);margin-top:8px}
-.jr-kpi.warn{border-color:#f1d3b0;background:linear-gradient(180deg,#fffaf3,#fff)}
+.jr-kpi.warn{border-color:#f7dc8a;background:#fffdf5}
 .jr-kpi.warn .v{color:var(--warn)}
 .jr-sec{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:26px 2px 10px}
 .jr-p .panel-head{padding:13px 20px}
@@ -576,7 +669,7 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
   body.print-jr #jr_print, body.print-jr #jr_print *{visibility:visible !important}
 }
 #jr_print{font-family:var(--sans);color:#111;font-size:9pt;line-height:1.35}
-#jr_print .jp-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #16242e;padding-bottom:6pt;margin-bottom:10pt}
+#jr_print .jp-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #14232b;padding-bottom:6pt;margin-bottom:10pt}
 #jr_print .jp-k{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:#555}
 #jr_print h1{font-family:var(--serif);font-size:18pt;margin:2pt 0 0;font-weight:600}
 #jr_print .jp-n{font-size:10pt;margin-top:2pt}
@@ -633,7 +726,7 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
   <aside class="side" id="side">
     <div class="brand">
       <div class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V5h2.6v5h6.8V5H17v14h-2.6v-6.2H7.6V19z" fill="#0f766e"/><circle cx="12" cy="12" r="10.2" stroke="#9c7b3c" stroke-width="1.1" opacity=".55"/></svg>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V5h2.6v5h6.8V5H17v14h-2.6v-6.2H7.6V19z" fill="#4a9caf"/><circle cx="12" cy="12" r="10.2" stroke="#9c7b3c" stroke-width="1.1" opacity=".55"/></svg>
       </div>
       <div><div class="brand-name">Hauptbuch</div><div class="brand-sub">Finanzübersicht</div></div>
     </div>
@@ -681,6 +774,7 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
       </button>
       <button class="nav-item" data-view="immobilien" onclick="go('immobilien')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="7" height="12"/><rect x="13.5" y="3" width="7" height="18"/><path d="M6.5 12.5h1M6.5 16h1M16.5 7h1M16.5 11h1M16.5 15h1"/></svg>Immobilien
+        <span class="badge over" id="badge-immo" style="display:none"></span>
       </button>
       <div class="nav-label">Liquidität &amp; Planung</div>
       <button class="nav-item" data-view="ausgaben" onclick="go('ausgaben')">
@@ -697,17 +791,11 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
     <div class="side-foot">
       <button id="lockBtn" onclick="lockNow()" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>App sperren</button>
       <button onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 0 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 7 2.6h.1A1.6 1.6 0 0 0 8 1.1V1a2 2 0 0 1 4 0v.1A1.6 1.6 0 0 0 17 2.6a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-1.1 2.7v.1a1.6 1.6 0 0 0 1.5 1H23a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Einstellungen &amp; Sicherheit</button>
-      <button onclick="exportData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Sicherung exportieren</button>
-      <button onclick="document.getElementById('importFile').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Sicherung importieren</button>
-      <button onclick="document.getElementById('bundleFile').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l5-4 5 4M8 3v10M21 17l-5 4-5-4M16 21V11"/></svg>Daten zusammenführen</button>
-      <button onclick="loadDemo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="3.5"/></svg>Beispieldaten laden</button>
-      <button class="danger" onclick="wipeAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg>Alle Daten löschen</button>
+      <button onclick="openBackup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Sicherung<span class="badge" id="badge-bk" style="display:none" title="Letzte vollständige Sicherung ist älter als 30 Tage">!</span></button>
     </div>
   </aside>
 
-  <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)">
-  <input type="file" id="bundleFile" accept="application/json,.json" style="display:none" onchange="onBundleFile(this)">
-  <input type="file" id="attFile" accept="application/json,.json" style="display:none" onchange="onAttFile(this)">
+  <input type="file" id="restoreFile" style="display:none" onchange="onRestorePick(this)">
   <input type="file" id="inboxDir" webkitdirectory directory multiple style="display:none" onchange="onInboxPick(this,'ordner')">
   <input type="file" id="inboxFiles" multiple accept="image/*,application/pdf,.pdf,.xml,.txt,.json,.heic,.heif" style="display:none" onchange="onInboxPick(this,'datei')">
 
@@ -723,7 +811,7 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 
 <div class="lockscreen" id="lockscreen">
   <div class="lockbox">
-    <div class="lockmark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
+    <div class="lockmark"><svg viewBox="0 0 24 24" fill="none" stroke="#00768d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
     <h2>Hauptbuch entsperren</h2>
     <p>Deine Daten sind verschlüsselt. Bitte Passwort eingeben.</p>
     <form onsubmit="event.preventDefault();doUnlock()">
@@ -740,12 +828,13 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 
 <script>
 /* =========================================================
-   HAUPTBUCH — Persönliche Finanzübersicht (v2, EUR/CHF)
+   HAUPTBUCH — Persönliche Finanzübersicht (EUR/CHF)
    Single-File · Vanilla JS · localStorage
    ========================================================= */
 const STORE_KEY='hauptbuch_v1';
-const SCHEMA=4;
-const DEFAULT_DB={ schema:SCHEMA, accounts:[], investments:[], insurances:[], contracts:[], expenses:[], liabilities:[], tasks:[], documents:[], properties:[], trips:[], taxdocs:[], events:[], history:[], costCenters:[], projects:[], inbox:[], inboxSeen:[], inboxSidecars:{}, vendorMemory:{},
+const SCHEMA=5;
+const APP_VERSION='28.12.2026';
+const DEFAULT_DB={ schema:SCHEMA, accounts:[], investments:[], insurances:[], contracts:[], expenses:[], liabilities:[], tasks:[], documents:[], properties:[], trips:[], taxdocs:[], events:[], history:[], costCenters:[], projects:[], inbox:[], inboxSeen:[], inboxSidecars:{}, vendorMemory:{}, units:[], leases:[], trash:[],
   settings:{ baseCurrency:'EUR', eurChf:0.93, proxyUrl:'', tdKey:'', aiKey:'', aiModel:'claude-sonnet-4-6', lastSync:null,
     senderName:'', senderStreet:'', senderCity:'', signature:'', sigW:0, sigH:0 } };
 
@@ -785,6 +874,7 @@ function migrate(d){
   if(!Array.isArray(d.events)) d.events=[];
   (d.events||[]).forEach(x=>{ if(!x.id)x.id=uid(); if(!x.type)x.type='termin'; if(x.end===x.start)x.end=''; });
   migrateLedger(d);
+  migrateRent(d);
   d.schema=SCHEMA;
   return d;
 }
@@ -797,81 +887,225 @@ function load(){
   }catch(e){ console.warn('Laden fehlgeschlagen:',e); return structuredClone(DEFAULT_DB); }
 }
 /* ---------- Persistenz (optional verschlüsselt) ---------- */
-let _cryptoKey=null, _cryptoSaltB64=null, _encMeta=null, _pgen=0;
+const KDF_ALT=200000, KDF_NEU=600000, PW_MIN=10;
+let _cryptoKey=null, _cryptoSaltB64=null, _cryptoIter=KDF_ALT, _encMeta=null, _pgen=0, _pRun=Promise.resolve(), _pwKurz=false;
 function b64(bytes){ const b=new Uint8Array(bytes); let s=''; for(let i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
 function fromB64(str){ const s=atob(str); const a=new Uint8Array(s.length); for(let i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
 function cryptoAvailable(){ return !!(typeof crypto!=='undefined' && crypto.subtle && crypto.getRandomValues); }
-async function deriveKey(password, saltBytes){
+/* Ohne Angabe gilt die alte Rundenzahl, damit bestehende Passwörter weiter passen */
+async function deriveKey(password, saltBytes, iter){
   const baseKey=await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2', salt:saltBytes, iterations:200000, hash:'SHA-256'}, baseKey, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:saltBytes, iterations:iter||KDF_ALT, hash:'SHA-256'}, baseKey, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
 }
 async function encJSON(obj,key){ const iv=crypto.getRandomValues(new Uint8Array(12)); const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv}, key, new TextEncoder().encode(JSON.stringify(obj))); return {iv:b64(iv), ct:b64(ct)}; }
 async function decToObj(ivB64,ctB64,key){ const pt=await crypto.subtle.decrypt({name:'AES-GCM', iv:fromB64(ivB64)}, key, fromB64(ctB64)); return JSON.parse(new TextDecoder().decode(pt)); }
 
-async function persist(){
-  if(_encMeta) return; /* gesperrt: niemals unverschlüsselt überschreiben */
+async function persistRun(){
+  if(_encMeta) return false; /* gesperrt: niemals unverschlüsselt überschreiben */
   const myGen=++_pgen;
   let payload;
   try{
-    if(_cryptoKey){ const {iv,ct}=await encJSON(db,_cryptoKey); payload=JSON.stringify({enc:1,v:1,salt:_cryptoSaltB64,iv,ct}); }
+    if(_cryptoKey){ const salt=_cryptoSaltB64, it=_cryptoIter; const {iv,ct}=await encJSON(db,_cryptoKey); payload=JSON.stringify({enc:1,v:1,salt,it,iv,ct}); }
     else payload=JSON.stringify(db);
-  }catch(e){ toast('Verschlüsselung fehlgeschlagen','warn'); return; }
-  if(myGen!==_pgen) return;
-  try{ localStorage.setItem(STORE_KEY,payload); }catch(e){ toast('Speichern fehlgeschlagen — Speicher voll?','warn'); }
+  }catch(e){ toast('Verschlüsselung fehlgeschlagen','warn'); return false; }
+  if(myGen!==_pgen) return true; /* ein neuerer Stand ist schon unterwegs */
+  try{ localStorage.setItem(STORE_KEY,payload); return true; }catch(e){ toast('Speichern fehlgeschlagen — Speicher voll?','warn'); return false; }
 }
+function persist(){ const p=persistRun(); _pRun=Promise.all([_pRun,p]).then(()=>{},()=>{}); return p; }
 function save(){ persist(); }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+
+/* ---------- Tresor für Belegdateien ----------
+   Dateien bekommen einen eigenen Zufallsschlüssel. Er steht in db.vault und ist damit über das Passwort geschützt:
+   Ein Passwortwechsel verschlüsselt nur die Datenbank neu, keine einzige Datei. Eine zweite, ebenfalls verschlüsselte
+   Kopie des Schlüssels liegt unter SLOT_KEY, falls die Datenbank einmal durch einen älteren Stand ersetzt wird. */
+const SLOT_KEY='hauptbuch_schluessel_v1';
+let _fileKey=null, _vaultBusy=false, _vaultOut=false;
+function vaultOn(){ return !!(db.vault&&db.vault.k); }
+function vaultDone(){ return !!(_cryptoKey&&vaultOn()&&db.vault.done); }
+async function vaultUse(){ _fileKey=vaultOn()?await crypto.subtle.importKey('raw',fromB64(db.vault.k),{name:'AES-GCM'},false,['encrypt','decrypt']):null; }
+async function vaultLoad(pw){
+  _fileKey=null; if(!cryptoAvailable()) return;
+  if(!vaultOn()&&pw) await slotRecover(pw);
+  await vaultUse(); await slotWrite();
+}
+async function slotWrite(){
+  if(!_cryptoKey||!vaultOn()) return;
+  try{
+    const raw=localStorage.getItem(SLOT_KEY), s=raw?JSON.parse(raw):null;
+    if(s&&s.id===db.vault.id&&s.salt===_cryptoSaltB64) return;
+    if(s&&s.id!==db.vault.id) localStorage.setItem(SLOT_KEY+'_alt',raw);
+    const {iv,ct}=await encJSON(db.vault,_cryptoKey);
+    localStorage.setItem(SLOT_KEY,JSON.stringify({v:1,id:db.vault.id,salt:_cryptoSaltB64,it:_cryptoIter,iv,ct}));
+  }catch(e){ console.warn('Schlüsselkopie nicht geschrieben:',e); }
+}
+async function slotRecover(pw){
+  try{ const s=JSON.parse(localStorage.getItem(SLOT_KEY)||'null'); if(!s) return;
+    const v=await decToObj(s.iv,s.ct,await deriveKey(pw,fromB64(s.salt),s.it)); if(v&&v.k){ db.vault=v; await persist(); } }catch(e){}
+}
+async function vaultSeal(rec){
+  if(!_cryptoKey||!_fileKey||_vaultOut||rec.enc||typeof rec.data!=='string') return rec;
+  const {id,inbox,thumb,...rest}=rec; const iv=crypto.getRandomValues(new Uint8Array(12)), te=new TextEncoder();
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode('datei|'+id)},_fileKey,te.encode(JSON.stringify(rest)));
+  const out={id,enc:1,iv,ct}; if(inbox) out.inbox=true; if(thumb) out.thumb=true; return out;
+}
+async function vaultUnseal(r){
+  if(!r||!r.enc) return r;
+  if(!_fileKey) throw new Error(_encMeta?'App ist gesperrt':'Der Schlüssel für die Belegdateien fehlt');
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv,additionalData:new TextEncoder().encode('datei|'+r.id)},_fileKey,r.ct);
+  const o=Object.assign({id:r.id},JSON.parse(new TextDecoder().decode(pt))); if(r.inbox) o.inbox=true; if(r.thumb) o.thumb=true; return o;
+}
+/* Alle Dateien ver- oder entschlüsseln. Jede Datei wird vor dem Tausch gegengelesen und erst dann in einem Schritt ersetzt;
+   ein Abbruch mittendrin ist ungefährlich, weil beide Fassungen lesbar bleiben. */
+async function vaultConvert(enc,say){
+  let changed=0, rest=0, total=0;
+  for(let run=0;run<3;run++){
+    const ids=await fdbKeys(); total=ids.length; rest=0; let i=0;
+    for(const id of ids){
+      if(say) say(++i,ids.length);
+      try{
+        const r=await fdbRaw(id); if(!r||!!r.enc===enc) continue;
+        const out=enc?await vaultSeal(r):await vaultUnseal(r);
+        if(!!out.enc!==enc) throw new Error('Format unbekannt');
+        if(enc){ const back=await vaultUnseal(out); if(back.data!==r.data||(back.text||'')!==(r.text||'')||back.name!==r.name||back.type!==r.type) throw new Error('Gegenprobe stimmt nicht'); }
+        if(await fdbSwap(id,r,out)) changed++; else rest++;
+      }catch(e){ rest++; console.warn('Belegdatei nicht umgewandelt:',id,e); }
+    }
+    if(!rest) break;
+  }
+  return {total,changed,rest};
+}
+async function vaultKeySaved(){ try{ const p=JSON.parse(localStorage.getItem(STORE_KEY)); const o=await decToObj(p.iv,p.ct,_cryptoKey); return !!(o.vault&&db.vault&&o.vault.k===db.vault.k); }catch(e){ return false; } }
+async function vaultActivate(say){
+  if(!_cryptoKey) throw new Error('Bitte zuerst ein Passwort setzen');
+  if(!vaultOn()){
+    db.vault={ id:uid(), k:b64(crypto.getRandomValues(new Uint8Array(32))), since:todayISO(), done:false };
+    /* Erst wenn der Schlüssel nachweislich gespeichert ist, wird die erste Datei damit verschlüsselt */
+    if(!(await persist())||!(await vaultKeySaved())){ delete db.vault; throw new Error('Der Dateischlüssel konnte nicht gespeichert werden. Es wurde nichts verändert.'); }
+  }
+  await vaultUse(); await slotWrite();
+  const r=await vaultConvert(true,say);
+  db.vault.done=!r.rest; await persist(); return r;
+}
+/* Fortschritt in einem Dialog zeigen, danach melden */
+async function busyRun(title,fn){
+  if(_vaultBusy){ toast('Bitte kurz warten, es läuft noch ein Vorgang','warn'); return null; }
+  _vaultBusy=true;
+  openModal(`<div class="modal-head"><h2>${title}</h2></div><div class="modal-body"><p style="color:var(--ink-2)"><span class="spin"></span>&nbsp; <span id="busyMsg">Bitte das Fenster offen lassen …</span></p></div>`);
+  const say=t=>{ const el=document.getElementById('busyMsg'); if(el) el.textContent=t; };
+  try{ return await fn(say); } catch(e){ toast((e&&e.message)||'Vorgang fehlgeschlagen','warn'); return null; }
+  finally{ _vaultBusy=false; if(document.getElementById('busyMsg')) closeModal(); }
+}
+async function vaultEncryptNow(okMsg){
+  const r=await busyRun('Belegdateien verschlüsseln',say=>vaultActivate((i,n)=>say('Datei '+i+' von '+n+' …')));
+  render(); if(!r) return false;
+  if(r.rest) toast(r.rest+(r.rest===1?' Datei konnte':' Dateien konnten')+' nicht verschlüsselt werden. Sie bleiben lesbar.','warn');
+  else toast(okMsg||(r.changed?r.changed+(r.changed===1?' Belegdatei verschlüsselt':' Belegdateien verschlüsselt'):'Alle Belegdateien sind verschlüsselt'));
+  return !r.rest;
+}
 
 /* ---------- Boot + Lock-Screen ---------- */
 async function boot(){
   let raw=null; try{ raw=localStorage.getItem(STORE_KEY); }catch(e){}
   if(!raw){ db=migrate(structuredClone(DEFAULT_DB)); afterLoad(); return; }
-  let parsed; try{ parsed=JSON.parse(raw); }catch(e){ db=migrate(structuredClone(DEFAULT_DB)); afterLoad(); return; }
+  let parsed; try{ parsed=JSON.parse(raw); }catch(e){
+    /* Unlesbaren Stand aufheben statt überschreiben */
+    try{ localStorage.setItem(STORE_KEY+'_defekt',raw); }catch(x){}
+    db=migrate(structuredClone(DEFAULT_DB)); afterLoad(); setTimeout(()=>toast('Gespeicherte Daten waren nicht lesbar. Bitte eine Sicherung einspielen.','warn'),600); return; }
   if(parsed && parsed.enc){ _encMeta=parsed; showLock(); return; }
-  db=migrate(Object.assign(structuredClone(DEFAULT_DB), parsed)); afterLoad();
+  db=migrate(Object.assign(structuredClone(DEFAULT_DB), parsed));
+  try{ await vaultLoad(); }catch(e){ console.warn(e); }
+  afterLoad();
 }
-function afterLoad(){ const n=(db.history||[]).length; try{ maybeAutoSnapshot(); }catch(e){} if((db.history||[]).length!==n) save(); render(); setTimeout(()=>{ try{ ibResume(); }catch(e){} },900); }
+function afterLoad(){
+  const n=(db.history||[]).length; try{ maybeAutoSnapshot(); }catch(e){}
+  let weg=false; try{ weg=trashPurge(); }catch(e){}
+  if((db.history||[]).length!==n||weg) save();
+  render(); fileCountRefresh();
+  setTimeout(()=>{ try{ ibResume(); }catch(e){} },900);
+}
 function showLock(){ const el=document.getElementById('lockscreen'); if(el){ el.classList.add('show'); setTimeout(()=>{ const i=document.getElementById('lockpw'); if(i) i.focus(); },80); } }
 function hideLock(){ const el=document.getElementById('lockscreen'); if(el) el.classList.remove('show'); }
 async function doUnlock(){
-  const inp=document.getElementById('lockpw'); const pw=inp?inp.value:''; if(!pw) return;
-  const errEl=document.getElementById('lockerr'); if(errEl) errEl.textContent='';
+  const inp=document.getElementById('lockpw'); const pw=inp?inp.value:''; if(!pw||!_encMeta) return;
+  const errEl=document.getElementById('lockerr'); const say=t=>{ if(errEl) errEl.textContent=t; }; say('');
   const btn=document.getElementById('lockbtn'); if(btn) btn.disabled=true;
+  /* Immer den neuesten Stand öffnen, auch wenn inzwischen ein zweites Fenster gespeichert hat */
+  try{ const p=JSON.parse(localStorage.getItem(STORE_KEY)); if(p&&p.enc) _encMeta=p; }catch(e){}
+  const m=_encMeta, it=m.it||KDF_ALT; let key=null, obj=null, used='';
+  for(const t of [...new Set([pw,pw.trim()])]){ if(!t||obj) continue; try{ const k=await deriveKey(t,fromB64(m.salt),it); obj=await decToObj(m.iv,m.ct,k); key=k; used=t; }catch(e){} }
+  if(!obj){ say('Falsches Passwort. Bitte erneut versuchen.'); if(btn) btn.disabled=false; return; }
   try{
-    const key=await deriveKey(pw, fromB64(_encMeta.salt));
-    const obj=await decToObj(_encMeta.iv,_encMeta.ct,key);
     db=migrate(Object.assign(structuredClone(DEFAULT_DB), obj));
-    _cryptoKey=key; _cryptoSaltB64=_encMeta.salt; _encMeta=null;
+    _cryptoKey=key; _cryptoSaltB64=m.salt; _cryptoIter=it; _encMeta=null; _pwKurz=used.length<PW_MIN;
+    try{ await vaultLoad(used); }catch(e){ console.warn(e); }
     if(inp) inp.value='';
     hideLock(); afterLoad();
-  }catch(e){ if(errEl) errEl.textContent='Falsches Passwort. Bitte erneut versuchen.'; }
+  }catch(e){ console.warn(e); say('Die Daten konnten nicht geöffnet werden: '+((e&&e.message)||e)); }
   if(btn) btn.disabled=false;
 }
-function lockNow(){
+async function lockNow(){
   if(!_cryptoKey){ toast('Kein Passwortschutz aktiv','warn'); return; }
-  let raw; try{ raw=localStorage.getItem(STORE_KEY); const p=JSON.parse(raw); if(p&&p.enc) _encMeta=p; }catch(e){}
-  if(!_encMeta){ toast('Sperren nicht möglich','warn'); return; }
-  _cryptoKey=null; const m=document.getElementById('main'); if(m) m.innerHTML=''; closeModal(); showLock();
+  if(_vaultBusy){ toast('Bitte kurz warten, es läuft noch ein Vorgang','warn'); return; }
+  try{ await _pRun; }catch(e){} /* laufendes Speichern abwarten, sonst ginge die letzte Änderung verloren */
+  let p=null; try{ p=JSON.parse(localStorage.getItem(STORE_KEY)); }catch(e){}
+  if(!(p&&p.enc)){ toast('Sperren nicht möglich','warn'); return; }
+  _encMeta=p; _cryptoKey=null; _fileKey=null; _pwKurz=false; wipeMemory(); showLock();
+}
+/* Entschlüsselte Inhalte aus Arbeitsspeicher und Seite nehmen */
+function wipeMemory(){
+  closeModal(); _ibQ=[]; _thumbCache.clear(); _ibTextCache.clear(); _pendingAttach=[]; _attachBefore=[]; _rs=null;
+  db=structuredClone(DEFAULT_DB);
+  ['main','modal','toasts'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=''; });
+}
+/* Zweites Fenster hat gespeichert: Stand übernehmen, damit keiner den anderen überschreibt */
+async function syncFremd(){
+  let p=null; try{ p=JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){} if(!p) return;
+  if(p.enc){
+    if(_cryptoKey&&p.salt===_cryptoSaltB64){ try{ db=migrate(Object.assign(structuredClone(DEFAULT_DB),await decToObj(p.iv,p.ct,_cryptoKey))); }catch(e){ return; } }
+    else { _encMeta=p; _cryptoKey=null; _fileKey=null; wipeMemory(); showLock(); return; }
+  } else { _cryptoKey=null; _cryptoSaltB64=null; db=migrate(Object.assign(structuredClone(DEFAULT_DB),p)); }
+  try{ await vaultUse(); }catch(e){} render();
+}
+window.addEventListener('storage',e=>{ if(e.key!==STORE_KEY||_encMeta||_vaultBusy) return;
+  if(document.getElementById('overlay').classList.contains('show')) toast('In einem anderen Fenster wurde gespeichert. Bitte diesen Dialog abbrechen und neu öffnen.','warn'); else syncFremd(); });
+
+/* ---------- Passwort ---------- */
+function pwVal(id){ const el=document.getElementById(id); return el?el.value:''; } /* nicht kürzen: Leerzeichen gehören zum Passwort */
+function pwProblem(p1,p2){ return p1.length<PW_MIN?'Passwort zu kurz (mindestens '+PW_MIN+' Zeichen, z. B. drei zufällige Wörter)':(p1!==p2?'Die Passwörter stimmen nicht überein':''); }
+async function pwApply(p){
+  const alt=[_cryptoKey,_cryptoSaltB64,_cryptoIter], salt=crypto.getRandomValues(new Uint8Array(16)), key=await deriveKey(p,salt,KDF_NEU);
+  _cryptoKey=key; _cryptoSaltB64=b64(salt); _cryptoIter=KDF_NEU;
+  if(!(await persist())){ [_cryptoKey,_cryptoSaltB64,_cryptoIter]=alt; return false; }
+  _pwKurz=false; await slotWrite(); return true;
 }
 async function setupPassword(){
   if(!cryptoAvailable()){ toast('Verschlüsselung hier nicht verfügbar — bitte über HTTPS/GitHub Pages öffnen','warn'); return; }
-  const p1=val('pw_new'), p2=val('pw_new2');
-  if(p1.length<6){ toast('Passwort zu kurz (mindestens 6 Zeichen)','warn'); return; }
-  if(p1!==p2){ toast('Passwörter stimmen nicht überein','warn'); return; }
-  const salt=crypto.getRandomValues(new Uint8Array(16));
-  _cryptoKey=await deriveKey(p1, salt); _cryptoSaltB64=b64(salt);
-  await persist(); closeModal(); render(); toast('Passwortschutz aktiviert');
+  const p=pwVal('pw_new'), f=pwProblem(p,pwVal('pw_new2')); if(f){ toast(f,'warn'); return; }
+  if(!(await pwApply(p))) return;
+  await vaultEncryptNow('Passwortschutz aktiv, Daten und Belegdateien sind verschlüsselt');
 }
 async function changePassword(){
-  const p1=val('pw_chg'), p2=val('pw_chg2');
-  if(p1.length<6){ toast('Passwort zu kurz (mindestens 6 Zeichen)','warn'); return; }
-  if(p1!==p2){ toast('Passwörter stimmen nicht überein','warn'); return; }
-  const salt=crypto.getRandomValues(new Uint8Array(16));
-  _cryptoKey=await deriveKey(p1, salt); _cryptoSaltB64=b64(salt);
-  await persist(); closeModal(); render(); toast('Passwort geändert');
+  const p=pwVal('pw_chg'), f=pwProblem(p,pwVal('pw_chg2')); if(f){ toast(f,'warn'); return; }
+  if(!(await pwApply(p))) return;
+  closeModal(); render(); toast('Passwort geändert');
 }
 function removePassword(){
-  confirmDel('Passwortschutz aufheben?','Die Daten werden danach unverschlüsselt gespeichert.',()=>{ _cryptoKey=null; _cryptoSaltB64=null; persist(); render(); toast('Passwortschutz aufgehoben'); });
+  confirmDel('Passwortschutz aufheben?','Daten und Belegdateien werden danach unverschlüsselt in diesem Browser gespeichert.',async()=>{
+    const r=await busyRun('Passwortschutz aufheben',async say=>{
+      _vaultOut=true;
+      try{
+        const c=vaultOn()?await vaultConvert(false,(i,n)=>say('Datei '+i+' von '+n+' …')):{rest:0};
+        const alt=[_cryptoKey,_cryptoSaltB64,_cryptoIter], v=db.vault;
+        _cryptoKey=null; _cryptoSaltB64=null; _cryptoIter=KDF_ALT;
+        if(c.rest) db.vault.done=false; else delete db.vault;
+        if(!(await persist())){ [_cryptoKey,_cryptoSaltB64,_cryptoIter]=alt; if(v) db.vault=v; throw new Error('Speichern fehlgeschlagen, der Passwortschutz bleibt bestehen'); }
+        if(!c.rest){ _fileKey=null; try{ localStorage.removeItem(SLOT_KEY); localStorage.removeItem(SLOT_KEY+'_alt'); }catch(e){} }
+        return c;
+      } finally { _vaultOut=false; }
+    });
+    render(); if(r) toast(r.rest?'Passwortschutz aufgehoben. '+r.rest+' Datei(en) sind weiter verschlüsselt, aber lesbar.':'Passwortschutz aufgehoben',r.rest?'warn':'ok');
+  },'Aufheben');
 }
 
 /* ===================== MARKTDATEN / LIVE-KURSE ===================== */
@@ -1125,7 +1359,7 @@ function flagOf(c){ return (COUNTRY[c]||COUNTRY.de).flag; }
 function fmtDate(d){ if(!d) return '—'; const dt=new Date(d+'T00:00:00'); if(isNaN(dt)) return '—'; return dt.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'}); }
 function fmtDateLong(d){ if(!d) return ''; const dt=new Date(d+'T00:00:00'); if(isNaN(dt)) return ''; return dt.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}); }
 function ymNow(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
-function todayISO(){ const d=new Date(); return d.toISOString().slice(0,10); }
+function todayISO(){ return localISO(new Date()); } /* Ortszeit: toISOString() lieferte kurz nach Mitternacht noch den Vortag */
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function num(v){ const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?0:n; }
 
@@ -1198,7 +1432,7 @@ function amortize(balance, annualRatePct, monthlyPayment, oneTimeExtra=0, extraM
   let months=0, totalInterest=0; const maxM=1200;
   while(bal>0.005 && months<maxM){ const interest=bal*r; let principal=pay-interest; if(principal>bal) principal=bal; bal-=principal; totalInterest+=interest; months++; }
   const d=new Date(); d.setMonth(d.getMonth()+months);
-  return {months, totalInterest, payoff:d.toISOString().slice(0,10), feasible:months<maxM};
+  return {months, totalInterest, payoff:localISO(d), feasible:months<maxM};
 }
 function liabPayoff(l){ return amortize(l.balance,l.rate,l.payment); }
 function liabExtraSum(l){ return (l.extraPayments||[]).reduce((s,e)=>s+num(e.amount),0); }
@@ -1275,6 +1509,8 @@ function updateBadges(){
   if(bc){ bc.style.display=c?'grid':'none'; bc.textContent=c; }
   if(ba){ ba.style.display=a?'grid':'none'; ba.textContent=a; }
   const ni=(db.inbox||[]).length; const be=document.getElementById('badge-ein'); if(be){ be.style.display=ni?'grid':'none'; be.textContent=ni; }
+  const nr=rentOverdue().length, bi=document.getElementById('badge-immo'); if(bi){ bi.style.display=nr?'grid':'none'; bi.textContent=nr; bi.title=nr+(nr===1?' Miete überfällig':' Mieten überfällig'); }
+  const bk=document.getElementById('badge-bk'); if(bk) bk.style.display=backupDue()?'grid':'none';
   const lb=document.getElementById('lockBtn'); if(lb) lb.style.display=_cryptoKey?'flex':'none';
 }
 function relText(days){ if(days<0) return Math.abs(days)+' T. überfällig'; if(days===0) return 'heute'; if(days===1) return 'morgen'; if(days<=60) return 'in '+days+' Tagen'; if(days<=120) return 'in '+Math.round(days/7)+' Wochen'; return 'in '+Math.round(days/30)+' Monaten'; }
@@ -1293,7 +1529,7 @@ function netHistoryPoints(){
   let hist=db.history.map(h=>({date:h.date, v:snapNetInBase(h)}));
   const today=todayISO();
   if(!hist.length || hist[hist.length-1].date!==today) hist.push({date:today, v:netWorth()});
-  if(state.histRange!=='all'){ const c=new Date(); c.setMonth(c.getMonth()-(state.histRange==='6m'?6:12)); const cs=c.toISOString().slice(0,10); hist=hist.filter(h=>h.date>=cs); }
+  if(state.histRange!=='all'){ const c=new Date(); c.setMonth(c.getMonth()-(state.histRange==='6m'?6:12)); const cs=localISO(c); hist=hist.filter(h=>h.date>=cs); }
   return hist;
 }
 function buildAreaChart(points){
@@ -1380,7 +1616,7 @@ function viewDashboard(){
     <div><h1>Übersicht</h1><div class="sub">Stand ${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div>
     <button class="btn primary" onclick="openAccount()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Konto erfassen</button>
   </div>
-
+  ${safetyHint()}
   <div class="kpi-grid">
     <div class="kpi feature">
       <div class="spark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9"/><path d="M16 6h5v5"/></svg></div>
@@ -1809,7 +2045,7 @@ function saveTask(id){
 }
 function addReloTasks(){
   confirmDel('Umzug-Checkliste einfügen?','Es werden '+RELO_TASKS.length+' Aufgaben in der Gruppe „Umzug DE→CH" mit Vorschlagsterminen angelegt. Termine kannst du danach anpassen.',()=>{
-    RELO_TASKS.forEach(([title,offset,note])=>{ const d=new Date(); d.setDate(d.getDate()+offset); db.tasks.push({id:uid(),title,group:'Umzug DE→CH',due:d.toISOString().slice(0,10),notes:note,done:false}); });
+    RELO_TASKS.forEach(([title,offset,note])=>{ const d=new Date(); d.setDate(d.getDate()+offset); db.tasks.push({id:uid(),title,group:'Umzug DE→CH',due:localISO(d),notes:note,done:false}); });
     save(); state.taskFilter='open'; render(); toast('Umzug-Checkliste eingefügt');
   });
 }
@@ -1997,7 +2233,7 @@ function field(id,label,value,opts={}){
   if(t==='select'){ const o=opts.options.map(([v,l])=>`<option value="${v}" ${String(value)===String(v)?'selected':''}>${l}</option>`).join(''); return `<div class="fg"><label for="${id}">${label}${hint}</label><select id="${id}" ${oc}>${o}</select></div>`; }
   const dl=(opts.datalist&&opts.datalist.length)?`<datalist id="${id}_dl">${opts.datalist.map(o=>`<option value="${esc(o)}"></option>`).join('')}</datalist>`:'';
   const listAttr=(opts.datalist&&opts.datalist.length)?`list="${id}_dl"`:'';
-  return `<div class="fg"><label for="${id}">${label}${hint}</label><input id="${id}" type="${t}" ${listAttr} ${step} ${im} ${ph} value="${esc(value==null?'':value)}">${dl}</div>`;
+  return `<div class="fg"><label for="${id}">${label}${hint}</label><input id="${id}" type="${t}" ${listAttr} ${step} ${im} ${ph} ${oc} value="${esc(value==null?'':value)}">${dl}</div>`;
 }
 function val(id){ const el=document.getElementById(id); return el?el.value.trim():''; }
 function modalShell(title,bodyHTML,onSave,saveLabel){
@@ -2163,7 +2399,7 @@ function saveContract(id){
   save(); closeModal(); render(); toast('Vertrag gespeichert');
 }
 function delContract(id){ confirmDel('Vertrag löschen?','Der Eintrag wird dauerhaft entfernt.',()=>{ db.contracts=db.contracts.filter(x=>x.id!==id); save(); render(); toast('Vertrag gelöscht'); }); }
-function bumpReview(id){ const c=db.contracts.find(x=>x.id===id); if(!c) return; const base=c.review?new Date(c.review+'T00:00:00'):new Date(); const today=new Date(); if(base<today) base.setTime(today.getTime()); base.setFullYear(base.getFullYear()+1); c.review=base.toISOString().slice(0,10); save(); render(); toast('Prüftermin auf '+fmtDate(c.review)+' gesetzt'); }
+function bumpReview(id){ const c=db.contracts.find(x=>x.id===id); if(!c) return; const base=c.review?new Date(c.review+'T00:00:00'):new Date(); const today=new Date(); if(base<today) base.setTime(today.getTime()); base.setFullYear(base.getFullYear()+1); c.review=localISO(base); save(); render(); toast('Prüftermin auf '+fmtDate(c.review)+' gesetzt'); }
 
 /* ---------- Dokumente & Ausweise ---------- */
 const DOC_CATS={ sozialv:'Sozialversicherung', ausweis:'Ausweis & Aufenthalt', steuer:'Steuer', beruf:'Beruf & Diplom', sonstiges:'Sonstiges' };
@@ -2237,7 +2473,6 @@ function delDocument(id){ confirmDel('Dokument löschen?','Der Eintrag wird daue
 /* ---------- Steuer & Belege · Fahrtenbuch · Immobilien ---------- */
 const TAX_CATS={ beruf:'Werbungskosten Beruf', doppelhh:'Doppelte Haushaltsführung', fortbildung:'Fortbildung & Fachliteratur', versicherung:'Versicherungen & Vorsorge', spende:'Spenden', handwerker:'Handwerker & haushaltsnahe Leistungen', vermietung:'Vermietung — Kosten', nebenkosten:'Vermietung — Betriebskosten', einnahme:'Vermietung — Einnahmen', sonstiges:'Sonstiges', privat:'Privat (nicht steuerlich)' };
 const TRIP_PURPOSES={ heimfahrt:'Familienheimfahrt', arbeitsweg:'Arbeitsweg', dienst:'Dienstfahrt / beruflich', immobilie:'Fahrt zum Mietobjekt', privat:'Privat' };
-const VEH_SUGGEST=['VW Polo (FR-M 7769)','SEAT Leon (FR-P 3277)'];
 function fmtKm(n){ return new Intl.NumberFormat('de-DE',{maximumFractionDigits:1}).format(+n||0); }
 function sumByCur(arr){ const s={}; arr.forEach(x=>{ const a=+x.amount||0; if(!a) return; const c=x.currency||'EUR'; s[c]=(s[c]||0)+a; }); return s; }
 function fmtSums(s){ const e=Object.entries(s); return e.length?e.map(([c,v])=>fmtN(v,c)).join(' · '):'—'; }
@@ -2247,10 +2482,28 @@ function setTripYear(v){ state.tripYear=v; render(); }
 
 /* --- Datei-Speicher (IndexedDB) für Beleg-Anhänge --- */
 function fdbOpen(){ return new Promise((res,rej)=>{ if(typeof indexedDB==='undefined') return rej(new Error('kein Dateispeicher')); const r=indexedDB.open('hauptbuch_files',1); r.onupgradeneeded=e=>{ const d=e.target.result; if(!d.objectStoreNames.contains('files')) d.createObjectStore('files',{keyPath:'id'}); }; r.onsuccess=e=>res(e.target.result); r.onerror=()=>rej(r.error); }); }
-async function fdbPut(rec){ const d=await fdbOpen(); return new Promise((res,rej)=>{ const t=d.transaction('files','readwrite'); t.objectStore('files').put(rec); t.oncomplete=()=>res(rec.id); t.onerror=()=>rej(t.error); }); }
-async function fdbGet(id){ const d=await fdbOpen(); return new Promise((res,rej)=>{ const q=d.transaction('files').objectStore('files').get(id); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); }
-async function fdbDel(id){ const d=await fdbOpen(); return new Promise((res,rej)=>{ const t=d.transaction('files','readwrite'); t.objectStore('files').delete(id); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
-async function fdbAll(){ const d=await fdbOpen(); return new Promise((res,rej)=>{ const q=d.transaction('files').objectStore('files').getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
+async function fdbDo(mode,fn){
+  const d=await fdbOpen();
+  try{ return await new Promise((res,rej)=>{ let out; const t=d.transaction('files',mode), q=fn(t.objectStore('files'),v=>{ out=v; });
+    if(q) q.onsuccess=()=>{ out=q.result; };
+    t.oncomplete=()=>res(out); t.onerror=()=>rej(t.error||new Error('Dateispeicher nicht erreichbar')); t.onabort=()=>rej(t.error||new Error('Speicher voll?')); }); }
+  finally{ try{ d.close(); }catch(e){} }
+}
+function fdbRaw(id){ return fdbDo('readonly',s=>s.get(id)); }
+async function fdbPut(rec){
+  if(_encMeta) throw new Error('App ist gesperrt');
+  const r=await vaultSeal(rec); if(_encMeta) throw new Error('App ist gesperrt');
+  await fdbDo('readwrite',s=>s.put(r)); return rec.id;
+}
+async function fdbGet(id){ const r=await fdbRaw(id); return r?await vaultUnseal(r):null; }
+async function fdbDel(id){ await fdbDo('readwrite',s=>s.delete(id)); }
+async function fdbKeys(){ return (await fdbDo('readonly',s=>s.getAllKeys()))||[]; }
+async function fdbCount(){ return (await fdbDo('readonly',s=>s.count()))||0; }
+async function fdbClear(){ await fdbDo('readwrite',s=>s.clear()); }
+/* Datei nur ersetzen, wenn sie seit dem Lesen unverändert ist */
+function fdbSwap(id,alt,neu){ return fdbDo('readwrite',(s,setze)=>{ setze(false); const g=s.get(id); g.onsuccess=()=>{ const c=g.result;
+  const gleich=c&&!!c.enc===!!alt.enc&&(c.enc?c.ct.byteLength===alt.ct.byteLength:(c.data===alt.data&&(c.text||'')===(alt.text||'')&&!!c.inbox===!!alt.inbox));
+  if(gleich){ s.put(neu); setze(true); } }; return null; }); }
 
 let _pendingAttach=[]; let _attachBefore=[];
 function readAsDataURL(f){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(new Error('Datei nicht lesbar')); r.readAsDataURL(f); }); }
@@ -2268,29 +2521,13 @@ function removeAttach(id){ _pendingAttach=_pendingAttach.filter(a=>a.id!==id); r
 function renderAttachList(){ const el=document.getElementById('attachList'); if(!el) return;
   el.innerHTML=_pendingAttach.length?_pendingAttach.map(a=>`<span class="tag" style="gap:6px;align-items:center">${a.type==='application/pdf'?'PDF':'Foto'} · ${esc(a.name)}<button class="icon-btn del" style="width:20px;height:20px;min-width:20px" onclick="removeAttach('${a.id}')" aria-label="Entfernen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`).join(''):'<span class="hint">Keine Dateien angehängt</span>';
 }
-async function openAttachment(id){ let rec=null; try{ rec=await fdbGet(id); }catch(e){}
-  if(!rec||!rec.data){ toast('Datei auf diesem Gerät nicht vorhanden — ggf. „Beleg-Dateien laden" nutzen','warn'); return; }
+async function openAttachment(id){ let rec=null; try{ rec=await fdbGet(id); }catch(e){ toast((e&&e.message)||'Datei konnte nicht geöffnet werden','warn'); return; }
+  if(!rec||!rec.data){ toast('Datei auf diesem Gerät nicht vorhanden. Du kannst sie aus einer Sicherung einspielen.','warn'); return; }
   const body=rec.type==='application/pdf'?`<iframe src="${rec.data}" style="width:100%;height:65vh;border:none;border-radius:10px;background:#fff"></iframe>`:`<img src="${rec.data}" style="max-width:100%;max-height:65vh;border-radius:10px">`;
   openModal(`<div class="modal-head"><h2>${esc(rec.name||'Beleg')}</h2><button class="x" onclick="closeModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="modal-body" style="text-align:center">${body}</div>
   <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Schließen</button><a class="btn primary" href="${rec.data}" download="${esc(rec.name||'beleg')}">Herunterladen</a></div>`);
 }
-async function exportAttachments(){ let files=[]; try{ files=(await fdbAll()).filter(f=>f&&!f.thumb); }catch(e){}
-  if(!files.length){ toast('Keine Beleg-Dateien vorhanden','warn'); return; }
-  const blob=new Blob([JSON.stringify({kind:'hauptbuch-belege',exported:todayISO(),files},null,0)],{type:'application/json'});
-  const url=URL.createObjectURL(blob); const a=document.createElement('a');
-  a.href=url; a.download='hauptbuch-belegdateien-'+todayISO()+'.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-  toast(files.length+' Beleg-Dateien gesichert');
-}
-function onAttFile(input){ const f=input.files&&input.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=async()=>{ try{ const obj=JSON.parse(r.result); const files=Array.isArray(obj.files)?obj.files:[]; let n=0;
-      for(const rec of files){ if(rec&&rec.id&&rec.data){ try{ await fdbPut(rec); n++; }catch(e){} } }
-      if(n) toast(n+' Beleg-Dateien geladen'); else toast('Keine Dateien in der Sicherung','warn');
-    }catch(e){ toast('Datei konnte nicht gelesen werden','warn'); }
-    finally{ input.value=''; } };
-  r.readAsText(f);
-}
-
 /* --- Steuer & Belege --- */
 function taxListFilter(){
   const y=state.taxYear||'all', pf=state.taxProp||'all', cf=state.taxCc||'all', jf=state.taxPrj||'all', sf=state.taxPaid||'all';
@@ -2331,7 +2568,7 @@ function viewSteuer(){
   const paidSel=`<select class="inp" onchange="setTaxPaid(this.value)"><option value="all" ${sf==='all'?'selected':''}>Alle Zahlungsstände</option><option value="open" ${sf==='open'?'selected':''}>Offen / zu erstatten${nOpen?' ('+nOpen+')':''}</option><option value="paid" ${sf==='paid'?'selected':''}>Bezahlt</option></select>`;
   const prjSel=(db.projects||[]).length?`<select class="inp" onchange="setTaxPrj(this.value)"><option value="all" ${jf==='all'?'selected':''}>Alle Projekte</option><option value="none" ${jf==='none'?'selected':''}>ohne Projekt</option>${prjPool.map(p=>`<option value="${p.id}" ${jf===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:'';
   const groups={}; [...list].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).forEach(x=>{ const c=TAX_CATS[x.category]?x.category:'sonstiges'; (groups[c]=groups[c]||[]).push(x); });
-  const body=list.length?Object.keys(TAX_CATS).filter(c=>groups[c]).map(c=>`<div class="nav-label" style="margin:16px 2px 8px">${TAX_CATS[c]}</div><div class="cardgrid">${groups[c].map(taxCard).join('')}</div>`).join(''):empty('doc','Noch keine Belege für diese Auswahl','Sammle hier Rechnungen, Quittungen und E-Mail-Bestätigungen mit Foto oder PDF. Belege lassen sich Kostenstellen, Projekten und Mietobjekten zuordnen. Fotos und Scans vom iPhone landen zuerst im Beleg-Eingang.','openTaxdoc()','Beleg erfassen');
+  const body=list.length?Object.keys(TAX_CATS).filter(c=>groups[c]).map(c=>{ const miete=groups[c].filter(x=>x.leaseId), rest=groups[c].filter(x=>!x.leaseId); return `<div class="nav-label" style="margin:16px 2px 8px">${TAX_CATS[c]}</div>${rentSummaryHTML(miete)}${rest.length?`<div class="cardgrid">${rest.map(taxCard).join('')}</div>`:''}`; }).join(''):empty('doc','Noch keine Belege für diese Auswahl','Sammle hier Rechnungen, Quittungen und E-Mail-Bestätigungen mit Foto oder PDF. Belege lassen sich Kostenstellen, Projekten und Mietobjekten zuordnen. Fotos und Scans vom iPhone landen zuerst im Beleg-Eingang.','openTaxdoc()','Beleg erfassen');
   const nIn=(db.inbox||[]).length;
   const subF=(cf!=='all'?' · '+esc(cf==='none'?'ohne Kostenstelle':ccName(cf)):'')+(jf!=='all'?' · '+esc(jf==='none'?'ohne Projekt':prjName(jf)):'');
   return `
@@ -2339,8 +2576,8 @@ function viewSteuer(){
     <div><h1>Steuer &amp; Belege</h1><div class="sub">${list.length} ${list.length===1?'Beleg':'Belege'} · ${y==='all'?'alle Jahre':'Steuerjahr '+y}${subF}</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">${nIn?`<button class="btn" onclick="go('eingang')">Beleg-Eingang <span class="tag accent">${nIn}</span></button>`:''}<button class="btn" onclick="state.jrYear=${y==='all'?"''":"'"+y+"'"};go('jahr')">Jahresübersicht</button><button class="btn primary" onclick="openTaxdoc()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Beleg</button></div>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px">${yearSel}${ccSel}${prjSel}${paidSel}${propSel}<span style="flex:1"></span><button class="btn ghost sm" onclick="exportCsvSteuer()" title="Belege der aktuellen Auswahl als CSV (Excel/Numbers)">CSV</button><button class="btn ghost sm" onclick="exportAttachments()">Beleg-Dateien sichern</button><button class="btn ghost sm" onclick="document.getElementById('attFile').click()">Beleg-Dateien laden</button></div>
-  <div class="panel" style="margin-bottom:10px"><div class="panel-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px">${yearSel}${ccSel}${prjSel}${paidSel}${propSel}<span style="flex:1"></span><button class="btn ghost sm" onclick="exportCsvSteuer()" title="Belege der aktuellen Auswahl als CSV (Excel/Numbers)">CSV</button><button class="btn ghost sm" onclick="openBackup()">Sichern</button>${(db.trash||[]).length?`<button class="btn ghost sm" onclick="openTrash()">Papierkorb (${db.trash.length})</button>`:''}</div>
+  <div class="panel" style="margin-bottom:10px"><div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:14px 18px">
     <div class="fg" style="flex:2;min-width:220px;margin:0"><label for="qx_text">Schnellerfassung — z. B. bar bezahlt<span class="hint"> · Betrag darf im Text stehen</span></label><input id="qx_text" placeholder="z. B. Parkgebühr Fortbildung 12,50" onkeydown="if(event.key==='Enter')quickTaxdoc()"></div>
     <div class="fg" style="width:110px;margin:0"><label for="qx_amount">Betrag</label><input id="qx_amount" type="number" step="0.01" inputmode="decimal" placeholder="autom."></div>
     <div class="fg" style="width:120px;margin:0"><label for="qx_cur">Währung</label><select id="qx_cur">${CUR_OPTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>
@@ -2365,7 +2602,7 @@ function taxCard(x){
   return `<div class="icard">
     <div class="icard-top">
       <div class="icard-ico" style="background:var(--surface-3);color:var(--ink-2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h12V21l-3-1.8L12 21l-3-1.8L6 21z"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg></div>
-      <div class="ti"><div class="typ">${x.country?`<span class="fl">${flagOf(x.country)}</span>`:''}${esc(x.title||'—')}</div><div class="pv">${fmtDate(x.date)}${showProp?' · '+esc(prop.name):''}</div></div>
+      <div class="ti"><div class="tt">${esc(x.title||'—')}</div><div class="td">${x.country?`<span class="fl">${flagOf(x.country)}</span> `:''}${fmtDate(x.date)}${showProp?' · '+esc(prop.name):''}</div></div>
       ${(+x.amount)?`<div class="num" style="font-weight:700;white-space:nowrap">${fmtN(x.amount,x.currency)}</div>`:''}
     </div>
     <div class="icard-body">
@@ -2442,7 +2679,7 @@ function openTaxdoc(id,presetProp){
         <button type="button" class="btn ghost sm" onclick="recognizeReceipt()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>Inhalt erkennen</button>
         <span class="hint" id="ocrStatus"></span>
       </div>
-      <span class="hint">Foto oder PDF · Erkennung lokal (PDF-Text, QR-Rechnung, Texterkennung) · Dateien liegen nur auf diesem Gerät (Sicherung über „Beleg-Dateien sichern")</span>
+      <span class="hint">Foto oder PDF · Erkennung lokal (PDF-Text, QR-Rechnung, Texterkennung) · Dateien liegen nur auf diesem Gerät (sichern über „Sicherung" im Menü)</span>
     </div>
   `,`saveTaxdoc('${id||''}')`));
   renderAttachList(); txPaidVis();
@@ -2462,13 +2699,13 @@ async function saveTaxdoc(id){
   const keep=_pendingAttach.map(a=>a.id);
   for(const oldId of _attachBefore){ if(!keep.includes(oldId)){ try{ await fdbDel(oldId); }catch(e){} } }
   obj.attachments=_pendingAttach.map(a=>({id:a.id,name:a.name,type:a.type,size:a.size||0}));
-  if(id){ const t=db.taxdocs.find(x=>x.id===id); if(t) Object.assign(t,obj); } else { obj.id=uid(); db.taxdocs.push(obj); }
-  ibRemember(obj,obj.title,'');
+  if(id){ const t=db.taxdocs.find(x=>x.id===id); if(t){ if(t.leaseId){ const alt=+t.amount||0; obj.rentNk=alt>0?Math.min(obj.amount,r2(obj.amount*(+t.rentNk||0)/alt)):0; obj.rentCold=r2(obj.amount-obj.rentNk); } Object.assign(t,obj); } } else { obj.id=uid(); db.taxdocs.push(obj); }
+  if(!(id&&(db.taxdocs.find(x=>x.id===id)||{}).leaseId)) ibRemember(obj,obj.title,'');
   _pendingAttach=[]; _attachBefore=[];
   save(); closeModal(); render(); toast(failed?'Beleg gespeichert — '+failed+' Datei(en) konnten nicht abgelegt werden':'Beleg gespeichert');
 }
 
-function delTaxdoc(id){ confirmDel('Beleg löschen?','Der Beleg und seine angehängten Dateien werden dauerhaft entfernt.',()=>{ const t=db.taxdocs.find(x=>x.id===id); if(t)(t.attachments||[]).forEach(a=>{ try{ fdbDel(a.id).catch(()=>{}); }catch(e){} }); db.taxdocs=db.taxdocs.filter(x=>x.id!==id); save(); render(); toast('Beleg gelöscht'); }); }
+function delTaxdoc(id){ const d=db.taxdocs.find(x=>x.id===id); if(!d) return; if(!trashDoc(id)) return; save(); render(); toastUndo('In den Papierkorb gelegt: '+(d.title||'Beleg'),()=>trashRestore(id)); }
 
 /* --- Beleg-Erkennung (Foto -> Betrag/Datum/Bezeichnung) --- */
 function normAmount(s){ s=String(s).replace(/[\s']/g,''); const lc=s.lastIndexOf(','), ld=s.lastIndexOf('.');
@@ -2589,7 +2826,7 @@ function dupTrip(id){ const s=(db.trips||[]).find(x=>x.id===id); if(!s) return; 
 function openTrip(id){
   const d=id?(db.trips||[]).find(x=>x.id===id):(_tripDraft||{}); _tripDraft=null;
   const places=[...new Set((db.trips||[]).flatMap(t=>[t.from,t.to]).filter(Boolean))].slice(0,30);
-  const vehs=[...new Set([...VEH_SUGGEST,...(db.trips||[]).map(t=>t.vehicle).filter(Boolean)])];
+  const vehs=[...new Set([...(db.trips||[])].reverse().map(t=>t.vehicle).filter(Boolean))]; /* Vorschläge nur aus eigenen Fahrten, keine Kennzeichen im Code */
   const propOpts=[['','— kein Objekt —']].concat((db.properties||[]).map(p=>[p.id,p.name]));
   openModal(modalShell(id?'Fahrt bearbeiten':'Fahrt erfassen',`
     <div class="fg-row">
@@ -2597,12 +2834,12 @@ function openTrip(id){
       ${field('tr_km','Gefahrene Kilometer',d.km||'',{type:'number',step:'0.1',ph:'z. B. 240'})}
     </div>
     <div class="fg-row">
-      ${field('tr_from','Von',d.from,{ph:'z. B. Chur',datalist:places})}
-      ${field('tr_to','Nach',d.to,{ph:'z. B. Schallstadt',datalist:places})}
+      ${field('tr_from','Von',d.from,{ph:'Startort',datalist:places})}
+      ${field('tr_to','Nach',d.to,{ph:'Zielort',datalist:places})}
     </div>
     <div class="fg-row">
       ${field('tr_purpose','Zweck',d.purpose||'heimfahrt',{type:'select',options:Object.entries(TRIP_PURPOSES)})}
-      ${field('tr_vehicle','Fahrzeug',d.vehicle||'',{ph:'z. B. VW Polo (FR-M 7769)',datalist:vehs})}
+      ${field('tr_vehicle','Fahrzeug',d.vehicle||'',{ph:'z. B. Kleinwagen, Kennzeichen',datalist:vehs})}
     </div>
     ${field('tr_prop','Mietobjekt (bei Objekt-Fahrten)',d.propertyId||'',{type:'select',options:propOpts})}
     ${field('tr_notes','Notiz',d.notes,{type:'textarea',ph:'Anlass, Besonderheiten …'})}
@@ -2616,59 +2853,276 @@ function saveTrip(id){
 }
 function delTrip(id){ confirmDel('Fahrt löschen?','Der Eintrag wird dauerhaft entfernt.',()=>{ db.trips=db.trips.filter(x=>x.id!==id); save(); render(); toast('Fahrt gelöscht'); }); }
 
-/* --- Immobilien --- */
+/* --- Immobilien: Einheiten, Mietverhältnisse, Mieteingang ---
+   Mieten werden nicht vorab angelegt: Das Soll ergibt sich aus dem Mietverhältnis (Kaltmiete + Nebenkosten mit "gilt ab").
+   Erst der Geldeingang erzeugt einen Beleg der Kategorie "Vermietung — Einnahmen" mit leaseId und rentMonth. Dadurch stimmen
+   Belegliste, Jahresübersicht und Mieteingang immer überein. */
+const MONATE=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const RENT_DAY=5;
+const RENT_ST={ bezahlt:['bezahlt','st-ok','✓'], teil:['Teilzahlung','st-open','½'], offen:['offen','st-open','○'], ueber:['überfällig','st-over','!'], kommt:['noch nicht fällig','','·'], vorher:['nicht verfolgt','','–'], frei:['keine Miete vereinbart','','–'] };
+function r2(n){ return Math.round((+n||0)*100)/100; }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function ymAdd(ym,n){ const [y,m]=ym.split('-').map(Number), d=new Date(y,m-1+n,1); return d.getFullYear()+'-'+pad2(d.getMonth()+1); }
+function ymLabel(ym){ const [y,m]=String(ym).split('-').map(Number); return (MONATE[m-1]||'')+' '+y; }
+function ymLast(ym){ const [y,m]=ym.split('-').map(Number); return ym+'-'+pad2(new Date(y,m,0).getDate()); }
+function fmtDM(iso){ return iso?iso.slice(8,10)+'.'+iso.slice(5,7)+'.':''; }
+function propById(id){ return id?((db.properties||[]).find(p=>p.id===id)||null):null; }
+function unitById(id){ return id?((db.units||[]).find(u=>u.id===id)||null):null; }
+function leaseById(id){ return id?((db.leases||[]).find(l=>l.id===id)||null):null; }
+function unitsOf(pid){ return (db.units||[]).filter(u=>u.propertyId===pid).sort((a,b)=>a.name.localeCompare(b.name,'de',{numeric:true})); }
+function leasesOf(unitId){ return (db.leases||[]).filter(l=>l.unitId===unitId).sort((a,b)=>(b.start||'').localeCompare(a.start||'')); }
+function leaseProp(l){ const u=unitById(l.unitId); return u?propById(u.propertyId):null; }
+function leaseWhere(l){ const u=unitById(l.unitId), p=leaseProp(l); return [u&&u.name,p&&p.name].filter(Boolean).join(' · '); }
+function propCur(pid){ const c=ccForProperty(pid); return (c&&c.currency)||ccGuessCur(propById(pid)); }
+function leaseCur(l){ const p=leaseProp(l); return p?propCur(p.id):'EUR'; }
+function leaseActive(l,ym){ return (l.start||'').slice(0,7)<=ym&&(!l.end||l.end.slice(0,7)>=ym); }
+function leaseTerm(l,ym){ let t=l.terms[0]; l.terms.forEach(x=>{ if(!x.from||x.from<=ym) t=x; }); return t||{cold:0,nk:0}; }
+function rentDue(l,ym){ return ym+'-'+pad2(Math.min(+ymLast(ym).slice(8),l.dueDay||RENT_DAY)); }
+/* Wird aus migrate() aufgerufen */
+function migrateRent(d){
+  ['units','leases','trash'].forEach(k=>{ if(!Array.isArray(d[k])) d[k]=[]; d[k]=d[k].filter(x=>x&&typeof x==='object'); });
+  d.units.forEach(u=>{ if(!u.id)u.id=uid(); u.name=String(u.name||'Einheit'); u.area=+u.area||0; if(u.propertyId==null)u.propertyId=''; if(u.notes==null)u.notes=''; });
+  d.leases.forEach(l=>{ if(!l.id)l.id=uid(); ['unitId','tenant','start','end','depositNote','notes'].forEach(k=>{ if(l[k]==null)l[k]=''; }); l.dueDay=+l.dueDay||RENT_DAY; l.deposit=+l.deposit||0;
+    l.terms=(Array.isArray(l.terms)&&l.terms.length?l.terms:[{from:'',cold:0,nk:0}]).map((t,i)=>({from:i?String(t.from||'').slice(0,7):'',cold:r2(t.cold),nk:r2(t.nk)})).sort((a,b)=>a.from.localeCompare(b.from));
+    if(!/^\d{4}-\d{2}$/.test(l.track||'')) l.track=ymNow(); });
+  d.properties.forEach(p=>{ if(p.nkEnd==null) p.nkEnd=12; if(!p.nkDone||typeof p.nkDone!=='object') p.nkDone={}; });
+}
+
+/* ---------- Soll und Ist ---------- */
+function rentIndex(){ const m=new Map(); (db.taxdocs||[]).forEach(d=>{ if(!d.leaseId||!d.rentMonth||d.paid===false) return; const k=d.leaseId+'|'+d.rentMonth; if(!m.has(k)) m.set(k,[]); m.get(k).push(d); }); return m; }
+function rentState(l,ym,ix){
+  const t=leaseTerm(l,ym), soll=r2(t.cold+t.nk), ds=(ix||rentIndex()).get(l.id+'|'+ym)||[], ist=r2(ds.reduce((s,d)=>s+(+d.amount||0),0)), due=rentDue(l,ym);
+  const o={soll,ist,ds,due,rest:r2(Math.max(0,soll-ist)),st:''};
+  if(ds.length&&(ist>=soll-0.004||ds.some(d=>d.rentDone))) o.st='bezahlt';
+  else if(!ds.length&&soll<=0) o.st='frei';
+  else if(!ds.length&&ym<l.track) o.st='vorher';
+  else if(todayISO()>due) o.st='ueber';
+  else o.st=ist>0?'teil':(ym>ymNow()?'kommt':'offen');
+  return o;
+}
+function rentOverdue(ix){ ix=ix||rentIndex(); const out=[], now=ymNow(); (db.leases||[]).forEach(l=>{ if(!l.start||!leaseProp(l)) return; let ym=l.track>l.start.slice(0,7)?l.track:l.start.slice(0,7); for(let i=0;ym<=now&&i<240;i++,ym=ymAdd(ym,1)){ if(!leaseActive(l,ym)) continue; const s=rentState(l,ym,ix); if(s.st==='ueber') out.push({l,ym,s}); } }); return out.sort((a,b)=>a.ym.localeCompare(b.ym)); }
+/* Steuerjahr: Es zählt das Jahr des Eingangs. Ausnahme § 11 Abs. 1 Satz 2 EStG: Januarmiete, die ab dem 22.12. eingeht und bis zum 10.1. fällig ist. */
+function rentTaxYear(l,ym,pay){ const py=+pay.slice(0,4), my=+ym.slice(0,4); return leaseCur(l)!=='CHF'&&ym.slice(5)==='01'&&my===py+1&&pay.slice(5)>='12-22'&&(l.dueDay||RENT_DAY)<=10?my:py; }
+function rentDefaultDate(ym){ const t=todayISO(); if(ym>ymNow()) return t; const due=ym+'-'+pad2(RENT_DAY); return t<due?t:due; }
+function rentMake(l,ym,o){
+  const t=leaseTerm(l,ym), soll=r2(t.cold+t.nk), amount=r2(o.amount), nk=o.nk!=null?Math.min(amount,r2(o.nk)):(soll>0?Math.min(amount,r2(amount*t.nk/soll)):0), p=leaseProp(l), u=unitById(l.unitId), cur=leaseCur(l);
+  return ibSyncLinks({ id:uid(), title:'Miete '+ym.slice(5)+'/'+ym.slice(0,4)+' · '+[l.tenant,u&&u.name].filter(Boolean).join(' · '), date:o.date, year:o.year||rentTaxYear(l,ym,o.date), country:cur==='CHF'?'ch':'de', category:'einnahme', amount, currency:cur, propertyId:p?p.id:'', costCenterId:'', projectId:'', umlage:false, invoiceNo:'', paid:true, paidDate:o.date, paidMethod:o.method||'ueberweisung', paidRef:'', dueDate:'', payee:'', source:'Mieteingang', notes:o.notes||'', attachments:[], leaseId:l.id, unitId:l.unitId, rentMonth:ym, rentCold:r2(amount-nk), rentNk:nk, rentDone:!!o.done });
+}
+function rentUndo(ids){ return ()=>{ db.taxdocs=db.taxdocs.filter(d=>!ids.includes(d.id)); save(); render(); }; }
+function rentDateField(ym){ const v=val('rent_date')||state.rentDate||''; return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:rentDefaultDate(ym); }
+function rentQuick(lid,ym){ const l=leaseById(lid); if(!l) return; const s=rentState(l,ym); if(!(s.rest>0)) return; const d=rentMake(l,ym,{amount:s.rest,date:rentDateField(ym)}); db.taxdocs.push(d); save(); render(); toastUndo('Gebucht: '+l.tenant+' · '+fmtN(d.amount,d.currency),rentUndo([d.id])); }
+function rentAll(ym){ const ix=rentIndex(), date=rentDateField(ym), neu=[]; rentRows(ym,ix).forEach(({l,s})=>{ if(rentIsOpen(s)) neu.push(rentMake(l,ym,{amount:s.rest,date})); }); if(!neu.length) return; db.taxdocs.push(...neu); save(); render(); toastUndo(neu.length+(neu.length===1?' Miete':' Mieten')+' für '+ymLabel(ym)+' gebucht',rentUndo(neu.map(d=>d.id))); }
+
+/* ---------- Nebenkosten: Vorauszahlungen und Abrechnungsfrist ---------- */
+function nkStand(pid,y){ const cur=propCur(pid), ds=(db.taxdocs||[]).filter(d=>d.propertyId===pid&&(d.currency||'EUR')===cur);
+  const voraus=r2(ds.filter(d=>d.leaseId&&d.paid!==false&&String(d.rentMonth||'').slice(0,4)===String(y)).reduce((s,d)=>s+(+d.rentNk||0),0)); return {cur,voraus}; }
+/* § 556 Abs. 3 BGB: Abrechnung bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums */
+function nkOpen(p){
+  const em=+p.nkEnd; if(!em||propCur(p.id)!=='EUR') return []; const out=[], heute=new Date(); heute.setHours(0,0,0,0);
+  const ls=unitsOf(p.id).flatMap(u=>leasesOf(u.id)); if(!ls.length) return out;
+  for(let y=heute.getFullYear()-2;y<=heute.getFullYear();y++){
+    const ende=new Date(y,em,0), frist=new Date(y+1,em,0), key=y+'-'+pad2(em); if(ende>=heute||daysUntil(frist)<-60||p.nkDone[key]) continue;
+    const monate=Array.from({length:12},(_,i)=>ymAdd(key,i-11)); if(!ls.some(l=>monate.some(m=>leaseActive(l,m)&&leaseTerm(l,m).nk>0))) continue;
+    out.push({key,frist,label:em===12?String(y):pad2(+monate[0].slice(5))+'/'+monate[0].slice(0,4)+' bis '+pad2(em)+'/'+y});
+  }
+  return out;
+}
+function nkDone(pid,key){ const p=propById(pid); if(!p) return; p.nkDone[key]=todayISO(); save(); render(); toastUndo('Abrechnung als erledigt markiert',()=>{ delete p.nkDone[key]; save(); render(); }); }
+
+/* ---------- Ansicht ---------- */
+const ICO_EDIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>';
+const ICO_DEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg>';
+const ICO_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+function rentTag(l,s){
+  const c=leaseCur(l), T=(cls,t)=>`<span class="tag ${cls}">${t}</span>`;
+  if(s.st==='bezahlt'){ const dt=s.ds.map(d=>d.paidDate||d.date||'').sort().pop(); return T('st-ok','bezahlt '+fmtDM(dt))+(s.ist<s.soll-0.004?T('muted',fmtN(s.soll-s.ist,c)+' weniger, erledigt'):s.ist>s.soll+0.004?T('muted',fmtN(s.ist-s.soll,c)+' zu viel'):''); }
+  if(s.st==='ueber') return T('st-over','überfällig seit '+fmtDM(s.due))+(s.ist>0?T('st-open','es fehlen '+fmtN(s.rest,c)):'');
+  if(s.st==='teil') return T('st-open','Teilzahlung, es fehlen '+fmtN(s.rest,c));
+  if(s.st==='offen') return T('st-open','offen bis '+fmtDM(s.due));
+  if(s.st==='kommt') return T('muted','fällig bis '+fmtDM(s.due));
+  return T('muted',RENT_ST[s.st][0]);
+}
+function rentRows(ym,ix){ return (db.leases||[]).filter(l=>leaseProp(l)&&leaseActive(l,ym)).map(l=>({l,s:rentState(l,ym,ix)})).sort((a,b)=>leaseProp(a.l).name.localeCompare(leaseProp(b.l).name,'de')||unitById(a.l.unitId).name.localeCompare(unitById(b.l.unitId).name,'de',{numeric:true})); }
+function rentIsOpen(s){ return s.st==='offen'||s.st==='teil'||s.st==='ueber'; }
+function rentCanBook(s){ return s.rest>0&&s.st!=='bezahlt'&&s.st!=='frei'; }
+function rentNav(n){ state.rentMonth=n?ymAdd(state.rentMonth||ymNow(),n):''; state.rentDate=''; render(); }
+function rentPanel(ix){
+  const ym=state.rentMonth||ymNow(), rows=rentRows(ym,ix), alt=rentOverdue(ix).filter(o=>o.ym!==ym);
+  const sum=f=>{ const o={}; rows.forEach(({l,s})=>{ if(s.st==='vorher') return; const c=leaseCur(l); o[c]=(o[c]||0)+f(s); }); return Object.keys(o).length?Object.entries(o).map(([c,v])=>fmtN(v,c)).join(' · '):'—'; };
+  const offen=rows.filter(({s})=>rentIsOpen(s)), buchbar=rows.some(({s})=>rentCanBook(s));
+  const row=(l,m,s,btn)=>`<div class="rent-row"><div class="rr-main"><b>${esc(l.tenant)}</b><span>${esc(leaseWhere(l))}${m!==ym?' · <strong>'+ymLabel(m)+'</strong>':''}</span></div><div class="rr-amt num">${fmtN(m!==ym?s.rest:s.soll,leaseCur(l))}</div><div class="rr-st">${rentTag(l,s)}</div><div class="rr-act">${btn}<button class="icon-btn" onclick="openRent('${l.id}','${m}')" aria-label="Einzelheiten ${ymLabel(m)}" title="Anderer Betrag, anderes Datum, Buchungen">${ICO_EDIT}</button></div></div>`;
+  return `<div class="panel rent">
+    <div class="panel-head rent-head"><h2><span class="pin"></span>Mieteingang</h2>
+      <div class="rent-nav"><button class="icon-btn" onclick="rentNav(-1)" aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${ymLabel(ym)}</b><button class="icon-btn" onclick="rentNav(1)" aria-label="Nächster Monat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>${ym!==ymNow()?'<button class="btn ghost sm" onclick="rentNav(0)">Aktueller Monat</button>':''}</div></div>
+    ${rows.length?`<div class="rent-sum"><span>Vereinbart <b class="num">${sum(s=>s.soll)}</b></span><span>Eingegangen <b class="num">${sum(s=>s.ist)}</b></span><span>Offen <b class="num">${sum(s=>s.st==='bezahlt'?0:s.rest)}</b></span></div>
+    ${rows.map(({l,s})=>row(l,ym,s,rentCanBook(s)?`<button class="btn sm${rentIsOpen(s)?' primary':''}" onclick="rentQuick('${l.id}','${ym}')">${s.ist>0?'Rest eingegangen':'Eingegangen'}</button>`:'')).join('')}
+    ${buchbar?`<div class="rent-foot"><label for="rent_date">Buchen mit Eingangsdatum</label><input id="rent_date" class="inp" type="date" value="${esc(state.rentDate||rentDefaultDate(ym))}" onchange="state.rentDate=this.value">${offen.length>1?`<button class="btn sm" onclick="rentAll('${ym}')">Alle ${offen.length} offenen buchen</button>`:''}</div>`:''}`:`<div class="jr-empty">Im ${ymLabel(ym)} läuft kein Mietverhältnis.</div>`}
+    ${alt.length?`<div class="rent-alt">Rückstände aus anderen Monaten</div>${alt.slice(0,8).map(o=>row(o.l,o.ym,o.s,`<button class="btn sm" onclick="openRent('${o.l.id}','${o.ym}')">Buchen</button>`)).join('')}${alt.length>8?`<div class="jr-empty">und ${alt.length-8} weitere</div>`:''}`:''}
+  </div>`;
+}
+function rentStrip(l,y,ix){ return `<div class="strip">${JR_MON.map((m,i)=>{ const ym=y+'-'+pad2(i+1); if(!leaseActive(l,ym)) return `<span class="sc none" title="${ymLabel(ym)}: nicht vermietet an ${esc(l.tenant)}"><b>${m}</b><i>&nbsp;</i></span>`; const t=RENT_ST[rentState(l,ym,ix).st]; return `<button type="button" class="sc ${t[1]}" onclick="openRent('${l.id}','${ym}')" title="${ymLabel(ym)}: ${t[0]}" aria-label="${ymLabel(ym)}, ${esc(l.tenant)}: ${t[0]}"><b>${m}</b><i>${t[2]}</i></button>`; }).join('')}</div>`; }
+function setImmoYear(v){ state.immoYear=v; render(); }
 function viewImmobilien(){
-  const props=db.properties||[];
-  const cy=String(new Date().getFullYear());
-  const y=(state.taxYear&&state.taxYear!=='all')?state.taxYear:cy;
-  const body=props.length?`<div class="cardgrid">${props.map(p=>propCard(p,y)).join('')}</div>`:empty('doc','Noch keine Immobilien angelegt','Lege deine Mietobjekte an. Danach kannst du jedem Objekt Belege und Ereignisse zuordnen (Handwerker, Grundsteuer, Versicherung, Mieteinnahmen …) — mit Kennzeichnung, was auf die Mieter umlegbar ist. Die Jahresübersicht liefert die Zahlen für Steuererklärung und Nebenkostenabrechnung.','openProperty()','Immobilie anlegen');
+  const props=db.properties||[], cy=String(new Date().getFullYear()), hatMiete=(db.leases||[]).length>0;
+  const years=[...new Set((db.taxdocs||[]).filter(d=>d.propertyId).map(jrDocYear).filter(v=>/^\d{4}$/.test(v)).concat(cy,state.immoYear||[]))].sort().reverse();
+  const y=years.includes(state.immoYear)?state.immoYear:cy, ix=rentIndex(), nU=(db.units||[]).length;
+  if(!props.length) return `<div class="page-head"><div><h1>Immobilien</h1><div class="sub">Noch keine Objekte</div></div></div>${empty('doc','Noch keine Immobilien angelegt','Lege zuerst das Haus an, danach die Mietverhältnisse. Dann siehst du jeden Monat, welche Miete eingegangen ist, und die Jahresübersicht füllt sich von selbst.','openProperty()','Immobilie anlegen')}`;
   return `
   <div class="page-head">
-    <div><h1>Immobilien</h1><div class="sub">${props.length} ${props.length===1?'Objekt':'Objekte'} · Kennzahlen für ${y}</div></div>
-    <button class="btn primary" onclick="openProperty()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Immobilie</button>
+    <div><h1>Immobilien</h1><div class="sub">${props.length} ${props.length===1?'Objekt':'Objekte'}${nU?' · '+nU+(nU===1?' Einheit':' Einheiten'):''}</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="openProperty()">${ICO_PLUS}Immobilie</button><button class="btn primary" onclick="openLease()">${ICO_PLUS}Mietverhältnis</button></div>
   </div>
-  ${body}`;
+  ${hatMiete?rentPanel(ix):`<div class="safety"><div><b>Neu: Mieteingang mit einem Klick.</b> Lege je Wohnung das Mietverhältnis an. Danach zeigt diese Seite jeden Monat, welche Miete bezahlt, offen oder überfällig ist, und bucht den Eingang direkt in die Jahresübersicht.<div class="sh-act"><button class="btn primary sm" onclick="openLease()">Erstes Mietverhältnis anlegen</button></div></div></div>`}
+  <div class="immo-bar"><select class="inp" onchange="setImmoYear(this.value)" aria-label="Jahr">${years.map(v=>`<option value="${v}" ${v===y?'selected':''}>Jahr ${v}</option>`).join('')}</select>${hatMiete?`<div class="legend">${['bezahlt','teil','offen','ueber'].map(k=>`<span><i class="sc ${RENT_ST[k][1]}">${RENT_ST[k][2]}</i>${RENT_ST[k][0]}</span>`).join('')}</div>`:''}</div>
+  <div class="propgrid">${props.map(p=>propCard(p,y,ix)).join('')}</div>`;
 }
-function propCard(p,y){
-  const docs=(db.taxdocs||[]).filter(x=>x.propertyId===p.id&&String(x.year)===String(y));
-  const exp=sumByCur(docs.filter(x=>x.category!=='einnahme'&&x.category!=='privat'));
-  const uml=sumByCur(docs.filter(x=>x.umlage&&x.category!=='einnahme'));
-  const inc=sumByCur(docs.filter(x=>x.category==='einnahme'));
+function propCard(p,y,ix){
+  const docs=(db.taxdocs||[]).filter(x=>x.propertyId===p.id&&String(x.year)===String(y)&&x.category!=='privat'), kosten=docs.filter(x=>x.category!=='einnahme'), inc=docs.filter(x=>x.category==='einnahme');
+  const res={}; inc.forEach(d=>{ const c=d.currency||'EUR'; res[c]=(res[c]||0)+(+d.amount||0); }); kosten.forEach(d=>{ const c=d.currency||'EUR'; res[c]=(res[c]||0)-(+d.amount||0); });
+  const us=unitsOf(p.id), now=ymNow(), nk=nkStand(p.id,y), frei=us.filter(u=>!leasesOf(u.id).some(l=>leaseActive(l,now))).length;
+  const unitHTML=u=>{ const ls=leasesOf(u.id), jahr=ls.filter(l=>JR_MON.some((m,i)=>leaseActive(l,y+'-'+pad2(i+1)))), akt=ls.some(l=>leaseActive(l,now));
+    return `<div class="unit"><div class="u-head"><b>${esc(u.name)}</b><span class="t-sub">${u.area?u.area.toLocaleString('de-DE')+' m²':''}</span>${akt?'':'<span class="tag muted">leer</span>'}<span style="flex:1"></span><button class="icon-btn" onclick="openUnit('${u.id}')" aria-label="Einheit ${esc(u.name)} bearbeiten">${ICO_EDIT}</button></div>
+      ${jahr.map(l=>{ const t=leaseTerm(l,now>=y+'-01'&&now<=y+'-12'?now:y+'-12'), c=leaseCur(l); return `<button type="button" class="u-lease" onclick="openLease('${l.id}')"><span><b>${esc(l.tenant)}</b> seit ${fmtDM(l.start)}${l.start.slice(0,4)}${l.end?' bis '+fmtDM(l.end)+l.end.slice(0,4):''}</span><span class="num">${fmtN(t.cold+t.nk,c)}<small>${fmtN(t.cold,c)} + ${fmtN(t.nk,c)} NK</small></span></button>${rentStrip(l,y,ix)}`; }).join('')||`<div class="jr-empty" style="padding:6px 0 10px">${ls.length?'In '+y+' nicht vermietet. ':'Noch kein Mietverhältnis. '}<button type="button" class="lnk" onclick="openLease('','${u.id}')">Anlegen</button></div>`}</div>`; };
   return `<div class="icard">
     <div class="icard-top">
-      <div class="icard-ico" style="background:var(--surface-3);color:var(--ink-2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="7" height="12"/><rect x="13.5" y="3" width="7" height="18"/><path d="M6.5 12.5h1M6.5 16h1M16.5 7h1M16.5 11h1M16.5 15h1"/></svg></div>
-      <div class="ti"><div class="typ">${esc(p.name||'—')}</div><div class="pv">${esc(p.address||'')}</div></div>
+      <div class="icard-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="7" height="12"/><rect x="13.5" y="3" width="7" height="18"/><path d="M6.5 12.5h1M6.5 16h1M16.5 7h1M16.5 11h1M16.5 15h1"/></svg></div>
+      <div class="ti"><div class="pv" style="margin:0">${esc(p.name||'—')}</div><div class="t-sub" style="font-family:inherit">${esc(p.address||'')}</div></div>${frei?`<span class="tag muted">${frei} leer</span>`:''}
     </div>
     <div class="icard-body">
-      <div class="kv"><span class="k">Belege ${y}</span><span class="v">${docs.length}</span></div>
-      <div class="kv"><span class="k">Kosten ${y}</span><span class="v" style="font-weight:600">${fmtSums(exp)}</span></div>
-      <div class="kv"><span class="k">davon umlagefähig</span><span class="v">${fmtSums(uml)}</span></div>
-      <div class="kv"><span class="k">Einnahmen ${y}</span><span class="v">${fmtSums(inc)}</span></div>
+      ${nkOpen(p).map(k=>`<div class="nk-frist${daysUntil(k.frist)<0?' over':''}"><span><b>Nebenkostenabrechnung ${k.label}</b> muss bis ${fmtDM(localISO(k.frist))}${k.frist.getFullYear()} beim Mieter sein.</span><button class="btn sm" onclick="nkDone('${p.id}','${k.key}')">Erledigt</button></div>`).join('')}
+      <div class="kv"><span class="k">Einnahmen ${y}</span><span class="v num">${fmtSums(sumByCur(inc))}</span></div>
+      <div class="kv"><span class="k">Kosten ${y}</span><span class="v num">${fmtSums(sumByCur(kosten))}${kosten.some(x=>x.paid===false)?`<small>davon offen ${fmtSums(sumByCur(kosten.filter(x=>x.paid===false)))}</small>`:''}</span></div>
+      <div class="kv"><span class="k">davon umlagefähig</span><span class="v num">${fmtSums(sumByCur(kosten.filter(x=>x.umlage)))}</span></div>
+      ${nk.voraus?`<div class="kv"><span class="k">Nebenkosten-Vorauszahlungen ${y}</span><span class="v num">${fmtN(nk.voraus,nk.cur)}</span></div>`:''}
+      <div class="kv"><span class="k">Überschuss ${y}</span><span class="v num" style="font-weight:700">${fmtSums(res)}</span></div>
+      ${us.map(unitHTML).join('')}
       ${p.notes?`<div class="icard-note">${esc(p.notes)}</div>`:''}
     </div>
     <div class="icard-foot">
+      <button class="btn ghost sm" onclick="openLease('','','${p.id}')">+ Mietverhältnis</button>
       <button class="btn ghost sm" onclick="openTaxdoc('','${p.id}')">+ Beleg</button>
-      <button class="btn ghost sm" onclick="showDocsForProp('${p.id}')">Belege anzeigen</button>
-      <button class="icon-btn" onclick="openProperty('${p.id}')" aria-label="Bearbeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg></button>
-      <button class="icon-btn del" onclick="delProperty('${p.id}')" aria-label="Löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button>
+      <button class="btn ghost sm" onclick="showDocsForProp('${p.id}')">Belege</button>
+      <button class="icon-btn" onclick="openProperty('${p.id}')" aria-label="Immobilie bearbeiten">${ICO_EDIT}</button>
+      <button class="icon-btn del" onclick="delProperty('${p.id}')" aria-label="Immobilie löschen">${ICO_DEL}</button>
     </div>
   </div>`;
 }
+
+/* ---------- Dialoge: Immobilie, Einheit ---------- */
 function openProperty(id){
-  const d=id?(db.properties||[]).find(x=>x.id===id):{};
+  const d=id?propById(id):{};
   openModal(modalShell(id?'Immobilie bearbeiten':'Immobilie anlegen',`
     ${field('pr_name','Bezeichnung',d.name,{ph:'z. B. Miethaus Musterstraße 12'})}
     ${field('pr_address','Adresse',d.address,{ph:'Straße, PLZ Ort'})}
-    ${field('pr_notes','Notiz',d.notes,{type:'textarea',ph:'Mieter, Baujahr, Besonderheiten …'})}
+    ${field('pr_nk','Nebenkosten werden abgerechnet zum Ende von',d.nkEnd==null?12:d.nkEnd,{type:'select',options:MONATE.map((m,i)=>[i+1,m+(i===11?' (Kalenderjahr)':'')]).reverse().concat([[0,'keine Abrechnung, Pauschale oder Eigennutzung']])})}
+    ${field('pr_notes','Notiz',d.notes,{type:'textarea',ph:'Baujahr, Verwaltung, Besonderheiten …'})}
   `,`saveProperty('${id||''}')`));
 }
 function saveProperty(id){
-  const obj={ name:val('pr_name'), address:val('pr_address'), notes:val('pr_notes') };
+  const obj={ name:val('pr_name'), address:val('pr_address'), nkEnd:+val('pr_nk')||0, notes:val('pr_notes') };
   if(!obj.name){ toast('Bitte eine Bezeichnung angeben','warn'); return; }
-  if(id){ const p=db.properties.find(x=>x.id===id); if(p) Object.assign(p,obj); } else { obj.id=uid(); db.properties.push(obj); }
+  if(id){ const p=propById(id); if(p) Object.assign(p,obj); } else { obj.id=uid(); obj.nkDone={}; db.properties.push(obj); ccEnsureProperties(db); }
   save(); closeModal(); render(); toast('Immobilie gespeichert');
 }
-function delProperty(id){ confirmDel('Immobilie löschen?','Das Objekt wird entfernt. Bereits erfasste Belege bleiben erhalten und erscheinen dann unter „Allgemein".',()=>{ db.properties=db.properties.filter(x=>x.id!==id); if(state.taxProp===id) state.taxProp='all'; save(); render(); toast('Immobilie gelöscht'); }); }
+function delProperty(id){
+  const us=unitsOf(id), ls=us.flatMap(u=>leasesOf(u.id)), alt={properties:db.properties,units:db.units,leases:db.leases};
+  confirmDel('Immobilie löschen?','Das Objekt wird entfernt'+(ls.length?', ebenso '+(us.length===1?'die Einheit':'die '+us.length+' Einheiten')+' und '+(ls.length===1?'das Mietverhältnis':'die '+ls.length+' Mietverhältnisse'):'')+'. Belege und gebuchte Mieten bleiben erhalten.',()=>{
+    db.properties=db.properties.filter(x=>x.id!==id); db.units=db.units.filter(u=>u.propertyId!==id); db.leases=db.leases.filter(l=>!ls.includes(l)); if(state.taxProp===id) state.taxProp='all'; save(); render();
+    toastUndo('Immobilie gelöscht',()=>{ Object.assign(db,alt); save(); render(); }); });
+}
+function openUnit(id,pid){
+  const u=id?unitById(id):{propertyId:pid}; if(!u) return; const n=id?leasesOf(id).length:0, frueher=id?leasesOf(id):[];
+  openModal(modalShell(id?'Einheit bearbeiten':'Einheit anlegen',`
+    <div class="fg-row">${field('un_name','Bezeichnung',u.name,{ph:'z. B. EG links'})}${field('un_area','Wohnfläche in m²',u.area||'',{type:'number',step:'0.01'})}</div>
+    ${field('un_notes','Notiz',u.notes,{type:'textarea',ph:'Zimmer, Keller, Stellplatz …'})}
+    ${frueher.length?`<div class="section-div">Mietverhältnisse</div>${frueher.map(l=>`<button type="button" class="u-lease" onclick="openLease('${l.id}')"><span><b>${esc(l.tenant)}</b> ${fmtDate(l.start)} bis ${l.end?fmtDate(l.end):'heute'}</span></button>`).join('')}`:''}
+    ${id?`<div style="margin-top:14px"><button type="button" class="btn ghost sm" style="color:var(--danger)" onclick="delUnit('${id}')" ${n?'disabled title="Erst die Mietverhältnisse löschen"':''}>Einheit löschen</button></div>`:''}
+  `,`saveUnit('${id||''}','${u.propertyId||''}')`));
+}
+function saveUnit(id,pid){ const o={name:val('un_name'),area:num(val('un_area')),notes:val('un_notes')}; if(!o.name){ toast('Bitte eine Bezeichnung angeben','warn'); return; } if(id) Object.assign(unitById(id),o); else db.units.push(Object.assign({id:uid(),propertyId:pid},o)); save(); closeModal(); render(); toast('Einheit gespeichert'); }
+function delUnit(id){ if(leasesOf(id).length) return; const alt=db.units; db.units=db.units.filter(u=>u.id!==id); save(); closeModal(); render(); toastUndo('Einheit gelöscht',()=>{ db.units=alt; save(); render(); }); }
+
+/* ---------- Dialog: Mietverhältnis ---------- */
+let _tm=[];
+function openLease(id,unitId,pid){
+  if(!(db.properties||[]).length){ toast('Bitte zuerst eine Immobilie anlegen','warn'); openProperty(); return; }
+  const l=id?leaseById(id):{}; if(!l) return; const u=unitById(l.unitId||unitId), prop=u?u.propertyId:(pid||db.properties[0].id);
+  _tm=(l.terms||[{from:'',cold:'',nk:''}]).map(t=>Object.assign({},t));
+  openModal(modalShell(id?'Mietverhältnis bearbeiten':'Mietverhältnis anlegen',`
+    <div class="fg-row">
+      ${field('ls_prop','Immobilie',prop,{type:'select',options:db.properties.map(p=>[p.id,esc(p.name)]),onchange:'leaseUnits()'})}
+      <div class="fg"><label for="ls_unit">Einheit<span class="hint"> · wählen oder neu eintippen</span></label><input id="ls_unit" list="ls_units" autocomplete="off" value="${esc(u?u.name:'')}" placeholder="z. B. EG links" onchange="leaseArea()"><datalist id="ls_units"></datalist></div>
+    </div>
+    <div class="fg-row">${field('ls_tenant','Mieter',l.tenant,{ph:'Name laut Mietvertrag'})}${field('ls_area','Wohnfläche in m²',(u&&u.area)||'',{type:'number',step:'0.01'})}</div>
+    <div class="fg-row">${field('ls_start','Beginn',l.start||'',{type:'date'})}${field('ls_end','Ende',l.end||'',{type:'date',hint:'leer = unbefristet'})}</div>
+    <div class="section-div">Miete je Monat</div>
+    <div id="ls_terms"></div>
+    <button type="button" class="btn ghost sm" onclick="termAdd()">+ Mietänderung</button>
+    <div class="fg-row" style="margin-top:16px">
+      ${field('ls_day','Erwartet bis (Tag im Monat)',l.dueDay||RENT_DAY,{type:'number',step:'1'})}
+      ${field('ls_track','Eingang verfolgen ab Monat',(l.track||ymNow())+'-01',{type:'date'})}
+    </div>
+    ${id?'':'<div class="icard-note" style="margin:-4px 0 14px">Hast du Mieten bisher als Sammelbeleg erfasst, dann verfolge erst ab dem Monat danach. Sonst wären sie doppelt gebucht.</div>'}
+    <div class="fg-row">${field('ls_dep','Kaution',l.deposit||'',{type:'number',step:'0.01',hint:'zählt nicht als Einnahme'})}${field('ls_depn','Wo hinterlegt',l.depositNote,{ph:'z. B. Kautionskonto, erhalten am 01.04.'})}</div>
+    ${field('ls_notes','Notiz',l.notes,{type:'textarea'})}
+    ${!_cryptoKey&&cryptoAvailable()?'<div class="icard-note">Hier stehen Namen und Mieten anderer Personen. Schütze die App dafür mit einem Passwort (Einstellungen &amp; Sicherheit).</div>':''}
+    ${id?`<div style="margin-top:12px"><button type="button" class="btn ghost sm" style="color:var(--danger)" onclick="delLease('${id}')">Mietverhältnis löschen</button></div>`:''}
+  `,`saveLease('${id||''}')`));
+  termRender(); leaseUnits();
+}
+function leaseUnits(){ const dl=document.getElementById('ls_units'); if(dl) dl.innerHTML=unitsOf(val('ls_prop')).map(u=>`<option value="${esc(u.name)}">`).join(''); }
+function leaseArea(){ const u=unitsOf(val('ls_prop')).find(x=>nrm(x.name)===nrm(val('ls_unit'))), a=document.getElementById('ls_area'); if(u&&a&&!a.value&&u.area) a.value=u.area; }
+function termRead(){ document.querySelectorAll('#ls_terms .termrow:not(.th)').forEach((r,i)=>{ const g=c=>{ const e=r.querySelector('.'+c); return e?e.value:''; }; _tm[i]={from:i?g('tm_from').slice(0,7):'',cold:g('tm_cold'),nk:g('tm_nk')}; }); }
+function termRender(){ const el=document.getElementById('ls_terms'); if(!el) return; el.innerHTML=`<div class="termrow th"><span>gilt ab</span><span>Kaltmiete</span><span>Nebenkosten</span><span></span></div>`+_tm.map((t,i)=>`<div class="termrow">${i?`<input type="date" class="tm_from" aria-label="gilt ab" value="${t.from?t.from+'-01':''}">`:'<span class="tm_first">Beginn</span>'}<input type="number" step="0.01" inputmode="decimal" class="tm_cold" aria-label="Kaltmiete" placeholder="0.00" value="${t.cold===0&&!t.nk?'':esc(t.cold)}"><input type="number" step="0.01" inputmode="decimal" class="tm_nk" aria-label="Nebenkosten-Vorauszahlung" placeholder="0.00" value="${t.nk===0&&!t.cold?'':esc(t.nk)}">${i?`<button type="button" class="icon-btn del" onclick="termDel(${i})" aria-label="Mietänderung entfernen">${ICO_DEL}</button>`:'<span></span>'}</div>`).join(''); }
+function termAdd(){ termRead(); const v=_tm[_tm.length-1]; _tm.push({from:ymAdd(ymNow(),1),cold:v.cold,nk:v.nk}); termRender(); }
+function termDel(i){ termRead(); _tm.splice(i,1); termRender(); }
+function saveLease(id){
+  termRead(); const W=t=>{ toast(t,'warn'); };
+  const pid=val('ls_prop'), un=val('ls_unit')||'Ganzes Haus', tenant=val('ls_tenant'), start=val('ls_start'), end=val('ls_end');
+  if(!propById(pid)) return W('Bitte eine Immobilie wählen'); if(!tenant) return W('Bitte den Mieter angeben'); if(!start) return W('Bitte den Beginn angeben'); if(end&&end<start) return W('Das Ende liegt vor dem Beginn');
+  const terms=_tm.map((t,i)=>({from:i?t.from:'',cold:r2(Math.max(0,num(t.cold))),nk:r2(Math.max(0,num(t.nk)))}));
+  if(!terms.some(t=>t.cold+t.nk>0)) return W('Bitte die Miete angeben');
+  if(terms.some((t,i)=>i&&!(t.from>start.slice(0,7)))) return W('Eine Mietänderung braucht einen Monat nach dem Beginn');
+  if(new Set(terms.map(t=>t.from)).size<terms.length) return W('Zwei Mietänderungen gelten ab demselben Monat');
+  terms.sort((a,b)=>a.from.localeCompare(b.from));
+  let u=unitsOf(pid).find(x=>nrm(x.name)===nrm(un)); if(!u){ u={id:uid(),propertyId:pid,name:un,area:0,notes:''}; db.units.push(u); } const area=num(val('ls_area')); if(area) u.area=area;
+  const o={ unitId:u.id, tenant, start, end, terms, dueDay:Math.min(28,Math.max(1,Math.round(num(val('ls_day')))||RENT_DAY)), track:/^\d{4}-\d{2}/.test(val('ls_track'))?val('ls_track').slice(0,7):ymNow(), deposit:num(val('ls_dep')), depositNote:val('ls_depn'), notes:val('ls_notes') };
+  const clash=leasesOf(u.id).find(x=>x.id!==id&&x.start<=(end||'9999')&&(x.end||'9999')>=start);
+  if(id) Object.assign(leaseById(id),o); else db.leases.push(Object.assign({id:uid()},o));
+  save(); closeModal(); render(); clash?toast('Gespeichert. Überschneidet sich mit dem Mietverhältnis '+clash.tenant,'warn'):toast('Mietverhältnis gespeichert');
+}
+function delLease(id){ const l=leaseById(id); if(!l) return; const n=(db.taxdocs||[]).filter(d=>d.leaseId===id).length, alt=db.leases;
+  confirmDel('Mietverhältnis löschen?','Ist der Mieter ausgezogen, trage stattdessen das Ende ein. '+(n?n+(n===1?' gebuchte Miete bleibt':' gebuchte Mieten bleiben')+' als Beleg erhalten.':'Es ist noch keine Miete gebucht.'),()=>{ db.leases=db.leases.filter(x=>x.id!==id); save(); render(); toastUndo('Mietverhältnis gelöscht',()=>{ db.leases=alt; save(); render(); }); }); }
+
+/* ---------- Dialog: Miete eines Monats ---------- */
+function openRent(lid,ym,mehr){
+  const l=leaseById(lid); if(!l) return; const s=rentState(l,ym), t=leaseTerm(l,ym), c=leaseCur(l), voll=s.st==='bezahlt'&&!mehr;
+  const teil=(l.start.slice(0,7)===ym&&l.start.slice(8)!=='01')||(l.end&&l.end.slice(0,7)===ym&&l.end!==ymLast(ym)), rest=s.rest, date=rentDefaultDate(ym);
+  const kopf=`<div class="bk-state"><div class="kv"><span class="k">${esc(l.tenant)}</span><span class="v">${esc(leaseWhere(l))}</span></div><div class="kv"><span class="k">Vereinbart</span><span class="v num">${fmtN(s.soll,c)}<small>${fmtN(t.cold,c)} Kaltmiete + ${fmtN(t.nk,c)} Nebenkosten</small></span></div><div class="kv"><span class="k">Stand</span><span class="v">${rentTag(l,s)}</span></div></div>`;
+  const liste=s.ds.length?`<div class="section-div">Gebucht</div>${s.ds.map(d=>`<div class="op-row"><div class="op-main"><b>${fmtDate(d.paidDate||d.date)}</b><span>Steuerjahr ${d.year}${d.notes?' · '+esc(d.notes):''}</span></div><div class="op-amt">${fmtN(d.amount,d.currency)}</div><button type="button" class="icon-btn" onclick="openTaxdoc('${d.id}')" aria-label="Beleg bearbeiten">${ICO_EDIT}</button><button type="button" class="icon-btn del" onclick="rentDel('${d.id}')" aria-label="Buchung löschen">${ICO_DEL}</button></div>`).join('')}`:'';
+  if(voll){ openModal(`<div class="modal-head"><h2>Miete ${ymLabel(ym)}</h2><button class="x" onclick="closeModal()" aria-label="Schließen">${IB_ICO.x}</button></div><div class="modal-body">${kopf}${liste}</div><div class="modal-foot"><button class="btn ghost" onclick="openRent('${lid}','${ym}',true)">Weitere Zahlung</button><button class="btn primary" onclick="closeModal()">Schließen</button></div>`); return; }
+  openModal(modalShell('Miete '+ymLabel(ym),`${kopf}
+    ${teil?'<div class="icard-note" style="margin-top:12px">Das Mietverhältnis beginnt oder endet in diesem Monat. Passe den Betrag an und setze den Haken unten.</div>':''}
+    ${liste}
+    <div class="section-div">${s.ds.length?'Weitere Zahlung':'Zahlung buchen'}</div>
+    <div class="fg-row">${field('rn_amount','Betrag',rest||'',{type:'number',step:'0.01'})}${field('rn_nk','davon Nebenkosten',s.soll>0?r2(rest*t.nk/s.soll):'',{type:'number',step:'0.01'})}</div>
+    <div class="fg-row">${field('rn_date','Eingegangen am',date,{type:'date',onchange:`rentHint('${lid}','${ym}',1)`})}${field('rn_year','Steuerjahr',rentTaxYear(l,ym,date),{type:'number',step:'1'})}</div>
+    <div id="rn_hint" class="st-yh-note" style="margin-left:0"></div>
+    <div class="fg-row">${field('rn_method','Zahlart','ueberweisung',{type:'select',options:Object.entries(PAY_METHODS)})}${field('rn_notes','Notiz','',{ph:'optional'})}</div>
+    <label class="ib-check"><input type="checkbox" id="rn_done"> Monat ist damit erledigt, auch wenn der Betrag abweicht</label>
+  `,`saveRent('${lid}','${ym}')`,'Buchen'));
+  const a=document.getElementById('rn_amount'), n=document.getElementById('rn_nk'); if(n) n.addEventListener('input',()=>{ n.dataset.fix='1'; }); if(a&&n) a.addEventListener('input',()=>{ if(!n.dataset.fix&&s.soll>0) n.value=r2(num(a.value)*t.nk/s.soll)||''; });
+  rentHint(lid,ym);
+}
+function rentHint(lid,ym,neu){ const l=leaseById(lid), d=val('rn_date'), box=document.getElementById('rn_hint'), y=document.getElementById('rn_year'); if(!l||!box||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return; const ty=rentTaxYear(l,ym,d); if(neu&&y) y.value=ty;
+  box.textContent=leaseCur(l)==='CHF'?'':ty!==+d.slice(0,4)?'Januarmiete, eingegangen ab dem 22. Dezember: Sie zählt in der Regel zum neuen Jahr (§ 11 Abs. 1 Satz 2 EStG).':(+ym.slice(0,4)!==+d.slice(0,4)?'Mietmonat und Eingang liegen in verschiedenen Jahren: Steuerlich zählt in der Regel das Jahr des Eingangs (§ 11 Abs. 1 EStG).':''); }
+function saveRent(lid,ym){ const l=leaseById(lid); if(!l) return; const amount=num(val('rn_amount')), date=val('rn_date'), nk=val('rn_nk'), y=+val('rn_year'); if(!(amount>0)){ toast('Bitte den Betrag angeben','warn'); return; } if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast('Bitte das Datum angeben','warn'); return; }
+  const d=rentMake(l,ym,{amount,date,nk:nk===''?null:num(nk),year:y>2000&&y<2100?y:0,method:PAY_METHODS[val('rn_method')]?val('rn_method'):'',notes:val('rn_notes'),done:!!(document.getElementById('rn_done')||{}).checked});
+  db.taxdocs.push(d); save(); closeModal(); render(); toastUndo('Gebucht: '+l.tenant+' · '+fmtN(d.amount,d.currency),rentUndo([d.id])); }
+function rentDel(id){ const t=trashDoc(id); if(!t) return; save(); closeModal(); render(); toastUndo('Buchung gelöscht',()=>trashRestore(id)); }
+/* Mieten in "Steuer & Belege" zusammenfassen statt als Dutzende Einzelkarten */
+function rentSummaryHTML(ds){ if(!ds.length) return ''; const g=new Map(); ds.forEach(d=>{ if(!g.has(d.leaseId)) g.set(d.leaseId,[]); g.get(d.leaseId).push(d); });
+  return `<div class="panel rs"><div class="panel-head"><h3>Mieteingang</h3><button class="btn ghost sm" onclick="go('immobilien')">Zu den Immobilien</button></div><div class="panel-body">${[...g].map(([k,v])=>{ const l=leaseById(k); return `<details><summary><span class="n"><b>${esc(l?l.tenant:(v[0].title||'Miete'))}</b>${l?' '+esc(leaseWhere(l)):''}</span><span class="c">${v.length} ${v.length===1?'Buchung':'Buchungen'}</span><span class="num">${fmtSums(sumByCur(v))}</span></summary>${jrDocList(v)}</details>`; }).join('')}</div></div>`; }
 
 /* --- Kalender --- */
 const EVENT_TYPES={ dienst:'Rufbereitschaft / Dienst', fortbildung:'Fortbildung / Kongress', fahrt:'Fahrt / Reise', termin:'Termin' };
@@ -2744,7 +3198,7 @@ let _eventDraft=null;
 function openEvent(id,presetDate){
   const d=id?(db.events||[]).find(x=>x.id===id):(_eventDraft||{start:presetDate||todayISO()}); _eventDraft=null;
   openModal(modalShell(id?'Eintrag bearbeiten':'Kalendereintrag',`
-    ${field('ev_title','Titel',d.title,{ph:'z. B. Rufbereitschaft · DGNC-Kongress · Fahrt nach Schallstadt'})}
+    ${field('ev_title','Titel',d.title,{ph:'z. B. Rufbereitschaft · Kongress · Heimfahrt'})}
     ${field('ev_type','Art',d.type||'dienst',{type:'select',options:Object.entries(EVENT_TYPES)})}
     <div class="fg-row">
       ${field('ev_start','Datum',d.start||todayISO(),{type:'date'})}
@@ -2847,7 +3301,7 @@ function openCancellation(kind,id){
     ${field('k_addr','Empfänger-Adresse',ent.cancelAddress,{type:'textarea',ph:'Straße Nr.\nPLZ Ort'})}
     <div class="fg-row">
       ${field('k_date','Kündigung zum',suggested,{type:'date',hint:'leer = zum nächstmöglichen Zeitpunkt'})}
-      ${field('k_ort','Ort (Datumszeile)',ortDefault,{ph:'z. B. Schallstadt'})}
+      ${field('k_ort','Ort (Datumszeile)',ortDefault,{ph:'Ort'})}
     </div>
     ${field('k_sepa','SEPA-Lastschrift widerrufen',ent.country==='ch'?'0':'1',{type:'select',options:[['1','ja — Einzugsermächtigung widerrufen'],['0','nein']]})}
     ${field('k_extra','Zusätzlicher Text (optional)','',{type:'textarea',ph:'z. B. Bitte um Bestätigung per E-Mail an …'})}
@@ -2953,6 +3407,7 @@ function openSettings(){
     ${field('set_base','Basiswährung',baseCur(),{type:'select',options:CUR_OPTS,hint:'Währung für alle Gesamtsummen &amp; Auswertungen'})}
     ${field('set_rate','Wechselkurs 1 € = … CHF',rate(),{type:'number',step:'0.0001',ph:'0.93'})}
     <div class="icard-note">Du erfasst jeden Betrag in der Währung des jeweiligen Kontos, Depots oder Vertrags (EUR oder CHF). Für die Gesamtübersicht rechnet Hauptbuch alles in die Basiswährung um.</div>
+    ${securitySection()}
     <div class="section-div">Live-Kurse für Aktien &amp; ETFs (Yahoo via Proxy)</div>
     ${field('set_proxy','Kurs-Proxy-URL',db.settings.proxyUrl||'',{ph:'https://hauptbuch-proxy.DEINNAME.workers.dev'})}
     <div class="icard-note">Für den automatischen Abruf aktueller Kurse und Tagesveränderung über <strong>Yahoo Finance</strong> — ganz ohne API-Key und mit voller Abdeckung europäischer Börsen. Da Browser Yahoo nicht direkt abfragen dürfen, läuft der Zugriff über deinen <strong>eigenen Cloudflare-Worker</strong> (Einrichtung dauert einmalig ~5 Min, kostenlos und privat — die Anleitung hast du im Chat). Trage hier die Worker-Adresse ein, z. B. <span class="mono">https://hauptbuch-proxy.deinname.workers.dev</span>. Positionen mit ISIN werden automatisch der passenden Börse deiner Währung zugeordnet (EUR → Xetra <span class="mono">.DE</span>, CHF → SIX <span class="mono">.SW</span>); andernfalls kannst du im Investitions-Dialog ein Yahoo-Symbol manuell setzen (z. B. <span class="mono">EUNL.DE</span>, <span class="mono">VWRL.SW</span>). Aktualisiert werden nur Positionen mit Stückzahl; der EUR/CHF-Kurs oben bleibt manuell.</div>
@@ -2961,10 +3416,10 @@ function openSettings(){
     ${field('set_aimodel','Modell',db.settings.aiModel||'claude-sonnet-4-6',{type:'select',options:[['claude-sonnet-4-6','Claude Sonnet 4.6 (genauer)'],['claude-haiku-4-5-20251001','Claude Haiku 4.5 (schneller/günstiger)']]})}
     <div class="icard-note">Damit liest die App <strong>Versicherungsdokumente (PDF oder Foto)</strong> automatisch aus und füllt die Felder vor — Klick auf „Aus Dokument" im Versicherungs-Dialog. Schlüssel auf <strong>console.anthropic.com</strong>. <strong>Datenschutz:</strong> Bei aktivem Schlüssel wird das hochgeladene Dokument zur Auswertung an die Anthropic-API gesendet. Ohne Schlüssel funktioniert die Auswertung nur für PDFs mit Textebene und vollständig lokal (kein Upload). Der Schlüssel bleibt nur in deinem Browser.</div>
     <div class="section-div">Briefkopf &amp; Unterschrift (für Kündigungen)</div>
-    ${field('set_sname','Dein Name',db.settings.senderName||'',{ph:'z. B. Dr. med. Simon Behringer'})}
+    ${field('set_sname','Dein Name',db.settings.senderName||'',{ph:'Vor- und Nachname'})}
     <div class="fg-row">
       ${field('set_sstreet','Straße &amp; Nr.',db.settings.senderStreet||'',{ph:'Musterstraße 1'})}
-      ${field('set_scity','PLZ &amp; Ort',db.settings.senderCity||'',{ph:'79227 Schallstadt'})}
+      ${field('set_scity','PLZ &amp; Ort',db.settings.senderCity||'',{ph:'12345 Musterstadt'})}
     </div>
     <div class="icard-note">Diese Angaben bilden den Absender deiner Kündigungsschreiben. Lade unten deine <strong>Unterschrift</strong> hoch (PDF oder Bild — PNG mit transparentem Hintergrund sieht am besten aus). Die App schneidet sie automatisch zu und setzt sie ins Schreiben. Sie wird nur lokal gespeichert.</div>
     <label class="upload" style="margin-top:6px">
@@ -2974,22 +3429,27 @@ function openSettings(){
     </label>
     <div id="sig_preview" style="margin-top:10px">${sigPreviewHTML()}</div>
     <div class="section-div">Beleg-Eingang (iPhone)</div>
-    <div class="icard-note">Der Eingang merkt sich ${(db.inboxSeen||[]).length} bereits eingelesene Dateien, damit sie beim erneuten Einlesen des iCloud-Ordners nicht doppelt erscheinen. Gelernte Zuordnungen (Händler bzw. IBAN → Kostenstelle): ${Object.keys(db.vendorMemory||{}).length}.</div>
+    <div class="icard-note">Der Eingang merkt sich ${(db.inboxSeen||[]).length} bereits eingelesene Dateien, damit sie beim erneuten Einlesen eines Ordners nicht doppelt erscheinen. Gelernte Zuordnungen (Händler bzw. IBAN → Kostenstelle): ${Object.keys(db.vendorMemory||{}).length}.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn ghost sm" onclick="ibResetSeen()">Eingangs-Gedächtnis leeren</button><button type="button" class="btn ghost sm" onclick="db.vendorMemory={};save();toast('Gelernte Zuordnungen gelöscht')">Gelernte Zuordnungen löschen</button><button type="button" class="btn ghost sm" onclick="closeModal();openIphoneGuide()">Anleitung iPhone</button></div>
-    ${securitySection()}
   `,'saveSettings()'));
 }
 function securitySection(){
   if(!cryptoAvailable()) return `<div class="section-div">Sicherheit &amp; Passwortschutz</div><div class="icard-note">Verschlüsselung ist in diesem Kontext nicht verfügbar. Bitte öffne die App über <strong>HTTPS</strong> (z. B. GitHub Pages) — als lokale Datei (file://) blockieren Browser die nötigen Web-Crypto-Funktionen.</div>`;
-  if(_cryptoKey) return `<div class="section-div">Sicherheit — aktiv&nbsp;🔒</div>
-    <div class="icard-note">Deine Daten werden verschlüsselt im Browser gespeichert (AES-256-GCM, Schlüssel aus deinem Passwort über PBKDF2 mit 200 000 Iterationen). Beim Start fragt die App nach dem Passwort; mit „App sperren" links sperrst du jederzeit.</div>
+  if(_cryptoKey) return `<div class="section-div">Sicherheit</div>
+    <div class="bk-state">
+      <div class="kv"><span class="k">Einträge</span><span class="v"><span class="tag st-ok">verschlüsselt</span></span></div>
+      <div class="kv"><span class="k">Belegdateien (PDF, Fotos)</span><span class="v">${vaultDone()||!_nFiles?'<span class="tag st-ok">verschlüsselt</span>':'<span class="tag st-open">noch offen</span>'}</span></div>
+    </div>
+    ${vaultDone()||!_nFiles?'':`<div style="margin:12px 0"><button type="button" class="btn primary" onclick="openBackup('tresor')">Sichern und verschlüsseln</button></div>`}
+    <div class="icard-note">Verfahren: AES-256-GCM, Schlüssel aus deinem Passwort (PBKDF2, ${_cryptoIter.toLocaleString('de-DE')} Runden). Mit „App sperren" links sperrst du jederzeit. Ein vergessenes Passwort lässt sich nicht zurücksetzen.</div>
     <div style="font-weight:600;margin:16px 0 8px">Passwort ändern</div>
-    <div class="fg-row">${field('pw_chg','Neues Passwort','',{type:'password'})}${field('pw_chg2','Wiederholen','',{type:'password'})}</div>
+    ${_pwKurz?`<div class="icard-note" style="background:var(--warn-w);color:var(--warn);margin-bottom:12px">Dein Passwort hat weniger als ${PW_MIN} Zeichen. Auch Sicherungsdateien hängen daran, deshalb ist ein längeres besser.</div>`:''}
+    <div class="fg-row">${field('pw_chg','Neu, mindestens '+PW_MIN+' Zeichen','',{type:'password'})}${field('pw_chg2','Wiederholen','',{type:'password'})}</div>
     <button type="button" class="btn" onclick="changePassword()">Passwort ändern</button>
     <div style="margin-top:14px"><button type="button" class="btn ghost" style="color:var(--danger);border-color:var(--danger)" onclick="removePassword()">Passwortschutz aufheben</button></div>`;
-  return `<div class="section-div">Sicherheit — Passwortschutz</div>
-    <div class="icard-note">Verschlüssele deine Finanzdaten lokal mit einem Passwort (AES-256-GCM). Sinnvoll, da du die App über GitHub Pages auf dem MacBook nutzt — ohne Passwort lägen die Daten sonst unverschlüsselt im Browser-Speicher. <strong>Wichtig:</strong> Ein vergessenes Passwort kann nicht zurückgesetzt werden; bewahre zur Sicherheit eine exportierte Sicherung auf. Hinweis: Die Verschlüsselung schützt die im Browser gespeicherten Daten — <strong>exportierte Sicherungsdateien sind unverschlüsselt</strong>.</div>
-    <div class="fg-row">${field('pw_new','Passwort (min. 6 Zeichen)','',{type:'password'})}${field('pw_new2','Wiederholen','',{type:'password'})}</div>
+  return `<div class="section-div">Sicherheit</div>
+    <div class="icard-note">Mit einem Passwort werden alle Einträge <strong>und</strong> alle Belegdateien in diesem Browser verschlüsselt (AES-256-GCM). Ein vergessenes Passwort lässt sich nicht zurücksetzen. Notiere es an einem sicheren Ort und erstelle regelmäßig eine vollständige Sicherung.</div>
+    <div class="fg-row" style="margin-top:12px">${field('pw_new','Passwort, mindestens '+PW_MIN+' Zeichen','',{type:'password'})}${field('pw_new2','Wiederholen','',{type:'password'})}</div>
     <button type="button" class="btn primary" onclick="setupPassword()">Passwortschutz aktivieren</button>`;
 }
 function saveSettings(){ db.settings.baseCurrency=val('set_base')||'EUR'; const r=num(val('set_rate')); db.settings.eurChf=r>0?r:0.93; db.settings.proxyUrl=val('set_proxy').trim(); db.settings.aiKey=val('set_aikey'); db.settings.aiModel=val('set_aimodel')||'claude-sonnet-4-6'; db.settings.senderName=val('set_sname').trim(); db.settings.senderStreet=val('set_sstreet').trim(); db.settings.senderCity=val('set_scity').trim(); save(); closeModal(); render(); toast('Einstellungen gespeichert'); }
@@ -3002,36 +3462,243 @@ function setExpMonth(v){ state.expMonth=v; render(); }
 
 /* ---------- Confirm ---------- */
 let _pendingConfirm=null;
-function confirmDel(title,text,onYes){
+function confirmDel(title,text,onYes,label){
   _pendingConfirm=onYes;
   openModal(`<div class="modal-head"><h2>${title}</h2><button class="x" onclick="closeModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="modal-body"><p style="color:var(--ink-2)">${text}</p></div>
-  <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Abbrechen</button><button class="btn" style="background:var(--danger);border-color:var(--danger);color:#fff" onclick="runConfirm()">Löschen</button></div>`);
+  <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Abbrechen</button><button class="btn" style="background:var(--danger);border-color:var(--danger);color:#fff" onclick="runConfirm()">${label||'Löschen'}</button></div>`);
 }
 function runConfirm(){ const f=_pendingConfirm; _pendingConfirm=null; closeModal(); if(typeof f==='function'){ try{ f(); }catch(e){ console.warn('Aktion fehlgeschlagen:',e); } } }
 
 /* ---------- Quick add ---------- */
-function quickAdd(){ ({dashboard:openAccount,konten:openAccount,versicherungen:openInsurance,vertraege:openContract,ausgaben:openExpense,dokumente:openDocument,steuer:openTaxdoc,eingang:()=>document.getElementById('inboxFiles').click(),kostenstellen:openCostCenter,jahr:openTaxdoc,fahrten:openTrip,immobilien:openProperty,kalender:openEvent}[state.view]||openAccount)(); }
+function quickAdd(){ ({dashboard:openAccount,konten:openAccount,versicherungen:openInsurance,vertraege:openContract,ausgaben:openExpense,dokumente:openDocument,steuer:openTaxdoc,eingang:()=>document.getElementById('inboxFiles').click(),kostenstellen:openCostCenter,jahr:openTaxdoc,fahrten:openTrip,immobilien:()=>(db.properties||[]).length?openLease():openProperty(),kalender:openEvent}[state.view]||openAccount)(); }
 
 /* ===================== IMPORT/EXPORT ===================== */
+/* ===================== SICHERN & WIEDERHERSTELLEN =====================
+   Eine Datei (.hauptbuch) mit allen Daten und Belegdateien. Aufbau: Kennung · Kopf (Länge + JSON) · Blöcke (Länge + Inhalt).
+   Blocktyp 1 = Daten, 2 = Belegdatei, 3 = Schluss mit Anzahl und SHA-256 je Datei. Mit Passwort ist jeder Block einzeln mit
+   AES-256-GCM verschlüsselt (12 Byte IV + Geheimtext); Kopf und Blocknummer sind mit abgesichert, damit nichts fehlen oder
+   vertauscht sein kann. Eingespielt wird erst, wenn die ganze Datei geprüft ist. */
+const BK_MAGIC='HAUPTBUCH-SICHERUNG-1\n';
+const _te=new TextEncoder(), _td=new TextDecoder();
+let _nFiles=null, _rs=null;
+function u32(n){ const b=new Uint8Array(4); new DataView(b.buffer).setUint32(0,n,true); return b; }
+function rd32(b,o){ return new DataView(b.buffer,b.byteOffset+(o||0),4).getUint32(0,true); }
+function joinBytes(...a){ const p=a.map(x=>x instanceof Uint8Array?x:new Uint8Array(x)), o=new Uint8Array(p.reduce((s,x)=>s+x.length,0)); let i=0; p.forEach(x=>{ o.set(x,i); i+=x.length; }); return o; }
+async function sha256(bytes){ if(!cryptoAvailable()) return ''; const h=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)); return [...h].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function bytesB64(u8){ return new Promise((res,rej)=>{ if(!u8.length) return res(''); const r=new FileReader(); r.onload=()=>{ const s=String(r.result); res(s.slice(s.indexOf(',')+1)); }; r.onerror=()=>rej(r.error); r.readAsDataURL(new Blob([u8])); }); }
+/* Daten für eine Sicherung: ohne Geräteschlüssel, unverschlüsselt auch ohne hinterlegte API-Schlüssel */
+function exportDb(geheim){ const d=structuredClone(db); delete d.vault; if(!geheim){ d.settings.aiKey=''; d.settings.tdKey=''; } return d; }
+
+function bkPack(rec){
+  const {data,...meta}=rec, m=String(data).match(/^data:[^,]*;base64,/); let body;
+  if(m){ meta.pre=m[0]; body=jrDataBytes(data); } else { meta.roh=1; body=_te.encode(String(data)); }
+  const mj=_te.encode(JSON.stringify(meta)); return { meta, body, bytes:joinBytes([2],u32(mj.length),mj,body) };
+}
+function bkSplit(b){ const n=rd32(b); return { meta:JSON.parse(_td.decode(b.subarray(4,4+n))), body:b.subarray(4+n) }; }
+async function bkUnpack(b){ const {meta,body}=bkSplit(b); const {pre,roh,...rec}=meta; rec.data=roh?_td.decode(body):pre+await bytesB64(body); return rec; }
+
+/* o: {key,salt,it} oder {} für eine Sicherung ohne Passwort */
+async function bkCreate(o,say){
+  const head={ k:'hauptbuch-komplett', v:1, at:new Date().toISOString(), app:APP_VERSION, enc:o.key?1:0 }; if(o.key){ head.salt=o.salt; head.it=o.it; head.nr=b64(crypto.getRandomValues(new Uint8Array(12))); }
+  const hs=JSON.stringify(head), hb=_te.encode(hs), parts=[_te.encode(BK_MAGIC),u32(hb.length),hb]; let idx=0;
+  const add=async bytes=>{ let out=bytes; if(o.key){ const iv=crypto.getRandomValues(new Uint8Array(12)); out=joinBytes(iv,await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:_te.encode(hs+'|'+idx)},o.key,bytes)); } parts.push(new Blob([u32(out.length),out])); idx++; };
+  const d=exportDb(!!o.key); d.settings.lastBackup=head.at;
+  await add(joinBytes([1],_te.encode(JSON.stringify(d))));
+  const ids=await fdbKeys(), sums={}; let i=0, n=0, bytes=0;
+  for(const id of ids){ if(say) say(++i,ids.length); let rec=null; try{ rec=await fdbGet(id); }catch(e){ console.warn('Nicht gesichert, Datei unlesbar:',id,e); } /* eine defekte Datei darf die Sicherung nicht verhindern */ if(!rec||typeof rec.data!=='string') continue; const p=bkPack(rec); sums[id]=await sha256(p.body); bytes+=p.body.length; await add(p.bytes); n++; }
+  await add(joinBytes([3],_te.encode(JSON.stringify({files:n,bytes,sums}))));
+  return new Blob(parts,{type:'application/octet-stream'});
+}
+async function bkHead(file){
+  const rd=async(a,n)=>new Uint8Array(await file.slice(a,a+n).arrayBuffer()), ml=_te.encode(BK_MAGIC).length;
+  if(_td.decode(await rd(0,ml))!==BK_MAGIC) return null;
+  const lb=await rd(ml,4), n=lb.length===4?rd32(lb):0; if(!(n>0&&n<65536)) throw new Error('Der Anfang der Sicherung ist beschädigt');
+  const hs=_td.decode(await rd(ml+4,n)); let head; try{ head=JSON.parse(hs); }catch(e){ throw new Error('Der Anfang der Sicherung ist beschädigt'); }
+  if(head.v>1) throw new Error('Diese Sicherung stammt aus einer neueren Version der App');
+  return { file, rd, hs, head, pos:ml+4+n };
+}
+async function bkWalk(h,key,fn){
+  let p=h.pos, idx=0, end=null; const kurz=()=>new Error('Die Sicherung ist unvollständig');
+  while(p<h.file.size){
+    if(end) throw new Error('Die Sicherung ist beschädigt');
+    const lb=await h.rd(p,4); if(lb.length<4) throw kurz(); const n=rd32(lb); p+=4;
+    let b=await h.rd(p,n); if(b.length<n) throw kurz(); p+=n;
+    if(h.head.enc){ try{ b=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:_te.encode(h.hs+'|'+idx)},key,b.subarray(12))); }catch(e){ const er=new Error(idx?'Die Sicherung ist beschädigt (Block '+idx+')':'Das Passwort passt nicht zu dieser Sicherung'); er.pw=!idx; throw er; } }
+    try{ if(b[0]===3) end=JSON.parse(_td.decode(b.subarray(1))); }catch(e){ throw new Error('Die Sicherung ist beschädigt'); }
+    if(b[0]!==3) await fn(b[0],b.subarray(1),idx);
+    idx++;
+  }
+  if(!end) throw kurz(); return end;
+}
+/* Ganze Sicherung lesen und prüfen, ohne etwas zu verändern */
+async function bkCheck(h,key,say){
+  const got={}; let d=null, n=0;
+  const end=await bkWalk(h,key,async(t,b)=>{
+    if(t===1){ try{ d=JSON.parse(_td.decode(b)); }catch(e){ throw new Error('Die Daten in der Sicherung sind beschädigt'); } }
+    else if(t===2){ let s; try{ s=bkSplit(b); }catch(e){ throw new Error('Eine Belegdatei in der Sicherung ist beschädigt'); } got[s.meta.id]=await sha256(s.body); if(say) say(++n); else n++; }
+  });
+  if(!d||typeof d!=='object'||!d.settings) throw new Error('Die Sicherung enthält keine Daten');
+  if(n!==end.files) throw new Error('Die Sicherung ist unvollständig: '+n+' von '+end.files+' Dateien');
+  Object.keys(end.sums||{}).forEach(id=>{ if(end.sums[id]&&got[id]&&end.sums[id]!==got[id]) throw new Error('Eine Belegdatei in der Sicherung ist beschädigt'); });
+  return { db:d, files:n, bytes:end.bytes||0, ids:new Set(Object.keys(got)) };
+}
+
+/* ---------- Überblick und Hinweise ---------- */
+async function fileCountRefresh(){ try{ const n=await fdbCount(); if(n!==_nFiles){ _nFiles=n; if(state.view==='dashboard'&&!_encMeta) render(); } }catch(e){} }
+function hasData(){ return ['accounts','investments','insurances','contracts','expenses','liabilities','tasks','documents','properties','trips','taxdocs','events','inbox','leases'].some(k=>(db[k]||[]).length); }
+function attIds(d){ const s=new Set(); (d.taxdocs||[]).concat((d.trash||[]).map(t=>t.doc||{})).forEach(x=>(x.attachments||[]).forEach(a=>s.add(a.id))); (d.inbox||[]).forEach(i=>s.add(i.fileId)); return s; }
+function daysSince(iso){ return iso?Math.floor((new Date().setHours(0,0,0,0)-new Date(iso).setHours(0,0,0,0))/86400000):null; }
+function fmtStamp(iso){ const d=new Date(iso); if(isNaN(d)) return '—'; return d.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr'; }
+function fmtSize(b){ return b>=1048576?(b/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(b/1024))+' KB'; }
+function backupAge(){ const n=daysSince(db.settings.lastBackup); return n==null?'noch nie':n<=0?'heute':n===1?'gestern':'vor '+n+' Tagen'; }
+function backupDue(){ if(!hasData()) return false; const n=daysSince(db.settings.lastBackup); return n==null||n>30; }
+function safetyHint(){
+  if(!hasData()) return ''; const p=[], pause=db.settings.hintPause; if(pause&&pause>todayISO()) return '';
+  if(_cryptoKey&&!vaultDone()&&_nFiles>0) p.push(`<div><b>Belegdateien sind noch nicht verschlüsselt.</b> Dein Passwort schützt bisher nur die Einträge, nicht die gespeicherten PDFs und Fotos.<div class="sh-act"><button class="btn primary sm" onclick="openBackup('tresor')">Sichern und verschlüsseln</button></div></div>`);
+  else if(backupDue()) p.push(`<div><b>Letzte vollständige Sicherung: ${backupAge()}.</b> Einträge und Belege liegen nur in diesem Browser.<div class="sh-act"><button class="btn primary sm" onclick="openBackup()">Jetzt sichern</button></div></div>`);
+  return p.length?`<div class="safety">${p.join('')}<button class="lnk" onclick="db.settings.hintPause=ibAddDays(todayISO(),7);save();render()">in 7 Tagen erinnern</button></div>`:'';
+}
+
+function openBackup(mode){
+  const nDoc=(db.taxdocs||[]).length, nAtt=attIds(db).size, tresor=mode==='tresor';
+  const schutz=_cryptoKey?(vaultDone()||!nAtt?'<span class="tag st-ok">verschlüsselt</span>':'<span class="tag st-open">Belegdateien offen</span>'):'<span class="tag st-open">kein Passwort</span>';
+  openModal(`<div class="modal-head"><h2>${tresor?'Sichern und verschlüsseln':'Sichern &amp; Wiederherstellen'}</h2><button class="x" onclick="closeModal()" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="modal-body">
+    <div class="bk-state">
+      <div class="kv"><span class="k">Letzte vollständige Sicherung</span><span class="v">${db.settings.lastBackup?fmtStamp(db.settings.lastBackup):'noch nie'}</span></div>
+      <div class="kv"><span class="k">Auf diesem Gerät</span><span class="v">${nDoc} ${nDoc===1?'Beleg':'Belege'} · ${nAtt} ${nAtt===1?'Belegdatei':'Belegdateien'}</span></div>
+      <div class="kv"><span class="k">Schutz im Browser</span><span class="v">${schutz}</span></div>
+    </div>
+    <div class="section-div">${tresor?'Schritt 1: ':''}Alles in einer Datei sichern</div>
+    <div class="icard-note">Enthält alle Einträge und alle Belegdateien${_cryptoKey?' und ist mit deinem App-Passwort verschlüsselt':''}. Lege die Datei auch außerhalb dieses Computers ab, zum Beispiel auf einem externen Laufwerk.</div>
+    ${_cryptoKey?'':(cryptoAvailable()?`<div id="bk_pwbox" class="fg-row" style="margin-top:12px">${field('bk_pw','Passwort, mindestens '+PW_MIN+' Zeichen','',{type:'password'})}${field('bk_pw2','Wiederholen','',{type:'password'})}</div>`:'')}
+    ${_cryptoKey?'':`<label class="ib-check"><input type="checkbox" id="bk_plain" ${cryptoAvailable()?'':'checked disabled'} onchange="var b=document.getElementById('bk_pwbox'); if(b) b.style.display=this.checked?'none':''"> Ohne Passwort sichern. Jeder, der die Datei hat, kann sie dann lesen.</label>`}
+    <div style="margin-top:14px"><button type="button" class="btn primary" id="bk_go" onclick="runBackup()">Vollständige Sicherung erstellen</button></div>
+    <div id="bkMsg" class="bk-msg" role="status"></div>
+    ${tresor?`<div class="section-div">Schritt 2: Belegdateien verschlüsseln</div><div class="icard-note">Jede Datei wird einzeln verschlüsselt und vor dem Ersetzen gegengelesen. Geöffnet wird sie wie bisher, solange die App entsperrt ist.</div><div style="margin-top:12px"><button type="button" class="btn" id="bk_enc" onclick="vaultEncryptNow()">Belegdateien jetzt verschlüsseln</button></div>`:`
+    <div class="section-div">Wiederherstellen</div>
+    <div class="icard-note">Liest vollständige Sicherungen (.hauptbuch) und alle bisherigen Dateien dieser App: Datensicherung, Beleg-Dateien und Datensätze zum Zusammenführen. Vor jeder Änderung siehst du, was in der Datei steckt.</div>
+    <div style="margin-top:12px"><button type="button" class="btn" onclick="document.getElementById('restoreFile').click()">Datei auswählen …</button></div>
+    <details class="gd-more"><summary>Weitere Möglichkeiten</summary><div class="bk-more">
+      <div><button type="button" class="btn ghost sm" onclick="exportData()">Nur Einträge als JSON</button><span>ohne Belegdateien und unverschlüsselt</span></div>
+      ${hasData()?'':`<div><button type="button" class="btn ghost sm" onclick="loadDemo()">Beispieldaten laden</button><span>nur möglich, solange die App leer ist</span></div>`}
+      <div><button type="button" class="btn ghost sm" style="color:var(--danger)" onclick="wipeAll()">Alle Daten löschen</button><span>entfernt Einträge und Belegdateien</span></div>
+    </div></details>`}
+  </div>`);
+}
+function bkSay(html){ const el=document.getElementById('bkMsg'); if(el) el.innerHTML=html; }
+async function runBackup(){
+  if(_vaultBusy){ toast('Bitte kurz warten, es läuft noch ein Vorgang','warn'); return; }
+  let o={};
+  if(_cryptoKey) o={key:_cryptoKey,salt:_cryptoSaltB64,it:_cryptoIter};
+  else if(!(document.getElementById('bk_plain')||{}).checked){
+    const p=pwVal('bk_pw'), f=pwProblem(p,pwVal('bk_pw2')); if(f){ toast(f,'warn'); return; }
+    const salt=crypto.getRandomValues(new Uint8Array(16)); o={key:await deriveKey(p,salt,KDF_NEU),salt:b64(salt),it:KDF_NEU};
+  }
+  _vaultBusy=true; const btn=document.getElementById('bk_go'); if(btn) btn.disabled=true;
+  try{
+    try{ if(navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(e){} /* Browser bitten, den Speicher nicht von sich aus zu leeren */
+    bkSay('<span class="spin"></span> Belegdateien werden gesammelt …');
+    const blob=await bkCreate(o,(i,n)=>bkSay('<span class="spin"></span> Datei '+i+' von '+n+' …'));
+    bkSay('<span class="spin"></span> Sicherung wird gegengelesen …');
+    const c=await bkCheck(await bkHead(blob),o.key);
+    const fehlt=[...attIds(db)].filter(id=>!c.ids.has(id)).length, nDoc=(c.db.taxdocs||[]).length;
+    jrDownload(blob,'Hauptbuch-Sicherung_'+todayISO()+'.hauptbuch');
+    db.settings.lastBackup=new Date().toISOString(); delete db.settings.hintPause; save(); updateBadges();
+    bkSay(`<b>Sicherung erstellt und geprüft:</b> ${nDoc} ${nDoc===1?'Beleg':'Belege'}, ${c.files} Dateien, ${fmtSize(blob.size)}. Sie liegt in deinem Download-Ordner.${fehlt?`<br><b>Achtung:</b> ${fehlt} ${fehlt===1?'Belegdatei fehlt auf diesem Gerät oder ist':'Belegdateien fehlen auf diesem Gerät oder sind'} nicht lesbar und deshalb nicht in der Sicherung.`:''}`);
+    const enc=document.getElementById('bk_enc'); if(enc) enc.classList.add('primary');
+  }catch(e){ bkSay('<span style="color:var(--danger)">'+esc((e&&e.message)||'Sicherung fehlgeschlagen')+'</span>'); }
+  finally{ _vaultBusy=false; if(btn) btn.disabled=false; if(state.view==='dashboard') render(); }
+}
 function exportData(){
-  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob); const a=document.createElement('a');
-  a.href=url; a.download='hauptbuch-sicherung-'+todayISO()+'.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-  toast('Sicherung heruntergeladen');
+  jrDownload(new Blob([JSON.stringify(exportDb(false),null,2)],{type:'application/json'}),'hauptbuch-eintraege-'+todayISO()+'.json');
+  toast('Einträge gesichert (ohne Belegdateien, unverschlüsselt)');
 }
-function importData(ev){
-  const file=ev.target.files[0]; if(!file) return; const r=new FileReader();
-  r.onload=()=>{ try{ const data=JSON.parse(r.result); if(!data||typeof data!=='object') throw new Error(); db=migrate(Object.assign(structuredClone(DEFAULT_DB),data)); save(); render(); toast('Sicherung importiert'); }catch(e){ toast('Datei konnte nicht gelesen werden','warn'); } };
-  r.readAsText(file); ev.target.value='';
+
+/* ---------- Einspielen: eine Auswahl für alle Dateiarten ---------- */
+async function onRestorePick(input){
+  const f=input.files&&input.files[0]; input.value=''; if(!f) return;
+  let h=null; try{ h=await bkHead(f); }catch(e){ toast(e.message,'warn'); return; }
+  if(h) return openRestore(h);
+  let o=null; try{ o=JSON.parse(await f.text()); }catch(e){}
+  if(!o||typeof o!=='object'){ toast('Das ist keine Datei aus dem Hauptbuch','warn'); return; }
+  if(Array.isArray(o.files)&&(o.kind==='hauptbuch-belege'||!o.settings)) return loadFilesJSON(o.files);
+  if(o.settings&&o.schema) return openDataImport(o);
+  mergeBundle(o);
 }
-/* Datensatz zusammenführen: fügt Verträge/Versicherungen/Ausgaben/Aufgaben HINZU (überschreibt nichts). */
+async function loadFilesJSON(files){ let n=0; for(const r of files){ if(r&&r.id&&typeof r.data==='string'){ try{ await fdbPut(r); n++; }catch(e){} } } closeModal(); render(); fileCountRefresh(); toast(n?n+' Beleg-Dateien geladen':'Keine Dateien in der Sicherung',n?'ok':'warn'); }
+function rsInfo(d,files){ const k=(a,one,many)=>{ const n=(d[a]||[]).length; return n?n+' '+(n===1?one:many):''; };
+  return [k('taxdocs','Beleg','Belege'),files!=null?files+' Belegdateien':'',k('properties','Immobilie','Immobilien'),k('leases','Mietverhältnis','Mietverhältnisse'),k('insurances','Versicherung','Versicherungen'),k('contracts','Vertrag','Verträge'),k('accounts','Konto','Konten'),k('trips','Fahrt','Fahrten')].filter(Boolean).join(' · ')||'keine Einträge'; }
+function replaceDb(neu){ const alt=db, d=migrate(Object.assign(structuredClone(DEFAULT_DB),neu)); if(alt.vault) d.vault=alt.vault; else delete d.vault; db=d; _thumbCache.clear(); _ibTextCache.clear(); return alt; }
+
+function openDataImport(o){
+  _rs={data:o};
+  openModal(`<div class="modal-head"><h2>Einträge einspielen</h2><button class="x" onclick="closeModal()" aria-label="Schließen">${IB_ICO.x}</button></div>
+  <div class="modal-body"><div class="bk-state"><div class="kv"><span class="k">In der Datei</span><span class="v">${esc(rsInfo(o,null))}</span></div><div class="kv"><span class="k">Auf diesem Gerät</span><span class="v">${esc(rsInfo(db,null))}</span></div></div>
+  <div class="icard-note"><b>Zusammenführen</b> ergänzt, was hier fehlt, und überschreibt nichts. <b>Ersetzen</b> stellt genau den Stand der Datei her. Belegdateien sind in dieser Datei nicht enthalten.</div></div>
+  <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Abbrechen</button><button class="btn" onclick="rsReplaceJSON()">Ersetzen</button><button class="btn primary" onclick="var o=_rs.data;closeModal();mergeBundle(o)">Zusammenführen</button></div>`);
+}
+async function rsReplaceJSON(){ const alt=replaceDb(_rs.data); closeModal();
+  if(!(await persist())){ db=alt; render(); return; }
+  render(); toastUndo('Einträge aus der Datei übernommen',()=>{ db=alt; save(); render(); },15000); }
+
+function openRestore(h){
+  const same=!!(h.head.enc&&_cryptoKey&&h.head.salt===_cryptoSaltB64); _rs={h,key:same?_cryptoKey:null,same};
+  openModal(`<div class="modal-head"><h2>Sicherung einspielen</h2><button class="x" onclick="closeModal()" aria-label="Schließen">${IB_ICO.x}</button></div>
+  <form onsubmit="event.preventDefault();rsCheck()"><div class="modal-body">
+    <div class="bk-state"><div class="kv"><span class="k">Sicherung vom</span><span class="v">${fmtStamp(h.head.at)}</span></div><div class="kv"><span class="k">Größe</span><span class="v">${fmtSize(h.file.size)}${h.head.enc?' · verschlüsselt':' · ohne Passwort'}</span></div></div>
+    ${h.head.enc&&!same?field('rs_pw','Passwort dieser Sicherung','',{type:'password',hint:'das App-Passwort zum Zeitpunkt der Sicherung'}):''}
+    <div id="rsMsg" class="bk-msg" role="status"></div>
+  </div><div class="modal-foot" id="rsFoot"><button type="button" class="btn ghost" onclick="closeModal()">Abbrechen</button><button type="submit" class="btn primary" id="rsGo">Prüfen</button></div></form>`);
+  if(!h.head.enc||same) rsCheck();
+}
+function rsSay(html){ const el=document.getElementById('rsMsg'); if(el) el.innerHTML=html; }
+async function rsCheck(){
+  const r=_rs; if(!r||r.busy) return; r.busy=true; const go=document.getElementById('rsGo'); if(go) go.disabled=true;
+  try{
+    if(r.h.head.enc&&!r.same){ if(!cryptoAvailable()) throw new Error('Entschlüsseln geht nur über HTTPS (GitHub Pages)'); const p=pwVal('rs_pw'); if(!p) throw new Error('Bitte das Passwort der Sicherung eingeben'); rsSay('<span class="spin"></span> Passwort wird geprüft …'); r.key=await deriveKey(p,fromB64(r.h.head.salt),r.h.head.it); r.kurz=p.length<PW_MIN; }
+    rsSay('<span class="spin"></span> Sicherung wird geprüft …');
+    r.chk=await bkCheck(r.h,r.key,n=>rsSay('<span class="spin"></span> '+n+' Dateien geprüft …'));
+    const vor=hasData();
+    rsSay(`<div class="bk-state"><div class="kv"><span class="k">In der Sicherung</span><span class="v">${esc(rsInfo(r.chk.db,r.chk.files))}</span></div>${vor?`<div class="kv"><span class="k">Auf diesem Gerät</span><span class="v">${esc(rsInfo(db,null))}</span></div>`:''}</div>
+      <div class="icard-note">Die Sicherung ist vollständig und unbeschädigt. ${vor?'Beim Einspielen werden die Einträge auf diesem Gerät <b>ersetzt</b>. Vorhandene Belegdateien bleiben erhalten.':'Beim Einspielen werden alle Einträge und Belegdateien übernommen.'}</div>
+      ${r.h.head.enc&&!_cryptoKey?'<label class="ib-check" style="margin-top:12px"><input type="checkbox" id="rs_schutz" checked> Die App auf diesem Gerät mit demselben Passwort schützen</label>':''}`);
+    const pw=document.getElementById('rs_pw'); if(pw) pw.closest('.fg').style.display='none';
+    document.getElementById('rsFoot').innerHTML='<button type="button" class="btn ghost" onclick="closeModal()">Abbrechen</button><button type="button" class="btn primary" onclick="rsApply()">'+(vor?'Ersetzen und einspielen':'Einspielen')+'</button>';
+  }catch(e){ rsSay('<span style="color:var(--danger)">'+esc((e&&e.message)||'Die Sicherung konnte nicht gelesen werden')+'</span>'); if(go) go.disabled=false; }
+  r.busy=false;
+}
+async function rsApply(){
+  const r=_rs; if(!r||!r.chk) return; const schutz=!!(document.getElementById('rs_schutz')||{}).checked;
+  const alt=await busyRun('Sicherung wird eingespielt',async say=>{
+    if(schutz&&!_cryptoKey){ _cryptoKey=r.key; _cryptoSaltB64=r.h.head.salt; _cryptoIter=r.h.head.it; _pwKurz=!!r.kurz; if(!(await persist())){ _cryptoKey=null; _cryptoSaltB64=null; throw new Error('Speichern fehlgeschlagen, es wurde nichts eingespielt'); } await vaultActivate(); }
+    let n=0; await bkWalk(r.h,r.key,async(t,b)=>{ if(t===2){ say('Datei '+(++n)+' von '+r.chk.files+' …'); await fdbPut(await bkUnpack(b)); } });
+    const a=replaceDb(r.chk.db); if(!(await persist())){ db=a; throw new Error('Speichern fehlgeschlagen, die Einträge sind unverändert'); }
+    return a;
+  });
+  _rs=null; if(!alt){ render(); return; }
+  go('dashboard'); fileCountRefresh(); setTimeout(()=>{ try{ ibResume(); }catch(e){} },500);
+  toastUndo('Sicherung vom '+fmtStamp(r.h.head.at)+' eingespielt',()=>{ if(db.vault) alt.vault=db.vault; db=alt; save(); render(); },20000);
+}
+
+/* ---------- Papierkorb für Belege ---------- */
+const TRASH_DAYS=30;
+function trashPurge(){ const grenze=ibAddDays(todayISO(),-TRASH_DAYS), weg=(db.trash||[]).filter(t=>!t||!t.doc||(t.at||'')<grenze); if(!weg.length) return false;
+  db.trash=db.trash.filter(t=>!weg.includes(t)); const noch=attIds(db); weg.forEach(t=>((t&&t.doc&&t.doc.attachments)||[]).forEach(a=>{ if(!noch.has(a.id)) fdbDel(a.id).catch(()=>{}); })); return true; }
+function trashDoc(id){ const i=db.taxdocs.findIndex(x=>x.id===id); if(i<0) return null; const doc=db.taxdocs.splice(i,1)[0], t={at:todayISO(),doc}; db.trash.push(t); return t; }
+function trashRestore(id){ const i=(db.trash||[]).findIndex(t=>t.doc&&t.doc.id===id); if(i<0) return; const t=db.trash.splice(i,1)[0]; if(!db.taxdocs.some(x=>x.id===t.doc.id)) db.taxdocs.push(t.doc); save(); render(); }
+function openTrash(){ const ts=[...(db.trash||[])].reverse(); if(!ts.length){ closeModal(); return; }
+  openModal(`<div class="modal-head"><h2>Papierkorb</h2><button class="x" onclick="closeModal()" aria-label="Schließen">${IB_ICO.x}</button></div><div class="modal-body"><div class="icard-note" style="margin-bottom:12px">Gelöschte Belege bleiben ${TRASH_DAYS} Tage hier, samt Dateien. Danach entfernt die App sie endgültig.</div>${ts.map(t=>`<div class="op-row"><div class="op-main"><b>${esc(t.doc.title||'Beleg')}</b><span>${fmtDate(t.doc.date)} · gelöscht am ${fmtDate(t.at)}</span></div><div class="op-amt">${fmtN(+t.doc.amount||0,t.doc.currency||'EUR')}</div><button class="btn ghost sm" onclick="trashRestore('${t.doc.id}');openTrash();toast('Beleg wiederhergestellt')">Wiederherstellen</button></div>`).join('')}</div>`); }
+
+/* ---------- Datensatz zusammenführen: ergänzt Einträge, überschreibt nichts ---------- */
 function importBundle(obj){
   if(!obj||typeof obj!=='object') throw {msg:'Ungültige Datei'};
   const n=v=>v==null?'':(''+v).trim();
   const cur=v=>v==='CHF'?'CHF':'EUR'; const ctry=v=>v==='ch'?'ch':'de';
   const nm=v=>(v===''||v==null)?'':(+v||0);
-  const c={insurances:0,contracts:0,expenses:0,tasks:0,documents:0,properties:0,trips:0,taxdocs:0,events:0,costCenters:0,projects:0};
+  const c={insurances:0,contracts:0,expenses:0,tasks:0,documents:0,properties:0,units:0,leases:0,trips:0,taxdocs:0,events:0,costCenters:0,projects:0};
+  const mapP={}, mapU={}, mapL={}; /* Kennungen aus der Datei auf hiesige abbilden */
   if(!Array.isArray(db.documents)) db.documents=[];
   if(!Array.isArray(db.properties)) db.properties=[];
   if(!Array.isArray(db.trips)) db.trips=[];
@@ -3070,9 +3737,18 @@ function importBundle(obj){
   (obj.properties||[]).forEach(p=>{
     if(!n(p.name)) return;
     const o={ name:n(p.name), address:n(p.address), notes:n(p.notes) };
-    if(db.properties.some(x=>(x.name||'')===o.name&&(x.address||'')===o.address)) return;
-    o.id=uid(); db.properties.push(o); c.properties++;
+    const da=db.properties.find(x=>(x.name||'')===o.name&&(x.address||'')===o.address); if(da){ if(p.id) mapP[p.id]=da.id; return; }
+    if(p.nkEnd!=null) o.nkEnd=+p.nkEnd||0; if(p.nkDone&&typeof p.nkDone==='object') o.nkDone=p.nkDone;
+    o.id=uid(); if(p.id) mapP[p.id]=o.id; db.properties.push(o); c.properties++;
   });
+  migrateRent(db);
+  const findP=x=>{ const v=n(x.propertyId); if(mapP[v]) return mapP[v]; if(v&&propById(v)) return v; const pn=n(x.property||x.immobilie), p=pn?db.properties.find(q=>nrm(q.name)===nrm(pn)):null; return p?p.id:''; };
+  (obj.units||obj.einheiten||[]).forEach(u=>{ const pid=findP(u); if(!pid||!n(u.name)) return; const da=unitsOf(pid).find(x=>nrm(x.name)===nrm(u.name)); if(da){ if(u.id) mapU[u.id]=da.id; return; }
+    const o={ id:uid(), propertyId:pid, name:n(u.name), area:+u.area||0, notes:n(u.notes) }; if(u.id) mapU[u.id]=o.id; db.units.push(o); c.units++; });
+  (obj.leases||obj.mietverhaeltnisse||[]).forEach(l=>{ if(!n(l.tenant)||!n(l.start)) return; let u=mapU[n(l.unitId)]||(unitById(n(l.unitId))||{}).id; if(!u){ const pid=findP(l), un=n(l.unit||l.einheit); const t=pid&&un?unitsOf(pid).find(x=>nrm(x.name)===nrm(un)):null; if(t) u=t.id; } if(!u) return;
+    const da=leasesOf(u).find(x=>nrm(x.tenant)===nrm(l.tenant)&&x.start===n(l.start)); if(da){ if(l.id) mapL[l.id]=da.id; return; }
+    const o={ id:uid(), unitId:u, tenant:n(l.tenant), start:n(l.start), end:n(l.end), terms:Array.isArray(l.terms)?l.terms:[{from:'',cold:+l.cold||0,nk:+l.nk||0}], dueDay:+l.dueDay||RENT_DAY, track:n(l.track), deposit:+l.deposit||0, depositNote:n(l.depositNote), notes:n(l.notes) }; if(l.id) mapL[l.id]=o.id; db.leases.push(o); c.leases++; });
+  if(c.leases) migrateRent(db);
   if(!Array.isArray(db.costCenters)) migrateLedger(db);
   (obj.costCenters||obj.kostenstellen||[]).forEach(k=>{
     if(!n(k.name)) return;
@@ -3092,7 +3768,7 @@ function importBundle(obj){
     c.projects++;
   });
   const resolvePrj=x=>{ const id=n(x.projectId); if(id&&prjById(id)) return id; const nm2=n(x.project||x.projekt); if(nm2){ const p=db.projects.find(q=>nrm(q.name)===nrm(nm2)); if(p) return p.id; } return ''; };
-  const resolveProp=x=>{ const pid=n(x.propertyId); if(pid&&db.properties.some(p=>p.id===pid)) return pid; const pn=n(x.property); if(pn){ const p=db.properties.find(q=>(q.name||'')===pn); if(p) return p.id; } return ''; };
+  const resolveProp=x=>{ const pid=n(x.propertyId); if(mapP[pid]) return mapP[pid]; if(pid&&db.properties.some(p=>p.id===pid)) return pid; const pn=n(x.property); if(pn){ const p=db.properties.find(q=>(q.name||'')===pn); if(p) return p.id; } return ''; };
   (obj.trips||[]).forEach(t=>{
     if(!(+t.km)) return;
     const o={ date:n(t.date)||todayISO(), km:+t.km||0, from:n(t.from), to:n(t.to), purpose:TRIP_PURPOSES[t.purpose]?t.purpose:'privat', vehicle:n(t.vehicle), propertyId:resolveProp(t), notes:n(t.notes) };
@@ -3102,6 +3778,7 @@ function importBundle(obj){
   (obj.taxdocs||[]).forEach(x=>{
     if(!n(x.title)) return;
     const o={ title:n(x.title), date:n(x.date)||todayISO(), year:+x.year||+((n(x.date)||todayISO()).slice(0,4)), country:(x.country==='ch'||x.country==='de')?x.country:'', category:TAX_CATS[x.category]?x.category:'sonstiges', amount:+x.amount||0, currency:cur(x.currency), propertyId:resolveProp(x), costCenterId:resolveCc(x), projectId:resolvePrj(x), invoiceNo:n(x.invoiceNo), paid:x.paid===undefined?true:!!x.paid, paidDate:n(x.paidDate), paidMethod:PAY_METHODS[x.paidMethod]?x.paidMethod:'', paidRef:n(x.paidRef), dueDate:n(x.dueDate), payee:n(x.payee), umlage:!!x.umlage, source:n(x.source), notes:n(x.notes), attachments:[] };
+    const lid=mapL[n(x.leaseId)]||(leaseById(n(x.leaseId))||{}).id; if(lid&&/^\d{4}-\d{2}$/.test(x.rentMonth||'')) Object.assign(o,{ leaseId:lid, unitId:leaseById(lid).unitId, rentMonth:x.rentMonth, rentCold:r2(x.rentCold), rentNk:r2(x.rentNk), rentDone:!!x.rentDone });
     ibSyncLinks(o);
     if(db.taxdocs.some(y=>(y.title||'')===o.title&&(y.date||'')===o.date&&+(y.amount||0)===o.amount)) return;
     o.id=uid(); db.taxdocs.push(o); c.taxdocs++;
@@ -3116,28 +3793,22 @@ function importBundle(obj){
   });
   migrate(db); save(); render(); return c;
 }
-function onBundleFile(input){
-  const f=input.files&&input.files[0]; if(!f){ return; }
-  const r=new FileReader();
-  r.onload=()=>{
-    try{
-      const obj=JSON.parse(r.result);
-      const c=importBundle(obj);
-      const parts=[]; if(c.insurances)parts.push(c.insurances+'× Versicherungen'); if(c.contracts)parts.push(c.contracts+'× Verträge'); if(c.expenses)parts.push(c.expenses+'× Ausgaben'); if(c.tasks)parts.push(c.tasks+'× Aufgaben'); if(c.documents)parts.push(c.documents+'× Dokumente'); if(c.properties)parts.push(c.properties+'× Immobilien'); if(c.trips)parts.push(c.trips+'× Fahrten'); if(c.taxdocs)parts.push(c.taxdocs+'× Steuerbelege'); if(c.events)parts.push(c.events+'× Kalendereinträge'); if(c.costCenters)parts.push(c.costCenters+'× Kostenstellen'); if(c.projects)parts.push(c.projects+'× Projekte');
-      toast(parts.length?('Hinzugefügt: '+parts.join(', ')):'Nichts Neues — Einträge sind bereits vorhanden');
-    }catch(e){ toast((e&&e.msg)||'Datei konnte nicht gelesen werden','warn'); }
-    finally{ input.value=''; }
-  };
-  r.readAsText(f);
+function mergeBundle(obj){
+  try{
+    const c=importBundle(obj), W={insurances:'Versicherungen',contracts:'Verträge',expenses:'Ausgaben',tasks:'Aufgaben',documents:'Dokumente',properties:'Immobilien',units:'Einheiten',leases:'Mietverhältnisse',trips:'Fahrten',taxdocs:'Steuerbelege',events:'Kalendereinträge',costCenters:'Kostenstellen',projects:'Projekte'};
+    const parts=Object.keys(W).filter(k=>c[k]).map(k=>c[k]+'× '+W[k]); closeModal();
+    toast(parts.length?('Hinzugefügt: '+parts.join(', ')):'Nichts Neues — Einträge sind bereits vorhanden');
+  }catch(e){ toast((e&&e.msg)||'Datei konnte nicht gelesen werden','warn'); }
 }
-function wipeAll(){ confirmDel('Alle Daten löschen?','Sämtliche Konten, Investitionen, Versicherungen, Verträge und Ausgaben werden unwiderruflich entfernt. Erstelle vorher ggf. eine Sicherung.',()=>{ const s=db.settings; db=structuredClone(DEFAULT_DB); db.settings=s; delete db.settings.ccSeeded; db.settings.ccDismissed=[]; db.settings.inboxLastRead=''; migrate(db); ibPurgeFiles(); save(); state.view='dashboard'; document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='dashboard')); render(); toast('Alle Daten gelöscht'); }); }
+function wipeAll(){ confirmDel('Alle Daten löschen?','Alle Einträge und alle Belegdateien in diesem Browser werden unwiderruflich entfernt. Letzte vollständige Sicherung: <b>'+backupAge()+'</b>.',async()=>{ const st=db.settings, v=db.vault; db=structuredClone(DEFAULT_DB); db.settings=st; if(v){ v.done=true; db.vault=v; } delete db.settings.ccSeeded; db.settings.ccDismissed=[]; db.settings.inboxLastRead=''; migrate(db); _ibQ=[]; _thumbCache.clear(); _ibTextCache.clear(); try{ await fdbClear(); }catch(e){} save(); go('dashboard'); fileCountRefresh(); toast('Alle Daten gelöscht'); }); }
 
 /* ===================== DEMO ===================== */
 function loadDemo(){
-  confirmDel('Beispieldaten laden?','Vorhandene Daten werden dabei überschrieben (Einstellungen bleiben). Lade vorher ggf. eine Sicherung.',()=>{
+  if(hasData()){ toast('Beispieldaten gibt es nur, solange die App leer ist','warn'); return; }
+  (()=>{
     const y=new Date().getFullYear();
-    const future=(mo,da)=>{ const d=new Date(y,mo,da); if(d<new Date()) d.setFullYear(y+1); return d.toISOString().slice(0,10); };
-    const past=(n)=>{ const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); };
+    const future=(mo,da)=>{ const d=new Date(y,mo,da); if(d<new Date()) d.setFullYear(y+1); return localISO(d); };
+    const past=(n)=>{ const d=new Date(); d.setDate(d.getDate()-n); return localISO(d); };
     db.schema=SCHEMA;
     db.accounts=[
       {id:uid(),name:'Gehaltskonto',institution:'DKB',country:'de',currency:'EUR',type:'giro',balance:4250.40,iban:'DE12 …',notes:''},
@@ -3160,10 +3831,10 @@ function loadDemo(){
       {id:uid(),type:'kranken',provider:'Helsana (Grundversicherung)',country:'ch',currency:'CHF',group:'Persönlich / Übergreifend',policyNo:'KVG-77-2210',active:true,premium:358,interval:'monatlich',mainDue:future(11,30),noticeMonths:1,coverage:'Franchise CHF 2500, Unfall inkl.',bonus:'',conditions:'Hausarztmodell BeneFit PLUS',deadlines:[{label:'Prämienvergleich (Kündigung bis 30.11.)',date:future(10,15)}]},
       {id:uid(),type:'krankenzusatz',provider:'Sanitas',country:'ch',currency:'CHF',group:'Persönlich / Übergreifend',policyNo:'VVG-55-009',active:true,premium:74,interval:'monatlich',mainDue:'',noticeMonths:3,coverage:'Spital halbprivat, Ausland',bonus:'',conditions:'',deadlines:[]},
       {id:uid(),type:'hausrat',provider:'AXA Schweiz',country:'ch',currency:'CHF',group:'Wohnung Schweiz',policyNo:'HR-CH-3321',active:true,premium:165,interval:'jaehrlich',mainDue:future(6,30),noticeMonths:3,coverage:'Hausrat + Privathaftpflicht 5 Mio. CHF',bonus:'',conditions:'Wohnung St. Gallen',deadlines:[]},
-      {id:uid(),type:'hausrat',provider:'ERGO',country:'de',currency:'EUR',group:'Wohnung Deutschland',policyNo:'HR-DE-7741',active:true,premium:142,interval:'jaehrlich',mainDue:future(3,1),noticeMonths:3,coverage:'Hausrat 65.000 €, Fahrrad inkl.',bonus:'',conditions:'Wohnung Schallstadt',deadlines:[]}
+      {id:uid(),type:'hausrat',provider:'ERGO',country:'de',currency:'EUR',group:'Wohnung Deutschland',policyNo:'HR-DE-7741',active:true,premium:142,interval:'jaehrlich',mainDue:future(3,1),noticeMonths:3,coverage:'Hausrat 65.000 €, Fahrrad inkl.',bonus:'',conditions:'Wohnung Deutschland',deadlines:[]}
     ];
     db.contracts=[
-      {id:uid(),type:'internet',provider:'Telekom',country:'de',currency:'EUR',tariff:'MagentaZuhause L',cost:49.95,interval:'monatlich',minTermEnd:future(9,30),noticeMonths:1,review:future(8,1),notes:'Wohnung Schallstadt'},
+      {id:uid(),type:'internet',provider:'Telekom',country:'de',currency:'EUR',tariff:'MagentaZuhause L',cost:49.95,interval:'monatlich',minTermEnd:future(9,30),noticeMonths:1,review:future(8,1),notes:'Wohnung Deutschland'},
       {id:uid(),type:'mobilfunk',provider:'congstar',country:'de',currency:'EUR',tariff:'Allnet Flat M',cost:22,interval:'monatlich',minTermEnd:'',noticeMonths:1,review:future(3,1),notes:''},
       {id:uid(),type:'strom',provider:'SAK St. Gallen',country:'ch',currency:'CHF',tariff:'Naturstrom',cost:95,interval:'monatlich',minTermEnd:'',noticeMonths:1,review:future(5,15),notes:'Grundversorgung — Markt prüfen'},
       {id:uid(),type:'internet',provider:'Swisscom',country:'ch',currency:'CHF',tariff:'blue Internet L',cost:84.90,interval:'monatlich',minTermEnd:future(7,31),noticeMonths:2,review:future(6,1),notes:''},
@@ -3184,7 +3855,7 @@ function loadDemo(){
       {id:uid(),name:'Autokredit',type:'kfz',country:'de',currency:'EUR',lender:'VW Bank',balance:8400,rate:4.9,payment:295,startDate:past(400),notes:'1×/Jahr Sondertilgung möglich',extraPayments:[{date:past(60),amount:1000,note:'Jahresbonus'}]},
       {id:uid(),name:'Studienkredit',type:'studien',country:'de',currency:'EUR',lender:'KfW',balance:6200,rate:3.2,payment:180,startDate:past(900),notes:'',extraPayments:[]}
     ];
-    const inDays=n=>{ const d=new Date(); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+    const inDays=n=>{ const d=new Date(); d.setDate(d.getDate()+n); return localISO(d); };
     db.tasks=[
       {id:uid(),title:'Säule 3a Einzahlung vor Jahresende',group:'Vorsorge',due:future(11,20),notes:'Maximalbetrag für Steuerabzug ausschöpfen',done:false},
       {id:uid(),title:'Steuererklärung 2025 (Deutschland) einreichen',group:'Steuern',due:inDays(40),notes:'ELSTER · Wegzug berücksichtigen',done:false},
@@ -3194,16 +3865,16 @@ function loadDemo(){
     ];
     db.history=[];
     const curNet=netWorth();
-    for(let m=10;m>=1;m--){ const d=new Date(); d.setMonth(d.getMonth()-m); d.setDate(1); const factor=1-(m*0.02)-(Math.sin(m)*0.012); db.history.push({date:d.toISOString().slice(0,10),accounts:0,invest:0,liab:0,net:+(curNet*factor).toFixed(2),cur:baseCur()}); }
+    for(let m=10;m>=1;m--){ const d=new Date(); d.setMonth(d.getMonth()-m); d.setDate(1); const factor=1-(m*0.02)-(Math.sin(m)*0.012); db.history.push({date:localISO(d),accounts:0,invest:0,liab:0,net:+(curNet*factor).toFixed(2),cur:baseCur()}); }
     db.history.sort((a,b)=>a.date.localeCompare(b.date)); takeSnapshot();
-    save(); state.expMonth=ymNow(); render(); toast('Beispieldaten geladen (🇩🇪 + 🇨🇭)');
-  });
+    save(); state.expMonth=ymNow(); closeModal(); render(); toast('Beispieldaten geladen (🇩🇪 + 🇨🇭)');
+  })();
 }
 
 /* ===================== PWA manifest ===================== */
 (function(){ try{
-  const icon="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#16242e"/><path d="M160 352V160h52v80h96v-80h52v192h-52v-64h-96v64z" fill="#0f766e"/></svg>');
-  const manifest={name:'Hauptbuch',short_name:'Hauptbuch',start_url:'.',display:'standalone',background_color:'#e9edf0',theme_color:'#16242e',icons:[{src:icon,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
+  const icon="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#14232b"/><path d="M160 352V160h52v80h96v-80h52v192h-52v-64h-96v64z" fill="#4a9caf"/></svg>');
+  const manifest={name:'Hauptbuch',short_name:'Hauptbuch',start_url:'.',display:'standalone',background_color:'#e9edf0',theme_color:'#14232b',icons:[{src:icon,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
   const link=document.createElement('link'); link.rel='manifest'; link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'})); document.head.appendChild(link);
 }catch(e){} })();
 
@@ -3246,7 +3917,7 @@ function ccEnsureProperties(d){
 }
 function ccSeed(d){
   ccEnsureProperties(d);
-  if(!d.costCenters.some(c=>c.kind==='beruf')) d.costCenters.push({ id:uid(), name:'Beruf', kind:'beruf', propertyId:'', color:ccNextColor(d), currency:'CHF', keywords:'Kantonsspital, KSGR, Fortbildung, Weiterbildung, Kongress, Symposium, Seminar, Workshop, Fachbuch, Fachliteratur, Fachgesellschaft, Teilnahmegebühr, FMH, SIWF, MEBEKO, Ärztekammer', notes:'', archived:false });
+  if(!d.costCenters.some(c=>c.kind==='beruf')) d.costCenters.push({ id:uid(), name:'Beruf', kind:'beruf', propertyId:'', color:ccNextColor(d), currency:'CHF', keywords:'Fortbildung, Weiterbildung, Kongress, Symposium, Seminar, Workshop, Fachbuch, Fachliteratur, Fachgesellschaft, Teilnahmegebühr, FMH, SIWF, MEBEKO, Ärztekammer', notes:'', archived:false });
   if(!d.costCenters.some(c=>c.kind==='haushalt')) d.costCenters.push({ id:uid(), name:'Haushalt', kind:'haushalt', propertyId:'', color:ccNextColor(d), currency:'CHF', keywords:'Migros, Coop, Denner, Volg, Aldi, Lidl, Edeka, Rewe, Kaufland, Rossmann, dm-drogerie markt', notes:'', archived:false });
 }
 /* Wird aus migrate() aufgerufen */
@@ -3747,7 +4418,26 @@ function ibReport(r){
   if(r.cloud) p.push(r.cloud+' noch nicht aus iCloud geladen (im Finder „Jetzt laden")');
   toast(p.length?p.join(' · '):'Keine neuen Dateien gefunden',(r.added||r.side)?'ok':'warn');
 }
-async function onInboxPick(input,source){ const files=[...(input.files||[])]; input.value=''; if(!files.length) return; if(state.view!=='eingang') go('eingang'); const r=await ibAddFiles(files,source); ibReport(r); }
+/* Belege aus der iPhone-App erkennt man am Namen, z. B. 2026-12-28_171842_Haus Ahorn.pdf */
+const IB_PHONE=/^\d{4}-\d{2}-\d{2}_\d{6}_.+\.pdf$/i;
+let _ibPick=null;
+async function onInboxPick(input,source){
+  const files=[...(input.files||[])]; input.value=''; if(!files.length) return; if(state.view!=='eingang') go('eingang');
+  if(source==='ordner'){
+    /* Außerhalb des Eingangsordners (etwa in „Downloads" nach AirDrop) erst fragen, damit nicht jedes PDF und Foto im Eingang landet */
+    const ord=(files[0].webkitRelativePath||'').split('/')[0]||'Ordner', ok=files.filter(f=>['pdf','image','xml'].includes(ibKind(f))&&!/(^|\/)\./.test(f.webkitRelativePath||f.name)), vom=ok.filter(f=>IB_PHONE.test(f.name)), rest=ok.length-vom.length;
+    if(nrm(ord)!=='eingang'&&rest>0&&(vom.length||rest>15)){
+      const seen=new Set((db.inboxSeen||[]).concat((db.inbox||[]).map(x=>x.key))), neu=vom.filter(f=>!seen.has(ibKey(f))).length, n=(k,a,b)=>k+' '+(k===1?a:b);
+      _ibPick={files,vom};
+      openModal(`<div class="modal-head"><h2>Ordner „${esc(ord)}" einlesen</h2><button class="x" onclick="closeModal()" aria-label="Schließen">${IB_ICO.x}</button></div>
+      <div class="modal-body"><div class="bk-state"><div class="kv"><span class="k">Belege aus der iPhone-App</span><span class="v">${vom.length?n(vom.length,'Beleg','Belege')+(neu===vom.length?'':neu?', davon '+neu+' neu':', alle schon übernommen'):'keine'}</span></div><div class="kv"><span class="k">Andere Fotos und PDFs</span><span class="v">${rest}</span></div></div></div>
+      <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Abbrechen</button><button class="btn" onclick="ibPickGo(true)">Alles einlesen</button>${vom.length?'<button class="btn primary" onclick="ibPickGo(false)">Nur iPhone-Belege</button>':''}</div>`);
+      return;
+    }
+  }
+  ibReport(await ibAddFiles(files,source));
+}
+async function ibPickGo(alles){ const p=_ibPick; _ibPick=null; closeModal(); if(p) ibReport(await ibAddFiles(alles?p.files:p.vom,'ordner')); }
 
 /* ---------- Erkennungs-Warteschlange ---------- */
 const _thumbCache=new Map(); const _ibTextCache=new Map();
@@ -3808,7 +4498,7 @@ function viewEingang(){
   const busy=items.filter(i=>i.status==='neu'||i.status==='laeuft').length;
   const last=db.settings.inboxLastRead?fmtSyncTime(db.settings.inboxLastRead):'';
   const sub=(items.length?(items.length+(items.length===1?' Beleg wartet':' Belege warten')+' auf Zuordnung'):'Alles zugeordnet')+(last?' · Ordner zuletzt eingelesen '+last:'');
-  const emptyHTML=`<div class="empty"><div class="ico">${IB_ICO.tray}</div><h3>Der Eingang ist leer</h3><p>Fotografiere oder scanne Belege mit dem iPhone in den iCloud-Ordner <b>Hauptbuch › Eingang</b> und lies ihn hier mit <b>Ordner einlesen</b> ein. PDF-Rechnungen aus Mail kannst du direkt ins Fenster ziehen.</p><button class="btn primary" onclick="openIphoneGuide()">Einrichtung am iPhone ansehen</button></div>`;
+  const emptyHTML=`<div class="empty"><div class="ico">${IB_ICO.tray}</div><h3>Der Eingang ist leer</h3><p>Fotografiere Belege mit dem iPhone und schicke sie per AirDrop oder über iCloud Drive auf diesen Mac. Dann hier <b>Ordner einlesen</b> wählen, nach AirDrop den Ordner <b>Downloads</b>. PDF-Rechnungen aus Mail kannst du direkt ins Fenster ziehen.</p><button class="btn primary" onclick="openIphoneGuide()">Einrichtung am iPhone ansehen</button></div>`;
   return `
   <div class="page-head">
     <div><h1>Beleg-Eingang</h1><div class="sub">${sub}</div></div>
@@ -4052,7 +4742,7 @@ async function ibSave(){
 }
 function ibDiscard(id,fromReview){
   const it=ibItem(id); if(!it) return;
-  confirmDel('Beleg verwerfen?','„'+esc(it.name)+'" wird aus dem Eingang entfernt. Im iCloud-Ordner bleibt die Datei erhalten und wird beim nächsten Einlesen nicht erneut übernommen.',async()=>{
+  confirmDel('Beleg verwerfen?','„'+esc(it.name)+'" wird aus dem Eingang entfernt. Die Datei in deinem Ordner bleibt erhalten und wird beim nächsten Einlesen nicht erneut übernommen.',async()=>{
     const next=fromReview?ibNextAfter(it):null;
     try{ await fdbDel(it.fileId); }catch(e){} try{ await fdbDel('thumb_'+it.fileId); }catch(e){}
     _thumbCache.delete(it.fileId); _ibTextCache.delete(it.fileId);
@@ -4062,7 +4752,7 @@ function ibDiscard(id,fromReview){
   });
 }
 function ibResetSeen(){ const n=(db.inboxSeen||[]).length; db.inboxSeen=[]; save(); toast(n?('Gedächtnis geleert ('+n+' Dateien) – beim nächsten Einlesen werden alle Dateien neu angeboten'):'Gedächtnis war bereits leer'); }
-async function ibPurgeFiles(){ try{ const all=await fdbAll(); for(const r of all){ if(r&&(r.inbox||r.thumb)) { try{ await fdbDel(r.id); }catch(e){} } } }catch(e){} _thumbCache.clear(); _ibTextCache.clear(); }
+
 
 /* ---------- Ansicht: Kostenstellen & Projekte ---------- */
 function setCcYear(v){ state.ccYear=v; render(); }
@@ -4247,10 +4937,8 @@ function openIphoneGuide(){
   const pcc=parentsCcId();
   openModal(`<div class="modal-head"><h2>iPhone als Beleg-Scanner</h2><button class="x" onclick="closeModal()" aria-label="Schließen">${IB_ICO.x}</button></div>
   <div class="modal-body guide">
-    <div class="tipbox">Auf dem iPhone läuft nur eine kleine Erfassungs-App „Beleg": fotografieren, Kostenstelle antippen, bezahlt oder offen wählen, sichern. Die Belege landen in deinem iCloud-Ordner, der Mac liest sie ein und erkennt den Rest. Kein App Store, kein Server, kein Konto.</div>
-    <h3>1 · Einmalig: Ordner anlegen</h3>
-    <ol><li>In der <b>Dateien</b>-App oder im Finder: <b>iCloud Drive › neuer Ordner „Hauptbuch" › darin ein Ordner „Eingang"</b>.</li></ol>
-    <h3>2 · App „Beleg" aufs iPhone (1 Minute)</h3>
+    <div class="tipbox">Auf dem iPhone läuft nur eine kleine Erfassungs-App „Beleg": fotografieren, Kostenstelle antippen, bezahlt oder offen wählen, sichern. Der Beleg geht per <b>AirDrop</b> auf den Mac oder über <b>iCloud Drive</b>, falls dort Platz ist. Der Mac erkennt den Rest. Kein App Store, kein Server, kein Konto.</div>
+    <h3>1 · App „Beleg" aufs iPhone (1 Minute)</h3>
     <div class="qr-wrap">
       <div class="qr" id="gd_qr"><span class="spin"></span></div>
       <ol>
@@ -4270,15 +4958,17 @@ function openIphoneGuide(){
       </div>
       <button type="button" class="btn ghost sm" onclick="saveParentsCfg()">Übernehmen &amp; QR-Code aktualisieren</button>
     </div>
-    <h3>3 · Erfassen</h3>
+    <h3>2 · Erfassen</h3>
     <ol>
       <li>„Beleg" öffnen › <b>Art</b> wählen: <b>Beleg</b> (Rechnung, Quittung), <b>Besorgung</b> (${esc(parentsName())} haben ausgelegt) oder <b>Hausmeister</b> (Arbeit von ${esc(parentsName())}).</li>
       <li><b>Foto</b> aufnehmen (mehrseitig möglich) oder aus Fotos/Dateien wählen. Ohne Foto entsteht ein Eigenbeleg – praktisch für den Hausmeisterdienst.</li>
       <li><b>Kostenstelle</b> antippen, Betrag optional eintippen, <b>bezahlt/offen</b> bzw. <b>erstattet/noch zu erstatten</b> wählen.</li>
-      <li><b>Sichern &amp; teilen</b> › <b>In Dateien sichern</b> › Hauptbuch › <b>Eingang</b>. iOS merkt sich den Ordner.</li>
+      <li><b>Sichern &amp; teilen</b> › <b>AirDrop</b> › deinen Mac antippen. Das braucht keinen iCloud-Speicher.</li>
+      <li>Mac nicht in der Nähe? <b>In Dateien sichern</b> › <b>Auf meinem iPhone</b>. Später in der Dateien-App alle markieren › <b>Teilen</b> › <b>AirDrop</b>.</li>
+      <li>Oder über iCloud: <b>In Dateien sichern</b> › iCloud Drive › Hauptbuch › <b>Eingang</b> (beide Ordner einmal anlegen).</li>
     </ol>
-    <h3>4 · Am Mac einlesen</h3>
-    <ol><li><b>Beleg-Eingang › Ordner einlesen</b> › iCloud Drive › Hauptbuch › <b>Eingang</b> auswählen und bestätigen. Schon übernommene Dateien werden übersprungen.</li>
+    <h3>3 · Am Mac einlesen</h3>
+    <ol><li><b>Beleg-Eingang › Ordner einlesen</b> › nach AirDrop <b>Downloads</b> wählen, bei iCloud den Ordner <b>Eingang</b>. Aus „Downloads" übernimmt die App auf Wunsch nur die Belege vom iPhone. Schon übernommene Dateien werden übersprungen.</li>
     <li>Kostenstelle, Betrag, Status und Empfänger vom iPhone sind vorausgefüllt; Händler und Datum erkennt der Mac. <b>Enter</b> speichert und öffnet den nächsten Beleg.</li>
     <li>Offene Rechnungen und Erstattungen erscheinen unter <b>Steuer &amp; Belege › Offene Posten</b> und als Erinnerung in der Übersicht.</li></ol>
     <details class="gd-more"><summary>Weitere Wege: Scannen mit der Dateien-App, Kurzbefehl mit Apple-Texterkennung, Schreibtisch</summary>
@@ -4296,7 +4986,7 @@ function openIphoneGuide(){
       <div class="copy"><pre id="gd_prompt">${esc(IB_MODEL_PROMPT)}</pre><button type="button" class="btn ghost sm" onclick="ibCopy('gd_prompt')">Kopieren</button></div>
       <p class="gp"><b>Schreibtisch:</b> im Finder Rechtsklick auf <b>Eingang</b> › <b>Vom iPhone importieren</b> › <b>Dokumente scannen</b>; oder am iPhone kopieren und im Beleg-Eingang <b>⌘V</b>; oder per AirDrop senden und ins Fenster ziehen.</p>
     </details>
-    <div class="tipbox">Datenschutz: Belege bleiben auf deinen Geräten und in deinem iCloud Drive. Die iPhone-App sendet nichts ins Internet; sie übergibt das PDF nur an „In Dateien sichern".</div>
+    <div class="tipbox">Datenschutz: Mit AirDrop bleiben die Belege auf deinen Geräten, sonst liegen sie auch in deinem iCloud Drive. Die iPhone-App sendet selbst nichts ins Internet; sie übergibt das PDF nur an das Teilen-Menü.</div>
   </div>
   <div class="modal-foot"><button class="btn primary" onclick="closeModal()">Fertig</button></div>`,{wide:true});
   renderCapQR();
@@ -4336,11 +5026,11 @@ function ibPayInfo(text,parts,ex){
 }
 function payTag(d){
   if(d.paid===false){
-    if(d.payee) return `<span class="tag warn">an ${esc(d.payee)} zu erstatten</span>`;
-    if(d.dueDate){ const dd=daysUntil(new Date(d.dueDate+'T00:00:00')); return `<span class="tag ${dd<0?'danger':'warn'}">offen · fällig ${fmtDate(d.dueDate)}${dd<0?' (überfällig)':''}</span>`; }
-    return '<span class="tag warn">offen</span>';
+    if(d.payee) return `<span class="tag st-open">an ${esc(d.payee)} zu erstatten</span>`;
+    if(d.dueDate){ const dd=daysUntil(new Date(d.dueDate+'T00:00:00')); return dd<0?`<span class="tag st-over">überfällig seit ${fmtDate(d.dueDate)}</span>`:`<span class="tag st-open">offen bis ${fmtDate(d.dueDate)}</span>`; }
+    return '<span class="tag st-open">offen</span>';
   }
-  if(d.paidDate||d.paidMethod) return `<span class="tag muted">${d.payee?'erstattet':'bezahlt'}${d.paidDate?' '+fmtDate(d.paidDate):''}${d.paidMethod?' · '+esc(PAY_METHODS[d.paidMethod]||d.paidMethod):''}</span>`;
+  if(d.paidDate||d.paidMethod) return `<span class="tag st-ok">${d.payee?'erstattet':'bezahlt'}${d.paidDate?' '+fmtDate(d.paidDate):''}${d.paidMethod?' · '+esc(PAY_METHODS[d.paidMethod]||d.paidMethod):''}</span>`;
   return '';
 }
 
@@ -4371,7 +5061,7 @@ function openItemsHTML(){
   const gHTML=Object.keys(groups).map(p=>{ const ds=groups[p]; const oldest=ds.map(d=>d.date||'').filter(Boolean).sort()[0];
     return `<div class="op-row"><div class="op-main"><b>Erstattung an ${esc(p)}</b><span>${ds.length} ${ds.length===1?'Posten':'Posten'}${oldest?' · ältester vom '+fmtDate(oldest):''}</span></div><div class="op-amt">${fmtSums(sumByCur(ds))}</div><button class="btn primary sm" onclick="openSettle('${encodeURIComponent(p)}')">Erstattung erfassen</button></div>`; }).join('');
   const bHTML=bills.slice(0,5).map(d=>{ const dd=d.dueDate?daysUntil(new Date(d.dueDate+'T00:00:00')):null;
-    return `<div class="op-row"><div class="op-main"><b>${esc(d.title||'Beleg')}</b><span>${d.dueDate?('fällig '+fmtDate(d.dueDate)+(dd<0?' · <em style="color:var(--danger);font-style:normal">überfällig</em>':' · '+relText(dd))):'ohne Fälligkeit'}${d.costCenterId?' · '+esc(ccName(d.costCenterId)):''}</span></div><div class="op-amt">${fmtN(+d.amount||0,d.currency||'EUR')}</div><button class="btn ghost sm" onclick="markPaid('${d.id}')">✓ Bezahlt</button></div>`; }).join('');
+    return `<div class="op-row"><div class="op-main"><b>${esc(d.title||'Beleg')}</b><span>${d.dueDate?('fällig '+fmtDate(d.dueDate)+(dd<0?' · <em class="tag st-over" style="font-style:normal">überfällig</em>':' · '+relText(dd))):'ohne Fälligkeit'}${d.costCenterId?' · '+esc(ccName(d.costCenterId)):''}</span></div><div class="op-amt">${fmtN(+d.amount||0,d.currency||'EUR')}</div><button class="btn ghost sm" onclick="markPaid('${d.id}')">✓ Bezahlt</button></div>`; }).join('');
   return `<div class="panel op"><div class="panel-head"><h3>Offene Posten</h3><span class="hint">${open.length} offen${bills.length>5?` · <a href="#" onclick="event.preventDefault();state.taxPaid='open';state.taxYear='all';render()">alle anzeigen</a>`:''}</span></div><div class="panel-body" style="padding:4px 18px 8px">${gHTML}${bHTML}</div></div>`;
 }
 
@@ -4521,6 +5211,8 @@ function radarActs(it){
 function radarDone(id){ const t=db.tasks.find(x=>x.id===id); if(!t) return; t.done=true; t.doneAt=todayISO(); save(); render(); toastUndo('Erledigt: '+(t.title||'Aufgabe'),()=>{ t.done=false; t.doneAt=null; save(); render(); }); }
 function radarDelEvent(id){ const i=(db.events||[]).findIndex(x=>x.id===id); if(i<0) return; const e=db.events[i]; db.events.splice(i,1); save(); render(); toastUndo('Termin gelöscht: '+(e.title||'Termin'),()=>{ db.events.splice(Math.min(i,db.events.length),0,e); save(); render(); }); }
 function upcomingLedger(items){
+  rentOverdue().slice(0,12).forEach(o=>{ const c=leaseCur(o.l); items.push({ date:new Date(o.s.due+'T00:00:00'), title:'Miete überfällig: '+o.l.tenant+', '+ymLabel(o.ym), desc:fmtN(o.s.rest,c)+' · '+leaseWhere(o.l), country:c==='CHF'?'ch':'de', kind:'rent', go:'immobilien' }); });
+  (db.properties||[]).forEach(p=>nkOpen(p).forEach(k=>items.push({ date:k.frist, title:'Nebenkostenabrechnung '+k.label+': '+p.name, desc:'muss bis dahin beim Mieter sein (§ 556 Abs. 3 BGB)', country:'de', kind:'nk', go:'immobilien' })));
   (db.taxdocs||[]).forEach(d=>{ if(d.paid===false&&d.dueDate&&!d.payee) items.push({ date:new Date(d.dueDate+'T00:00:00'), title:'Rechnung fällig: '+(d.title||'Beleg'), desc:fmtN(+d.amount||0,d.currency||'EUR')+(d.costCenterId?' · '+ccName(d.costCenterId):''), country:d.country||null, kind:'bill', go:'steuer', id:d.id }); });
   const g={}; (db.taxdocs||[]).forEach(d=>{ if(d.paid===false&&d.payee) (g[d.payee]=g[d.payee]||[]).push(d); });
   Object.keys(g).forEach(p=>{ const ds=g[p]; const oldest=ds.map(d=>d.date||todayISO()).sort()[0]; const when=new Date(ibAddDays(oldest,30)+'T00:00:00'); items.push({ date:when, title:'Erstattung an '+p+' offen', desc:ds.length+' Posten · '+fmtSums(sumByCur(ds)), country:null, kind:'settle', go:'steuer', id:p }); });
@@ -4584,12 +5276,14 @@ function jrModel(y,paidOnly){
     const inc=jrGroup(ds.filter(d=>d.category==='einnahme'),()=>'inc',()=>'Einnahmen (Miete, Umlagen)',mi,p,{sign:1});
     const wk=jrGroup(ds.filter(d=>d.category==='vermietung'),()=>'wk',()=>'Werbungskosten',mi,p,{sign:-1});
     const bk=jrGroup(ds.filter(d=>d.category==='nebenkosten'),()=>'bk',()=>'Betriebskosten',mi,p,{sign:-1});
+    const anteil=(f,id,label)=>jrGroup(ds.filter(d=>d.leaseId&&+d[f]>0).map(d=>Object.assign({},d,{amount:+d[f]})),()=>id,()=>label,mi,p+':m',{info:true,indent:true});
+    const miet=[...anteil('rentCold','kalt','davon Kaltmiete'),...anteil('rentNk','nkv','davon Nebenkosten-Vorauszahlungen')];
     const uml=jrGroup(ds.filter(d=>d.umlage&&d.category!=='einnahme'),()=>'uml',()=>'davon umlagefähig (Nebenkostenabrechnung)',mi,p,{info:true,indent:true});
     const prj=jrGroup(ds.filter(d=>d.category!=='einnahme'&&d.projectId&&prjById(d.projectId)),d=>d.projectId,id=>'davon Projekt „'+prjName(id)+'"',mi,p+':pj',{info:true,indent:true});
     const res=(inc.length+wk.length+bk.length)?jrSum([...inc,...wk,...bk],p+'|res','Überschuss / Verlust',{result:true}):[];
     const prop=jrObjProp(k), pid=prop?prop.id:'';
     const tr=trips.filter(t=>t.purpose==='immobilie'&&(pid?t.propertyId===pid:(!k&&!t.propertyId)));
-    return { key:k, name:jrObjName(k), addr:prop&&prop.address||'', inc, wk, bk, uml, prj, res, lines:[...inc,...wk,...bk,...uml,...prj,...res], n:ds.length, km:tr.reduce((s,t)=>s+(+t.km||0),0), nTrips:tr.length };
+    return { key:k, name:jrObjName(k), addr:prop&&prop.address||'', inc, wk, bk, uml, prj, res, lines:[...inc,...miet,...wk,...bk,...uml,...prj,...res], n:ds.length, km:tr.reduce((s,t)=>s+(+t.km||0),0), nTrips:tr.length };
   }).filter(o=>o.key||o.n).sort((a,b)=>(!a.key)-(!b.key)||a.name.localeCompare(b.name,'de'));
   /* weitere Abzüge – je Land */
   const other=docs.filter(d=>!JR_RENT[d.category]&&d.category!=='privat');
@@ -4640,6 +5334,10 @@ function jrChecks(M){
       M.paidOnly?'Nicht in den Summen enthalten – steuerlich zählt das Jahr der Zahlung.':'In den Summen enthalten, obwohl noch nicht bezahlt.',M.open,{label:'Offene Posten',js:`state.taxYear='${y}';state.taxPaid='open';go('steuer')`});
   const payOther=M.docs.filter(d=>d.paid!==false&&d.paidDate&&String(d.paidDate).slice(0,4)!==y);
   add('payyear','warn',n(payOther.length,'Beleg mit Zahlung in einem anderen Jahr','Belege mit Zahlung in einem anderen Jahr'),'Ausgaben zählen grundsätzlich im Jahr der Zahlung (§ 11 EStG) – Steuerjahr prüfen.',payOther);
+  const abw=M.docs.filter(d=>{ const dy=String(d.date||'').slice(0,4); if(!dy||dy===y||String(d.paidDate||'').slice(0,4)===y) return false; const l=d.leaseId&&leaseById(d.leaseId); return !(l&&String(rentTaxYear(l,d.rentMonth,d.date))===y); });
+  add('datumjahr','warn',n(abw.length,'Beleg mit Datum außerhalb von '+y,'Belege mit Datum außerhalb von '+y),'Weder Belegdatum noch Zahlung liegen im Steuerjahr – bitte prüfen. In älteren Versionen dieser App sprang das Steuerjahr beim Ändern des Datums nicht mit.',abw);
+  const mr=rentOverdue().filter(o=>o.ym.slice(0,4)===y), ms={}; mr.forEach(o=>{ const c=leaseCur(o.l); ms[c]=(ms[c]||0)+o.s.rest; });
+  add('mieteoffen','warn',n(mr.length,'Miete nicht vollständig eingegangen','Mieten nicht vollständig eingegangen')+' ('+fmtSums(ms)+')','Fehlt nur die Buchung, trage sie im Mieteingang nach.',mr.length?true:null,{label:'Mieteingang',js:"state.rentMonth='"+(mr[0]?mr[0].ym:'')+"';go('immobilien')"});
   const rentNoObj=M.docs.filter(d=>JR_RENT[d.category]&&!jrObjKey(d));
   add('rentnoobj','warn',n(rentNoObj.length,'Vermietungs-Beleg ohne Objekt','Vermietungs-Belege ohne Objekt'),'Jede Immobilie braucht eine eigene Anlage V – bitte die Kostenstelle der Immobilie zuordnen.',rentNoObj);
   const objOther=M.docs.filter(d=>!JR_RENT[d.category]&&d.category!=='privat'&&jrObjKey(d));
@@ -4650,9 +5348,9 @@ function jrChecks(M){
   add('dupe','warn',n(dup.length,'mögliche Doppelerfassung','mögliche Doppelerfassungen'),'Gleicher Betrag am gleichen Tag bei gleicher Kostenstelle – prüfen, ob derselbe Beleg zweimal erfasst wurde (z. B. als Mail-PDF und als iPhone-Foto).',dup);
   const sonst=M.docs.filter(d=>jrCat(d)==='sonstiges');
   add('sonst','info',n(sonst.length,'Beleg in „Sonstiges"','Belege in „Sonstiges"'),'Ohne Steuer-Kategorie landen sie in keiner Anlage – Kategorie wählen.',sonst);
-  const noFile=M.docs.filter(d=>!(d.attachments||[]).length&&d.category!=='privat');
+  const noFile=M.docs.filter(d=>!(d.attachments||[]).length&&d.category!=='privat'&&!d.leaseId);
   add('nofile','info',n(noFile.length,'Beleg ohne Beleg-Datei','Belege ohne Beleg-Datei'),'Für die Erklärung reicht meist die Aufstellung; fordert das Finanzamt Nachweise an, brauchst du den Beleg.',noFile);
-  M.objects.filter(o=>o.key&&!o.inc.length&&(o.wk.length||o.bk.length)).forEach(o=>add('noinc:'+o.key,'info','Keine Mieteinnahmen erfasst: '+o.name,'Für die Anlage V fehlen die Einnahmen – z. B. als Sammelbeleg je Monat oder Jahr mit Kategorie „Vermietung — Einnahmen" erfassen.',true));
+  M.objects.filter(o=>o.key&&!o.inc.length&&(o.wk.length||o.bk.length)).forEach(o=>add('noinc:'+o.key,'info','Keine Mieteinnahmen erfasst: '+o.name,'Für die Anlage V fehlen die Einnahmen. Lege unter „Immobilien" das Mietverhältnis an und buche den Mieteingang, oder erfasse einen Sammelbeleg mit Kategorie „Vermietung — Einnahmen".',true));
   const nIn=(db.inbox||[]).length;
   add('inbox','info',n(nIn,'Beleg wartet im Beleg-Eingang','Belege warten im Beleg-Eingang'),'Noch nicht zugeordnet – erst danach erscheinen sie in der Übersicht.',nIn?true:null,{label:'Beleg-Eingang',js:"go('eingang')"});
   return out;
@@ -4663,7 +5361,7 @@ function jrCell(v,unit){ if(Math.abs(v)<0.005) return ''; if(unit==='km') return
 function jrSumTxt(v,unit){ return unit==='km'?fmtKm(v)+' km':fmtN(v,unit); }
 function jrDocList(ds,o){
   const s=[...ds].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-  return `<div class="jr-docs">${s.map(d=>`<div class="jr-doc"${o&&o.print?'':` onclick="event.stopPropagation();openTaxdoc('${d.id}')"`}><span class="d">${fmtDate(d.date)}</span><span class="n">${esc(d.title||'Beleg')}${d.costCenterId||d.projectId?`<small>${esc([ccName(d.costCenterId),prjName(d.projectId)].filter(Boolean).join(' › '))}</small>`:''}</span><span class="g">${d.paid===false?`<span class="tag warn">${d.payee?'zu erstatten':'offen'}</span>`:''}${(d.attachments||[]).length?'':'<span class="tag muted">ohne Datei</span>'}</span><span class="a num">${fmtN(+d.amount||0,d.currency||'EUR')}</span></div>`).join('')}</div>`;
+  return `<div class="jr-docs">${s.map(d=>`<div class="jr-doc"${o&&o.print?'':` onclick="event.stopPropagation();openTaxdoc('${d.id}')"`}><span class="d">${fmtDate(d.date)}</span><span class="n">${esc(d.title||'Beleg')}${d.costCenterId||d.projectId?`<small>${esc([ccName(d.costCenterId),prjName(d.projectId)].filter(Boolean).join(' › '))}</small>`:''}</span><span class="g">${d.paid===false?`<span class="tag st-open">${d.payee?'zu erstatten':'offen'}</span>`:''}${(d.attachments||[]).length||d.leaseId?'':'<span class="tag muted">ohne Datei</span>'}</span><span class="a num">${fmtN(+d.amount||0,d.currency||'EUR')}</span></div>`).join('')}</div>`;
 }
 function jrTable(lines,months,o){
   o=o||{}; if(!lines.length) return '';
@@ -4678,7 +5376,7 @@ function jrTable(lines,months,o){
     const can=!o.print&&l.docs&&l.docs.length, open=can&&_jrOpen.has(l.key);
     const cls=['jr-r',l.total?'tot':'',l.result?'res':'',l.info?'info':'',l.indent?'ind':'',can?'clk':'',open?'open':''].filter(Boolean).join(' ');
     const max=months&&!o.print&&!l.total&&!l.result&&!l.info?Math.max(0,...l.mon.slice(0,12)):0;
-    const cells=months?l.mon.slice(0,extra?13:12).map((v,i)=>`<td class="r num"${max&&v>0&&i<12?` style="background:rgba(15,118,110,${(0.05+0.17*v/max).toFixed(3)})"`:''}>${jrCell(v,l.unit)}</td>`).join('')
+    const cells=months?l.mon.slice(0,extra?13:12).map((v,i)=>`<td class="r num"${max&&v>0&&i<12?` style="background:rgba(0,118,141,${(0.05+0.17*v/max).toFixed(3)})"`:''}>${jrCell(v,l.unit)}</td>`).join('')
                       :`<td class="r num c">${l.total||l.result?'':(l.n||'')}</td>`;
     const sc=l.result?(l.sum<-0.004?' neg':l.sum>0.004?' pos':''):'';
     return `<tr class="${cls}"${can?` onclick="jrToggle('${encodeURIComponent(l.key)}')" title="Belege anzeigen"`:''}><td class="jl">${can?'<span class="car"></span>':''}${l.color?`<span class="jr-dot" style="background:${l.color}"></span>`:''}${esc(l.label)}${tag(l)}</td>${cells}<td class="r num s${sc}">${jrSumTxt(l.sum,l.unit)}</td></tr>${open?`<tr class="jr-det"><td colspan="${nCol}">${jrDocList(l.docs)}</td></tr>`:''}`;
@@ -4764,7 +5462,7 @@ function viewJahr(){
 }
 
 /* ---------- Export: CSV ---------- */
-function jrDownload(blob,name){ const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000); }
+function jrDownload(blob,name){ const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000); }
 function jrCsvRows(M){
   const dec=n=>(Math.round((+n||0)*100)/100).toFixed(2).replace('.',','), km=n=>String(Math.round((+n||0)*10)/10).replace('.',',');
   const rows=[];
@@ -4877,6 +5575,7 @@ async function jrZipExport(){
     for(const [seg,docs] of groups){
       for(const d of [...docs].sort((a,b)=>(a.date||'').localeCompare(b.date||''))){
         const atts=d.attachments||[];
+        if(!atts.length&&d.leaseId) continue;
         if(!atts.length){ missing.push([seg.join(' / '),d,'keine Datei erfasst']); continue; }
         for(let k=0;k<atts.length;k++){
           let rec=null; try{ rec=await fdbGet(atts[k].id); }catch(e){}
