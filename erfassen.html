@@ -44,9 +44,12 @@ main{padding:14px 14px calc(env(safe-area-inset-bottom) + 112px);max-width:620px
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips:empty{display:none}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:8px 13px;font-size:.92rem;display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:100%}
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block;flex:0 0 auto}
+.zg{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#556070;color:#fff;flex:0 0 auto;vertical-align:-1px}
+.zg svg{width:15px;height:15px;display:block}
+.zg.ohne{background:none;border:1.5px dashed #7f8f99}
+.chip .zg{margin-left:-4px}
 .chip.on{border-color:var(--accent);background:var(--accent);color:#fff}
-.chip.on i{background:#fff !important}
+.chip.zc.on{border-color:var(--zf);background:var(--zh);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--zf)}
 .chip.sub{font-size:.87rem;padding:6px 11px;border-style:dashed}
 .chip.sub.on{border-style:solid}
 .amt{display:flex;gap:8px;align-items:stretch}
@@ -80,7 +83,10 @@ main{padding:14px 14px calc(env(safe-area-inset-bottom) + 112px);max-width:620px
 .bl .th{width:52px;height:66px;border-radius:8px;border:1px solid var(--line);background:#f3f5f7;overflow:hidden;padding:0;display:grid;place-items:center;font-size:.7rem;font-weight:600;color:var(--ink2)}
 .bl .th img{width:100%;height:100%;object-fit:cover;display:block}
 .bl .tx{border:none;background:none;text-align:left;padding:4px 0;min-height:60px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
-.bl .tx b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.bl .tx b{font-weight:600;max-width:100%;display:flex;gap:7px;align-items:flex-start;line-height:1.25}
+.bl .tx b .zg{width:20px;height:20px;border-radius:6px}
+.bl .tx b .zg svg{width:14px;height:14px}
+.bl .tx b em{font-style:normal;min-width:0;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .bl .tx span{font-size:.82rem;color:var(--muted)}
 .bl .auf{width:44px;height:60px;border:none;background:none;color:var(--accent-d);display:grid;place-items:center;padding:0;margin-right:-8px}
 .bl .auf svg{width:20px;height:20px}
@@ -302,10 +308,18 @@ main{padding:14px 14px calc(env(safe-area-inset-bottom) + 112px);max-width:620px
    auf Wunsch verschlüsselt. Mit sw.js öffnet sich die Seite auch ohne Internet.
    Zum Senden entsteht pro Beleg ein PDF mit eingebetteter hauptbuch.json, übergeben an das Teilen-Menü (AirDrop, Dateien).
    Auf anderem Weg verlassen keine Daten das Gerät. */
-const FASSUNG='2026-12-30.2'; /* bei jeder neuen Version erhöhen, gleich mit APP_BUILD in index.html */
+const FASSUNG='2026-12-30.4'; /* bei jeder neuen Version erhöhen, gleich mit APP_BUILD in index.html */
 const CFG_KEY='hb_erfassen_cfg', KAM_KEY='hb_beleg_kamera', ALT_TAGE=14, NR_KEY='hb_beleg_nr', VOR_KEY='hb_beleg_vorgabe', DBN='hb_beleg', PDF_MAX=15*1024*1024;
 const METHODS=[['karte','Karte'],['bar','Bar'],['twint','TWINT'],['ueberweisung','Überweisung'],['lastschrift','Lastschrift']];
-const COLORS=['#0f766e','#9c7b3c','#1f6feb','#b45309','#7c3aed','#be185d','#15803d','#64748b'];
+/* Farbe und Zeichen je Kostenstelle, dieselbe Tafel wie im Hauptbuch am Mac: Vermietung grün, Beruf blau, Privat violett */
+const TOENE={immobilie:["#047030","#949904","#049988","#2f4210","#43923d"],beruf:["#2f6fd6","#142463","#5599d3"],haushalt:["#713499","#a068ae","#5c1a4b"],projekt:["#b8147a","#5f3d30"],sonstiges:["#556070","#33373f"]};
+const ZEICHEN={
+  immobilie:'<path d="M12 3 2.6 11.2h2.9V20h4.7v-5.4h3.6V20h4.7v-8.8h2.9z"/>',
+  beruf:'<path fill-rule="evenodd" d="M9.2 4h5.6a1.7 1.7 0 0 1 1.7 1.7v1.8h3a1.8 1.8 0 0 1 1.8 1.8v3.4H2.7V9.3a1.8 1.8 0 0 1 1.8-1.8h3V5.7A1.7 1.7 0 0 1 9.2 4zm.3 2v1.5h5V6zM2.7 14.3h7v1.9h4.6v-1.9h7v3.4a1.8 1.8 0 0 1-1.8 1.8h-15a1.8 1.8 0 0 1-1.8-1.8z"/>',
+  haushalt:'<path d="M12 3.4a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zM3.6 20.6c0-4.4 3.7-6.9 8.4-6.9s8.4 2.5 8.4 6.9z"/>',
+  projekt:'<path d="M4.8 3h2.1v18H4.8zM8.2 4.1h11.9l-3.3 4.7 3.3 4.7H8.2z"/>',
+  sonstiges:'<path d="M5.2 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm6.8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm6.8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>'
+};
 const S={ typ:'beleg', cc:'', pj:'', cur:'EUR', status:'paid', method:'karte', ziel:'', letzter:'', arbeit:0, bereit:false, laedt:true, alleAlt:false, vermisst:null, neu:'', zuAus:false }; /* Vorgaben für die nächsten Belege und Zustand der Seite */
 let cfg=null, L=[], sel=new Set(), bild=new Map(), F=null; /* L: Liste ohne Bilder · bild: geladene Bilder und PDFs · F: Beleg im Formular */
 const $=id=>document.getElementById(id);
@@ -339,6 +353,12 @@ function loadCfg(){
   if(!Array.isArray(cfg.cc)) cfg.cc=[]; if(!Array.isArray(cfg.pj)) cfg.pj=[];
   if(!cfg.en) cfg.en='Eltern';
 }
+/* Die Farbe kommt mit dem Link vom Mac (viertes Feld). Fehlt sie, gilt dieselbe Vergabe wie dort: je Art der am wenigsten benutzte Ton, bei Gleichstand der vordere */
+function ccArt(c){ return c&&typeof c[2]==='string'&&Object.keys(TOENE).includes(c[2])?c[2]:'sonstiges'; }
+function ccFarben(){ const F=cfg.cc.map(c=>/^[0-9a-f]{6}$/i.test(String(c[3]||''))?'#'+String(c[3]).toLowerCase():''); cfg.cc.forEach((c,i)=>{ if(F[i]) return; const T=TOENE[ccArt(c)], n=T.map(t=>F.filter(f=>f===t).length); F[i]=T[n.indexOf(Math.min(...n))]; }); return F; }
+function zg(c,f){ return `<i class="zg" style="background:${f}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ZEICHEN[ccArt(c)]}</svg></i>`; }
+/* Zeichen zu einem Namen. Steht die Kostenstelle nicht mehr in der Liste, bleibt es grau */
+function zgName(name){ const i=cfg.cc.findIndex(c=>c[0]===name); return i<0?zg(null,'#556070'):zg(cfg.cc[i],ccFarben()[i]); }
 function ccCur(name){ const c=cfg.cc.find(x=>x[0]===name); return c&&c[1]?c[1]:''; }
 
 /* ---------- Ablage auf dem iPhone ----------
@@ -359,7 +379,7 @@ function dauerhaft(){ if(_dauer) return; _dauer=true; try{ if(navigator.storage&
 let _reihe=Promise.resolve();
 function inReihe(f){ const p=_reihe.then(f); _reihe=p.then(()=>{},()=>{}); return p; }
 function ohneFlag(r){ const o=Object.assign({},r); delete o.lose; return o; }
-/* b: { pages:[{jpeg,w,h}], pdf } oder null, wenn nur die Angaben geändert wurden. Zugeschnittene Seiten tragen zusätzlich das Original (orig,ow,oh) und die Ecken q */
+/* b: { pages:[{jpeg,w,h}], pdf } oder null, wenn nur die Angaben geändert wurden. Zugeschnittene Seiten tragen zusätzlich das Original (orig,ow,oh) und die Ecken q, automatisch zugeschnittene auch den Tischstreifen s */
 async function ablegen(r,b){ if(b) bild.set(r.id,b); return inReihe(async()=>{
   try{ let mit=b||(r.lose&&bild.get(r.id));
     if(!mit&&!r.zu&&!r.lose&&huelle.has(r.id)!==schuetzt()){ try{ mit=await bilderVon(r.id); }catch(e){ if(e.message!=='Bild fehlt') throw e; } } /* Der Schutz ist gerade halb ein- oder ausgeschaltet: Angaben und Bild wechseln nur gemeinsam die Form */
@@ -409,8 +429,8 @@ function rahmen(kopf,bytes){ const k=TE.encode(JSON.stringify(kopf)), o=new Uint
 function ausRahmen(u){ const n=new DataView(u.buffer,u.byteOffset,4).getUint32(0); return [JSON.parse(TD.decode(u.subarray(4,4+n))),u.slice(4+n)]; }
 /* Zugeschnittene Seite und ihr Original liegen in einem Teil hintereinander. Fassungen vor dem 30.12.2026 zeigen weiter die richtige Seite, weil sie alles nach dem Bildende übergehen */
 function anhaengen(a,b){ const o=new Uint8Array(a.length+b.length); o.set(a); o.set(b,a.length); return o; }
-async function teileAus(id,b){ const T=[]; for(const p of b.pages) T.push(await einpacken(p.orig?rahmen({art:'jpeg',w:p.w,h:p.h,nl:p.jpeg.length,ow:p.ow,oh:p.oh,q:p.q},anhaengen(p.jpeg,p.orig)):rahmen({art:'jpeg',w:p.w,h:p.h},p.jpeg),'bild|'+id)); if(b.pdf) T.push(await einpacken(rahmen({art:'pdf'},b.pdf),'bild|'+id)); return T; }
-async function bildAus(id,x){ if(!x) throw new Error('Bild fehlt'); if(!x.teile) return { pages:x.pages||[], pdf:x.pdf||null }; const b={pages:[],pdf:null}; for(const t of x.teile){ const [k,by]=ausRahmen(await auspacken(t,'bild|'+id)); if(k.art==='pdf') b.pdf=by; else b.pages.push(k.nl?{jpeg:by.slice(0,k.nl),w:k.w,h:k.h,orig:by.slice(k.nl),ow:k.ow,oh:k.oh,q:k.q}:{jpeg:by,w:k.w,h:k.h}); } return b; }
+async function teileAus(id,b){ const T=[]; for(const p of b.pages) T.push(await einpacken(p.orig?rahmen({art:'jpeg',w:p.w,h:p.h,nl:p.jpeg.length,ow:p.ow,oh:p.oh,q:p.q,s:p.s},anhaengen(p.jpeg,p.orig)):rahmen({art:'jpeg',w:p.w,h:p.h},p.jpeg),'bild|'+id)); if(b.pdf) T.push(await einpacken(rahmen({art:'pdf'},b.pdf),'bild|'+id)); return T; }
+async function bildAus(id,x){ if(!x) throw new Error('Bild fehlt'); if(!x.teile) return { pages:x.pages||[], pdf:x.pdf||null }; const b={pages:[],pdf:null}; for(const t of x.teile){ const [k,by]=ausRahmen(await auspacken(t,'bild|'+id)); if(k.art==='pdf') b.pdf=by; else b.pages.push(k.nl?{jpeg:by.slice(0,k.nl),w:k.w,h:k.h,orig:by.slice(k.nl),ow:k.ow,oh:k.oh,q:k.q,...(k.s?{s:k.s}:{})}:{jpeg:by,w:k.w,h:k.h}); } return b; }
 function stub(r){ const o={zu:1}; OFFEN.forEach(k=>{ if(r[k]!==undefined) o[k]=r[k]; }); return o; }
 /* So kommt ein Beleg in die Datenbank: [Angaben, Bilder oder null]. Ältere Fassungen der App scheitern am Text statt der Seiten und senden so nie einen leeren Beleg. */
 async function saetze(r,b){
@@ -516,8 +536,8 @@ function ccName(r){ return r.cc?(r.cc+(r.pj?' › '+r.pj:'')):'später'; }
 function eltern(r){ return r.typ==='besorgung'||r.typ==='hausmeister'; }
 
 /* ---------- Oberfläche ---------- */
-function chipsCc(v){ return cfg.cc.map((c,i)=>`<button class="chip ${v.cc===c[0]?'on':''}" onclick="setCc(${i})"><i style="background:${COLORS[i%COLORS.length]}"></i>${esc(c[0])}</button>`).join('')+`<button class="chip ${v.cc===''?'on':''}" onclick="setCc(-1)">später</button>`; }
-function chipsPj(v){ return v.cc?cfg.pj.map((p,i)=>!p[1]||p[1]===v.cc?`<button class="chip sub ${v.pj===p[0]?'on':''}" onclick="setPj(${i})">› ${esc(p[0])}</button>`:'').join(''):''; }
+function chipsCc(v){ const F=ccFarben(); return cfg.cc.map((c,i)=>`<button class="chip zc ${v.cc===c[0]?'on':''}" aria-pressed="${v.cc===c[0]}" style="--zf:${F[i]};--zh:${F[i]}21" onclick="setCc(${i})">${zg(c,F[i])}${esc(c[0])}</button>`).join('')+`<button class="chip zc ${v.cc===''?'on':''}" aria-pressed="${v.cc===''}" style="--zf:#556070;--zh:#55607021" onclick="setCc(-1)"><i class="zg ohne"></i>später</button>`; }
+function chipsPj(v){ const f=ccFarben()[cfg.cc.findIndex(c=>c[0]===v.cc)]||'#556070'; return v.cc?cfg.pj.map((p,i)=>!p[1]||p[1]===v.cc?`<button class="chip zc sub ${v.pj===p[0]?'on':''}" aria-pressed="${v.pj===p[0]}" style="--zf:${f};--zh:${f}21" onclick="setPj(${i})">› ${esc(p[0])}</button>`:'').join(''):''; }
 function render(){
   document.querySelectorAll('[data-en]').forEach(e=>{ e.textContent=cfg.en+(e.dataset.en==='1'?' ausgelegt':''); });
   document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.typ));
@@ -536,11 +556,11 @@ function renderWarnung(){ const lo=L.filter(r=>r.lose), w=$('warnBox'); w.classL
   if(lo.length) w.innerHTML='<b>'+(lo.length===1?'Nr. '+lo[0].nr+' ist':lo.length+' Belege sind')+' noch nicht gespeichert.</b> '+(lo.some(r=>r.grund==='voll')?'Der Speicher ist voll. Lösche gesendete Belege oder sende gleich.':'Sende '+(lo.length===1?'ihn':'sie')+' jetzt, bevor du „Beleg" schließt.')+' <button class="lk" onclick="nachsichern()">Noch einmal speichern</button>';
   else if(S.fehler) w.innerHTML='<b>Die gespeicherten Belege lassen sich gerade nicht laden.</b> Sie sind nicht gelöscht. Schließ „Beleg" ganz und öffne es neu. <button class="lk" onclick="neuLaden()">Noch einmal versuchen</button>'; }
 async function neuLaden(){ try{ await holen(); S.fehler=false; }catch(e){ toast('Der Speicher antwortet noch nicht'); } render(); vorbereiten(); }
-function zeile(r){ const on=sel.has(r.id), z=zustand(r), pi=r.lose?['lose','nicht gespeichert']:z==='neu'?['neu','neu']:z==='geaendert'?['geaendert','geändert, neu senden']:['gesendet','gesendet '+wann(zuletzt(r))], name=r.zu?'gesperrt':esc(r.cc?ccName(r):'Kostenstelle später');
-  const zus=[r.typ==='besorgung'?'Besorgung':r.typ==='hausmeister'?'Hausmeister':'',wann(r.t),r.pdf?'PDF':r.n>1?r.n+' Seiten':r.n||r.zu?'':'ohne Foto',num(r.betrag)?fmt(num(r.betrag),r.cur):''].filter(Boolean).join(' · ');
+function zeile(r){ const on=sel.has(r.id), z=zustand(r), pi=r.lose?['lose','nicht gespeichert']:z==='neu'?['neu','neu']:z==='geaendert'?['geaendert','geändert, neu senden']:['gesendet','gesendet '+wann(zuletzt(r))], name=r.zu?'Nr. '+r.nr+' · gesperrt':r.cc?zgName(r.cc)+'<em>'+esc(ccName(r))+'</em>':'<i class="zg ohne"></i><em>später zuordnen</em>';
+  const zus=[r.zu?'':'Nr. '+r.nr,r.typ==='besorgung'?'Besorgung':r.typ==='hausmeister'?'Hausmeister':'',wann(r.t),r.pdf?'PDF':r.n>1?r.n+' Seiten':r.n||r.zu?'':'ohne Foto',num(r.betrag)?fmt(num(r.betrag),r.cur):''].filter(Boolean).map(s=>s.replace(/ /g,'\u00a0')).join('\u00a0· '); /* umbrechen nur zwischen den Angaben, nicht mitten in 13,49 € */
   return `<div class="bl ${on?'on':''}" data-id="${esc(r.id)}"><button class="ck" role="checkbox" aria-checked="${on}" aria-label="Nr. ${r.nr} zum Senden anwählen" onclick="waehle('${esc(r.id)}')"><span>${HAKEN}</span></button>
     <button class="th" onclick="formAuf('${esc(r.id)}')" aria-label="Nr. ${r.nr} ansehen">${r.zu?SCHLOSS_ZU:r.thumb?`<img src="${r.thumb}" alt="">`:(r.pdf?'PDF':'Eigen-<br>beleg')}</button>
-    <button class="tx" tabindex="-1" onclick="waehle('${esc(r.id)}')"><b>Nr. ${r.nr} · ${name}</b><span>${esc(zus)}</span><span class="pill ${pi[0]}">${pi[1]}</span></button>
+    <button class="tx" tabindex="-1" onclick="waehle('${esc(r.id)}')"><b>${name}</b><span>${esc(zus)}</span><span class="pill ${pi[0]}">${pi[1]}</span></button>
     <button class="auf" onclick="formAuf('${esc(r.id)}')" aria-label="Angaben zu Nr. ${r.nr}">${PFEIL}</button></div>`+(r.id===S.letzter&&r.n&&z!=='gesendet'?`<button class="lk plus" onclick="weitereSeite('${esc(r.id)}')">+ Weitere Seite zu Nr. ${r.nr}</button>`:''); }
 function renderListe(){
   const neu=L.filter(r=>zustand(r)!=='gesendet').sort((a,b)=>b.nr-a.nr), alt=L.filter(r=>zustand(r)==='gesendet').sort((a,b)=>zuletzt(b)-zuletzt(a)||b.nr-a.nr), el=$('listBox');
@@ -674,6 +694,10 @@ function rfDeckung(E,a,c){ const {b,h}=E, l=Math.hypot(c[0]-a[0],c[1]-a[1]), u=[
 function rfBeidseits(E,a,c,ab1,ab2){ const {b,h}=E, l=Math.hypot(c[0]-a[0],c[1]-a[1]), nx=(c[1]-a[1])/l, ny=-(c[0]-a[0])/l, I=[[],[],[]], A=[[],[],[]]; for(let i=0;i<40;i++){ const s=.05+.9*i/39, x=a[0]+(c[0]-a[0])*s, y=a[1]+(c[1]-a[1])*s; for(let k=ab1;k<=ab2;k+=Math.max(1,(ab2-ab1)/3)){ const ax=x+nx*k, ay=y+ny*k, ix=x-nx*k, iy=y-ny*k; if(ix>=0&&iy>=0&&ix<b&&iy<h){ I[0].push(rfWert(E.zu,b,h,ix,iy)); I[1].push(rfWert(E.u,b,h,ix,iy)); I[2].push(rfWert(E.v,b,h,ix,iy)); } if(ax>=0&&ay>=0&&ax<b&&ay<h){ A[0].push(rfWert(E.zu,b,h,ax,ay)); A[1].push(rfWert(E.u,b,h,ax,ay)); A[2].push(rfWert(E.v,b,h,ax,ay)); } } } const mitte=v=>{ if(!v.length) return 0; v.sort((p,q)=>p-q); return v[v.length>>1]; }; if(A[0].length<30) return null; const d=[0,1,2].map(j=>mitte(I[j])-mitte(A[j])); return { d:Math.sqrt(d[0]*d[0]+3*d[1]*d[1]+3*d[2]*d[2]), hell:d[0] }; }
 /* Schrift außerhalb des Vierecks? Dann ist es wohl nur ein Kasten im Beleg und nicht der Beleg selbst */
 function rfSchriftAussen(E,q){ const {b,h}=E; let t=0, n=0; const s=q.map((a,i)=>{ const c=q[(i+1)%4], l=Math.hypot(c[0]-a[0],c[1]-a[1]); return [a,(c[1]-a[1])/l,-(c[0]-a[0])/l]; }), rand=Math.max(b,h)*.02; for(let y=2;y<h-2;y+=2) for(let x=2;x<b-2;x+=2){ let m=-1e9; for(const [a,nx,ny] of s){ const d=(x-a[0])*nx+(y-a[1])*ny; if(d>m) m=d; } if(m<rand) continue; n++; const k=y*b+x; if(E.zu[k]-E.Y[k]>26) t++; } return n<200?0:t/n; }
+/* Sieht es außerhalb einer Seite noch aus wie auf dem Papier daneben? Dann ist sie nicht der Papierrand, sondern eine Linie darauf: Tabellenkopf, Farbbalken, Falz.
+   Je Seite der Anteil der Stützstellen, an denen das in zwei Abständen gilt; der höchste zählt */
+function rfPapierAussen(E,q,S){ const {b,h}=E, gr=Math.max(b,h), W=[E.zu,E.u,E.v], mitte=a=>{ a.sort((x,y)=>x-y); return a[a.length>>1]; }, streifen=(x,y,nx,ny,von,bis)=>{ const P=[[],[],[]]; for(let k=0;k<5;k++){ const t=gr*(von+(bis-von)*k/4), X=x+nx*t, Y=y+ny*t; if(X<1||Y<1||X>b-2||Y>h-2) continue; for(let m=0;m<3;m++) P[m].push(rfWert(W[m],b,h,X,Y)); } return P[0].length<3?null:P.map(mitte); }; let max=0;
+  S.forEach((s,i)=>{ if(s.rand) return; const a=q[i], c=q[(i+1)%4], l=Math.hypot(c[0]-a[0],c[1]-a[1])||1, nx=(c[1]-a[1])/l, ny=-(c[0]-a[0])/l, Z=[[0,0],[0,0]]; for(let j=0;j<40;j++){ const u=.05+.9*j/39, x=a[0]+(c[0]-a[0])*u, y=a[1]+(c[1]-a[1])*u, p=streifen(x,y,-nx,-ny,.03,.08); if(!p) continue; [[.012,.03],[.03,.06]].forEach(([v,w],m)=>{ const o=streifen(x,y,nx,ny,v,w); if(!o) return; Z[m][1]++; if(Math.abs(o[0]-p[0])<Math.max(9,p[0]*.07)&&Math.abs(o[1]-p[1])<5&&Math.abs(o[2]-p[2])<5) Z[m][0]++; }); } if(Z[0][1]<8||Z[1][1]<8) return; max=Math.max(max,Math.min(Z[0][0]/Z[0][1],Z[1][0]/Z[1][1])); }); return max; }
 function rfFormOk(q,b,h){ const fl=Math.abs(rfFlaeche(q)); if(fl<b*h*.07) return false; const l=q.map((a,i)=>Math.hypot(q[(i+1)%4][0]-a[0],q[(i+1)%4][1]-a[1])); if(Math.min(...l)<Math.max(b,h)*.1) return false; if(Math.max(l[0]/l[2],l[2]/l[0],l[1]/l[3],l[3]/l[1])>1.75) return false; for(let i=0;i<4;i++){ const a=q[(i+3)%4], c=q[i], e=q[(i+1)%4], w=Math.acos(Math.max(-1,Math.min(1,((a[0]-c[0])*(e[0]-c[0])+(a[1]-c[1])*(e[1]-c[1]))/(l[(i+3)%4]*l[i]))))*57.3; if(w<58||w>122) return false; } return q.every(p=>p[0]>-b*.12&&p[1]>-h*.12&&p[0]<b*1.12&&p[1]<h*1.12); }
 
 function rfPruefen(E,q0,f,hl){ let q=q0.map(p=>[p[0]*f,p[1]*f]), S=null; const {b,h}=E, gr=Math.max(b,h), hull=hl.map(p=>[p[0]*f,p[1]*f]);
@@ -697,9 +721,13 @@ function rfPruefen(E,q0,f,hl){ let q=q0.map(p=>[p[0]*f,p[1]*f]), S=null; const {
   const farbe=(x,y)=>[rfWert(E.zu,b,h,x,y),rfWert(E.u,b,h,x,y),rfWert(E.v,b,h,x,y)], mi=[[],[],[]]; for(let i=1;i<8;i++) for(let j=1;j<8;j++){ const u=i/8, v=j/8, x=(q[0][0]*(1-u)+q[1][0]*u)*(1-v)+(q[3][0]*(1-u)+q[2][0]*u)*v, y=(q[0][1]*(1-u)+q[1][1]*u)*(1-v)+(q[3][1]*(1-u)+q[2][1]*u)*v; farbe(x,y).forEach((w,k)=>mi[k].push(w)); } mi.forEach(m=>m.sort((x,y)=>x-y)); const M=mi.map(m=>m[m.length>>1]); let fremd=0; S.forEach((s,i)=>{ if(!s.rand) return; const a=q[i], c=q[(i+1)%4], l=Math.hypot(c[0]-a[0],c[1]-a[1]), nx=-(c[1]-a[1])/l, ny=(c[0]-a[0])/l; let n=0; for(let j=0;j<24;j++){ const u=.06+.88*j/23, w=farbe(a[0]+(c[0]-a[0])*u+nx*gr*.018,a[1]+(c[1]-a[1])*u+ny*gr*.018); if(Math.abs(w[0]-M[0])<38&&Math.abs(w[1]-M[1])<9&&Math.abs(w[2]-M[2])<9) n++; } if(n<17) fremd++; });
   const wi=i=>{ const a=q[i], c=q[(i+1)%4], d=q[(i+3)%4], e=q[(i+2)%4]; let w=Math.abs(Math.atan2(c[1]-a[1],c[0]-a[0])-Math.atan2(e[1]-d[1],e[0]-d[0]))*57.3; return w>180?360-w:w; }, schief=Math.max(wi(0),wi(1));
   const mess=S.filter(s=>!s.rand); if(mess.length<2) return null; const krumm=s=>s.spur&&s.spur>s.w+.06, w=mess.map(s=>s.schwach?0:krumm(s)?s.spur*.92:s.w), t=mess.map(s=>s.schwach?0:krumm(s)?Math.min(1,s.spur*1.12):s.t), mw=w.reduce((x,y)=>x+y,0)/w.length, mt=t.reduce((x,y)=>x+y,0)/t.length, kt=Math.min(...t);
-  const F=S.map((s,i)=>s.rand?null:rfBeidseits(E,q[i],q[(i+1)%4],gr*.006,gr*.02)).filter(Boolean), kl=F.filter(x=>x.d<9).length, md=F.length?F.reduce((x,y)=>x+Math.min(40,y.d),0)/F.length:0; return { q, mw, mt, kt, kl, md, sch:rfSchriftAussen(E,q), S, offen, fremd, schief, gewachsen, rand:4-mess.length, fl:Math.abs(rfFlaeche(q))/(b*h) }; }
-function rfGuete(p){ if(!p) return 0; let g=p.mt*.6+p.mw*.4; if(p.kt<.5) g-=(.5-p.kt)*.9; { const m=p.mt>.95&&p.kt>.9&&p.sch<.002&&!p.offen?.5:1; g-=p.kl*.05*m; if(p.md<14) g-=(14-p.md)*.012*m; } if(p.kl>=2&&p.sch>.004) g-=.4; else if(p.sch>.03&&p.md<18) g-=.2; g-=p.rand*.06; if(p.rand>1) g-=.1; if(p.rand>2) g-=.3; g-=p.offen*.32; g-=p.fremd*.45; if(p.schief>8) g-=(p.schief-8)*.03; /* eine Seite ohne Farbunterschied, während die anderen einen klaren haben: Linie im Beleg statt Papierrand */ if(p.kl===1&&p.md>20) g-=.3; return Math.max(0,Math.min(1,g)); }
-const RF_SICHER=.78, RF_VERSUCHE=16;
+  const F=S.map((s,i)=>s.rand?null:rfBeidseits(E,q[i],q[(i+1)%4],gr*.006,gr*.02)).filter(Boolean), kl=F.filter(x=>x.d<9).length, md=F.length?F.reduce((x,y)=>x+Math.min(40,y.d),0)/F.length:0; return { q, mw, mt, kt, kl, md, sch:rfSchriftAussen(E,q), aussen:rfPapierAussen(E,q,S), S, offen, fremd, schief, gewachsen, rand:4-mess.length, fl:Math.abs(rfFlaeche(q))/(b*h) }; }
+function rfGuete(p){ if(!p) return 0; let g=p.mt*.6+p.mw*.4; if(p.kt<.5) g-=(.5-p.kt)*.9; { const m=p.mt>.95&&p.kt>.9&&p.sch<.002&&!p.offen?.5:1; g-=p.kl*.05*m; if(p.md<14) g-=(14-p.md)*.012*m; } if(p.kl>=2&&p.sch>.004) g-=.4; else if(p.sch>.03&&p.md<18) g-=.2; g-=p.rand*.06; if(p.rand>1) g-=.1; if(p.rand>2) g-=.3; g-=p.offen*.32; g-=p.fremd*.45; if(p.aussen>.7) g-=.5; if(p.schief>8) g-=(p.schief-8)*.03; /* eine Seite ohne Farbunterschied, während die anderen einen klaren haben: Linie im Beleg statt Papierrand */ if(p.kl===1&&p.md>20) g-=.3; return Math.max(0,Math.min(1,g)); }
+const RF_SICHER=.78, RF_VERSUCHE=16, RF_RAND=.022; /* Sicherheitsabstand: Anteil der langen Seite des Zettels. Falze und hochstehende Ecken weichen bis zu 2 % von der Geraden ab */
+/* Rand nach außen rücken: Wellen im Papier, vorstehende Ecken und ein Sicherheitsabstand. Läuft eine Seite dicht am Bildrand entlang, gilt der Bildrand: Dort lohnt kein Abschneiden */
+function rfRaus(p,b,h,eng){ const lang=Math.max(b,h), nah=lang*.045, blatt=Math.max(...p.q.map((a,i)=>Math.hypot(p.q[(i+1)%4][0]-a[0],p.q[(i+1)%4][1]-a[1]))), L=p.S.map((s,i)=>{ const a=p.q[i], c=p.q[(i+1)%4], l=Math.hypot(c[0]-a[0],c[1]-a[1]), nx=(c[1]-a[1])/l, ny=-(c[0]-a[0])/l, k=Math.min(lang*.03,s.uber||0)+Math.max(lang*.0055,eng?0:blatt*RF_RAND), A=[a[0]+nx*k,a[1]+ny*k], C=[c[0]+nx*k,c[1]+ny*k]; for(const [k2,w,quer] of [[0,0,h],[0,b,h],[1,0,b],[1,h,b]]) if(Math.abs(A[k2]-w)<nah&&Math.abs(C[k2]-w)<nah) return k2?[[0,w],[quer,w]]:[[w,0],[w,quer]]; return [A,C]; });
+  /* Ecken dürfen außerhalb des Fotos liegen. Zöge man sie an den Bildrand, kippte die ganze Seite nach innen und schnitte Papier ab */
+  const q=[0,1,2,3].map(i=>rfSchnitt(L[(i+3)%4][0],L[(i+3)%4][1],L[i][0],L[i][1])||p.q[i]).map(e=>[e[0]/b,e[1]/h]); return q.some(e=>e[0]<-.15||e[1]<-.15||e[0]>1.15||e[1]>1.15)?null:q; }
 /* d: RGBA, b×h (lange Seite möglichst um 1000). Ergebnis in Bildkoordinaten 0..1 */
 function randFinden(d,b,h,info){
   const F=rfEbenen(d,b,h,RF_FEIN), K=rfEbenen(d,b,h,RF_KLEIN); F.Y=rfWeich(F.Y,F.b,F.h,1); F.u=rfWeich(F.U,F.b,F.h,3); F.v=rfWeich(F.V,F.b,F.h,3); K.u=rfWeich(rfWeich(K.U,K.b,K.h,1),K.b,K.h,1); K.v=rfWeich(rfWeich(K.V,K.b,K.h,1),K.b,K.h,1);
@@ -708,11 +736,7 @@ function randFinden(d,b,h,info){
   const versuch=(offen,M)=>{ for(const G of ebenen) for(const [mx,my] of M){ const R=rfFlut(G,K.b,K.h,mx*K.b,my*K.h,K.b*.05,K.h*.05,offen); for(const r of [Math.round(K.b*.025),0]){ const H=rfHuelle(R,K.b,K.h,r); if(!H||H.fl<K.b*K.h*.05) continue; const q=rfViereck(H.p); if(!q) continue; const voll=H.fl/Math.abs(rfFlaeche(q)); if(voll<.72) continue; const o=rfOrdnen(q); if(schon.length>=RF_VERSUCHE) return; if(schon.some(s=>s.every((e,i)=>Math.hypot(e[0]-o[i][0],e[1]-o[i][1])<K.h*.012))) continue; schon.push(o); const p=rfPruefen(F,q,f,H.p); if(p){ p.voll=voll; p.g=rfGuete(p)-(voll<.88?(.88-voll):0); gef.push(p); } } } }; const ordne=()=>gef.sort((x,y)=>y.g-x.g);
   versuch({},mitten.slice(0,1)); ordne(); if(!gef.length||gef[0].g<.86){ versuch({},mitten.slice(1)); ordne(); } if(!gef.length||gef[0].g<RF_SICHER){ schon.length=Math.min(schon.length,RF_VERSUCHE-8); for(const o of [{o:1},{u:1},{l:1},{r:1}]) versuch(o,mitten.slice(0,1)); ordne(); }
   if(info){ info.alle=gef; info.n=schon.length; } const p=gef[0]; if(!p) return null;
-  /* Rand nach außen rücken: Wellen im Papier und ein kleiner Sicherheitsabstand. Läuft eine Seite dicht am Bildrand entlang, gilt der Bildrand: Dort lohnt kein Abschneiden */
-  const lang=Math.max(F.b,F.h), nah=lang*.045, L=p.S.map((s,i)=>{ const a=p.q[i], c=p.q[(i+1)%4], l=Math.hypot(c[0]-a[0],c[1]-a[1]), nx=(c[1]-a[1])/l, ny=-(c[0]-a[0])/l, k=Math.min(lang*.03,s.uber||0)+lang*.0055, A=[a[0]+nx*k,a[1]+ny*k], C=[c[0]+nx*k,c[1]+ny*k]; for(const [k2,w,quer] of [[0,0,F.h],[0,F.b,F.h],[1,0,F.b],[1,F.h,F.b]]) if(Math.abs(A[k2]-w)<nah&&Math.abs(C[k2]-w)<nah) return k2?[[0,w],[quer,w]]:[[w,0],[w,quer]]; return [A,C]; });
-  /* Ecken dürfen außerhalb des Fotos liegen. Zöge man sie an den Bildrand, kippte die ganze Seite nach innen und schnitte Papier ab */
-  const q=[0,1,2,3].map(i=>rfSchnitt(L[(i+3)%4][0],L[(i+3)%4][1],L[i][0],L[i][1])||p.q[i]).map(e=>[e[0]/F.b,e[1]/F.h]); if(q.some(e=>e[0]<-.15||e[1]<-.15||e[0]>1.15||e[1]>1.15)) return null;
-  return { q, g:p.g, sicher:p.g>=RF_SICHER }; }
+  const q=rfRaus(p,F.b,F.h); return q?{ q, g:p.g, sicher:p.g>=RF_SICHER, kern:p.q.map(e=>[e[0]/F.b,e[1]/F.h]), eng:rfRaus(p,F.b,F.h,true) }:null; } /* kern: der gefundene Rand selbst, eng: mit ganz kleinem Abstand, so liest der Mac */
 
 /* ---------- Zuschneiden und Geraderücken ----------
    Reihenfolge beim Scannen: Erst wird das ganze Foto gespeichert, dann der Papierrand gesucht und das Blatt entzerrt. Geht dabei etwas schief, bleibt das ganze Foto.
@@ -724,14 +748,14 @@ function zuStellen(an){ try{ localStorage.setItem(ZU_KEY,an?'an':'aus'); localSt
 /* Beendet das iPhone die App zweimal hintereinander mitten im Zuschneiden, fehlt ihm der Speicher dafür. Dann schaltet es sich aus, sonst ginge kein Scan mehr. */
 function zuLauf(an){ try{ if(an) localStorage.setItem(ZL_KEY,String((+localStorage.getItem(ZL_KEY)||0)+1)); else localStorage.removeItem(ZL_KEY); }catch(e){} }
 function zuGeprueft(){ try{ if((+localStorage.getItem(ZL_KEY)||0)>=2){ localStorage.removeItem(ZL_KEY); localStorage.setItem(ZU_KEY,'aus'); S.zuAus=true; } }catch(e){} }
-function zuHTML(){ const an=zuAn(); return '<div class="lab">Fotos zuschneiden</div><div class="hint" style="margin:0 0 10px">„Beleg" sucht den Papierrand, schneidet den Tisch weg und rückt den Zettel gerade. Ist der Rand nicht eindeutig, bleibt das ganze Foto. Das Original bleibt am Beleg, den Zuschnitt kannst du jederzeit ändern: Beleg öffnen und das Bild antippen.</div><div class="seg2"><button class="'+(an?'on':'')+'" aria-pressed="'+an+'" onclick="zuStellen(true)">automatisch</button><button class="'+(an?'':'on')+'" aria-pressed="'+!an+'" onclick="zuStellen(false)">aus</button></div>'; }
+function zuHTML(){ const an=zuAn(); return '<div class="lab">Fotos zuschneiden</div><div class="hint" style="margin:0 0 10px">„Beleg" sucht den Papierrand, schneidet den Tisch weg und rückt den Zettel gerade. Ein schmaler Streifen bleibt stehen, damit nichts vom Zettel fehlt. Ist der Rand nicht eindeutig, bleibt das ganze Foto. Das Original bleibt am Beleg, den Zuschnitt kannst du jederzeit ändern: Beleg öffnen und das Bild antippen.</div><div class="seg2"><button class="'+(an?'on':'')+'" aria-pressed="'+an+'" onclick="zuStellen(true)">automatisch</button><button class="'+(an?'':'on')+'" aria-pressed="'+!an+'" onclick="zuStellen(false)">aus</button></div>'; }
 
 function malen(im,lang,fl){ const W=im.naturalWidth||im.width, H=im.naturalHeight||im.height, s=Math.min(1,lang/Math.max(W,H),fl?Math.sqrt(fl/(W*H)):1), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(W*s)); c.height=Math.max(1,Math.round(H*s)); const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); return c; }
 function frei(c){ c.width=c.height=0; } /* Speicher sofort freigeben, iOS begrenzt ihn für Zeichenflächen */
 async function jpegVon(c,g){ const b=await toBlob(c,g); if(!b) throw new Error('Bild konnte nicht gespeichert werden'); return new Uint8Array(await b.arrayBuffer()); }
 /* Bildschirmfotos haben große Flächen mit exakt gleichen Bildpunkten, Kamerafotos wegen des Rauschens nicht. In ihnen gibt es kein Papier, nur Kästen. */
 function digital(d,b,h){ let g=0, n=0; for(let y=1;y<h;y+=4) for(let x=1;x<b;x+=2){ const k=(y*b+x)*4; n++; if(d[k]===d[k-4]&&d[k+1]===d[k-3]&&d[k+2]===d[k-2]) g++; } return g/n>.45; }
-function randSuchen(im,galerie){ const c=malen(im,RF_FEIN), b=c.width, h=c.height, d=c.getContext('2d').getImageData(0,0,b,h).data; frei(c); return galerie&&digital(d,b,h)?null:randFinden(d,b,h); }
+function randSuchen(im,galerie){ const c=malen(im,RF_FEIN), b=c.width, h=c.height, d=c.getContext('2d').getImageData(0,0,b,h).data; frei(c); return galerie&&digital(d,b,h)?null:a4Reserve(randFinden(d,b,h),b,h); }
 
 /* Breite und Höhe des Blatts in Bildpunkten des Fotos. Schräg fotografiert erscheint es verkürzt; das wahre Seitenverhältnis folgt aus den vier Ecken und der
    Brennweite (nach Zhang und He, „Whiteboard scanning"), angenommen ist die Hauptkamera des iPhones. */
@@ -740,6 +764,19 @@ function blattMass(q,W,H){ const P=q.map(p=>[p[0]*W,p[1]*H]), l=(a,b)=>Math.hypo
   let r=Math.sqrt(sk(n2,n2)/sk(n3,n3)); if(!(r>r0*.75&&r<r0*1.34)) r=r0; if(r0>r) h=b/r; else b=h*r; return [b,h]; }
 /* Abbildung vom Einheitsquadrat auf ein Viereck */
 function abbildung(P){ const [a,b,c,d]=P, x1=b[0]-c[0], x2=d[0]-c[0], x3=a[0]-b[0]+c[0]-d[0], y1=b[1]-c[1], y2=d[1]-c[1], y3=a[1]-b[1]+c[1]-d[1], n=x1*y2-x2*y1, g=(x3*y2-x2*y3)/n, h=(x1*y3-x3*y1)/n; return [b[0]-a[0]+g*b[0],d[0]-a[0]+h*d[0],a[0],b[1]-a[1]+g*b[1],d[1]-a[1]+h*d[1],a[1],g,h]; }
+/* Fehlt einem Brief der Kopf? Ein farbiger Balken über die ganze Breite geht auf ähnlich farbigem Tisch unter, dann endet der gefundene Rand darunter. Verraten kann das nur die Form:
+   Ist der Ausschnitt etwas zu kurz für A4 (1 : 1,414), bekommen beide Schmalseiten so viel dazu, wie bis A4 fehlt. Bei einem Kassenbon mit zufällig dieser Form bleibt dort nur etwas mehr Tisch stehen */
+const A4_AB=1.22, A4_BIS=1.385;
+function a4Reserve(g,b,h){ if(!g||!g.kern) return g; const [B,H]=blattMass(g.kern,b,h), quer=B>H, r=quer?B/H:H/B; if(r<A4_AB||r>A4_BIS) return g; const m=abbildung(g.q), pkt=(u,v)=>{ const z=m[6]*u+m[7]*v+1; return [(m[0]*u+m[1]*v+m[2])/z,(m[3]*u+m[4]*v+m[5])/z]; }, voll=(1.414-r)/r, drin=p=>p[0]>-.03&&p[1]>-.03&&p[0]<1.03&&p[1]<1.03, ecke=(a,s)=>quer?pkt(s,a):pkt(a,s);
+  /* Nur so weit, wie dort noch Foto ist. Einzelne Ecken dürfen außerhalb liegen, wenn das Blatt an den Bildrand stößt */
+  const bis=(x,y,s,z)=>{ for(const t of [1,.75,.5,.25]){ const w=s+z*voll*t; if([.1,.3,.5,.7,.9].filter(a=>drin(ecke(a,w))).length>2) return [ecke(x,w),ecke(y,w)]; } return null; }, q=g.q.slice(), o=bis(0,1,0,-1), u=bis(0,1,1,1);
+  if(quer){ if(o){ q[0]=o[0]; q[3]=o[1]; } if(u){ q[1]=u[0]; q[2]=u[1]; } } else { if(o){ q[0]=o[0]; q[1]=o[1]; } if(u){ q[3]=u[0]; q[2]=u[1]; } }
+  return Object.assign({},g,{ q, a4:+r.toFixed(3) }); }
+/* Wie breit ist der Tischstreifen rund ums Papier? Anteile des fertigen Bildes: oben, rechts, unten, links. Gespeichert und gezeigt wird alles, nur die Texterkennung am Mac liest innerhalb davon:
+   Aus Tisch am Rand macht sie sonst Buchstaben, und der Name des Geschäfts geht unter */
+function streifen(g){ if(!g||!g.eng) return null; const m=abbildung(g.q), uv=g.eng.map(([x,y])=>{ const a=m[0]-m[6]*x, b=m[1]-m[7]*x, c=m[3]-m[6]*y, d=m[4]-m[7]*y, e=x-m[2], f=y-m[5], n=a*d-b*c; return [(e*d-b*f)/n,(a*f-c*e)/n]; }), s=[Math.min(uv[0][1],uv[1][1]),1-Math.max(uv[1][0],uv[2][0]),1-Math.max(uv[2][1],uv[3][1]),Math.min(uv[0][0],uv[3][0])].map(v=>Math.round(Math.max(0,Math.min(.4,v||0))*1e4)/1e4); return s.some(v=>v>.004)?s:null; }
+/* k Vierteldrehungen im Uhrzeigersinn */
+function streifenGedreht(s,k){ return s?[0,1,2,3].map(i=>s[(i-k+8)%4]):null; }
 /* Das Viereck q als gerades Rechteck. Gerechnet wird in Streifen, damit nie das ganze Foto als Rohdaten im Speicher liegt. Was außerhalb des Fotos liegt, bleibt weiß. */
 function entzerren(im,q){ const W0=im.naturalWidth||im.width, H0=im.naturalHeight||im.height, [b0,h0]=blattMass(q,W0,H0), s=Math.min(1,Math.sqrt(ZU_FL/(b0*h0)),ZU_LANG/Math.max(b0,h0)), B=Math.max(32,Math.round(b0*s)), H=Math.max(32,Math.round(h0*s));
   const c=malen(im,Math.min(4000,Math.max(W0,H0)*s),12e6), w=c.width, hh=c.height, x=c.getContext('2d'), m=abbildung(q.map(p=>[p[0]*w,p[1]*hh])), aus=document.createElement('canvas'), ST=96; aus.width=B; aus.height=H; const o=aus.getContext('2d'), pkt=(u,v)=>{ const z=m[6]*u+m[7]*v+1; return [(m[0]*u+m[1]*v+m[2])/z,(m[3]*u+m[4]*v+m[5])/z]; };
@@ -749,17 +786,17 @@ function entzerren(im,q){ const W0=im.naturalWidth||im.width, H0=im.naturalHeigh
     o.putImageData(Z,0,y0); }
   frei(c); return aus; }
 function istGanz(q){ return q.every((e,j)=>Math.hypot(e[0]-GANZ[j][0],e[1]-GANZ[j][1])<.004); }
-/* o: { orig, ow, oh } */
-async function seiteMit(im,q,o){ if(istGanz(q)) return { jpeg:o.orig, w:o.ow, h:o.oh }; const c=entzerren(im,q); try{ return { jpeg:await jpegVon(c,.85), w:c.width, h:c.height, orig:o.orig, ow:o.ow, oh:o.oh, q:q.map(p=>p.map(v=>Math.round(v*1e4)/1e4)) }; } finally{ frei(c); } }
+/* o: { orig, ow, oh }, s: Tischstreifen oder nichts */
+async function seiteMit(im,q,o,s){ if(istGanz(q)) return { jpeg:o.orig, w:o.ow, h:o.oh }; const c=entzerren(im,q); try{ return { jpeg:await jpegVon(c,.85), w:c.width, h:c.height, orig:o.orig, ow:o.ow, oh:o.oh, q:q.map(p=>p.map(v=>Math.round(v*1e4)/1e4)), ...(s?{s}:{}) }; } finally{ frei(c); } }
 function originalVon(p){ return p.orig?{orig:p.orig,ow:p.ow,oh:p.oh}:{orig:p.jpeg,ow:p.w,oh:p.h}; }
 /* Seite automatisch zuschneiden, p kommt aus prepImage. null heißt: Das ganze Foto bleibt */
-async function autoSchnitt(p,galerie){ if(!zuAn()) return null; zuLauf(true); try{ const g=randSuchen(p.k,galerie); if(!g||!g.sicher||g.q.every((e,j)=>Math.hypot(e[0]-GANZ[j][0],e[1]-GANZ[j][1])<.035)) return null; return await seiteMit(p.im,g.q,originalVon(p.seite)); }catch(e){ return null; } finally{ zuLauf(false); } }
+async function autoSchnitt(p,galerie){ if(!zuAn()) return null; zuLauf(true); try{ const g=randSuchen(p.k,galerie); if(!g||!g.sicher||(g.eng||g.q).every((e,j)=>Math.hypot(e[0]-GANZ[j][0],e[1]-GANZ[j][1])<.035)) return null; return await seiteMit(p.im,g.q,originalVon(p.seite),streifen(g)); }catch(e){ return null; } finally{ zuLauf(false); } }
 
 /* ---------- Seite bearbeiten: drehen und von Hand zuschneiden ---------- */
-async function seiteNeu(i,q){ const id=_formId, r=L.find(x=>x.id===id), b=r&&bild.get(id), p=b&&b.pages[i]; if(!p) return false; S.arbeit++; renderLeiste();
-  try{ const o=originalVon(p), {im,u}=await loadImg(new Blob([o.orig],{type:'image/jpeg'})); let n; try{ n=await seiteMit(im,q,o); } finally{ URL.revokeObjectURL(u); } const P=bild.get(id).pages.slice(); P[i]=n; const ok=await seitenAblegen(r,{pages:P,pdf:null}); if(!ok) toast('Das Bild ist noch nicht gespeichert'); return true; }
+async function seiteNeu(i,q,s){ const id=_formId, r=L.find(x=>x.id===id), b=r&&bild.get(id), p=b&&b.pages[i]; if(!p) return false; S.arbeit++; renderLeiste();
+  try{ const o=originalVon(p), {im,u}=await loadImg(new Blob([o.orig],{type:'image/jpeg'})); let n; try{ n=await seiteMit(im,q,o,s); } finally{ URL.revokeObjectURL(u); } const P=bild.get(id).pages.slice(); P[i]=n; const ok=await seitenAblegen(r,{pages:P,pdf:null}); if(!ok) toast('Das Bild ist noch nicht gespeichert'); return true; }
   catch(e){ toast('Das Bild konnte nicht bearbeitet werden, es bleibt wie vorher'); return false; } finally{ S.arbeit--; render(); vorbereiten(); } }
-async function seiteDrehen(){ const i=_gi, b=bild.get(_formId), p=b&&b.pages[i]; if(!p||S.arbeit) return; const q=p.q||GANZ; if(await seiteNeu(i,[q[3],q[0],q[1],q[2]])&&F) grossZeigen(i); }
+async function seiteDrehen(){ const i=_gi, b=bild.get(_formId), p=b&&b.pages[i]; if(!p||S.arbeit) return; const q=p.q||GANZ; if(await seiteNeu(i,[q[3],q[0],q[1],q[2]],streifenGedreht(p.s,1))&&F) grossZeigen(i); }
 
 /* Z: { i Seite, W, H Originalmaße, q Ecken im Original, k Vierteldrehungen der Ansicht, cv Ansicht, f Lage des Bildes im Feld } */
 let Z=null;
@@ -768,8 +805,8 @@ const hin=(p,k)=>{ let [x,y]=p; for(let i=0;i<k;i++) [x,y]=[1-y,x]; return [x,y]
 function drehung(q){ const mx=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4, my=(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4; let b=0, m=1e9; q.forEach((p,i)=>{ const w=(p[0]-mx)+(p[1]-my); if(w<m){ m=w; b=i; } }); return b; }
 function ganzGedreht(k){ return [0,1,2,3].map(i=>GANZ[(i-k+4)%4]); }
 async function zsAuf(){ const i=_gi, b=bild.get(_formId), p=b&&b.pages[i]; if(!p||S.arbeit) return; const o=originalVon(p);
-  try{ const {im,u}=await loadImg(new Blob([o.orig],{type:'image/jpeg'})); try{ let q=p.q||null, k=q?drehung(q):0; if(!q){ let g=null; try{ g=randSuchen(im); }catch(e){} q=g&&g.g>.45?g.q:GANZ.map(e=>e.map(v=>v?.94:.06)); }
-      const c=malen(im,1600), cv=document.createElement('canvas'), quer=k%2; cv.width=quer?c.height:c.width; cv.height=quer?c.width:c.height; const x=cv.getContext('2d'); x.translate(cv.width/2,cv.height/2); x.rotate(k*Math.PI/2); x.drawImage(c,-c.width/2,-c.height/2); frei(c); Z={i,k,cv,q:q.map(e=>e.slice()),W:im.naturalWidth,H:im.naturalHeight,zieh:-1}; } finally{ URL.revokeObjectURL(u); }
+  try{ const {im,u}=await loadImg(new Blob([o.orig],{type:'image/jpeg'})); try{ let q=p.q||null, s=p.s||null, k=q?drehung(q):0; if(!q){ let g=null; try{ g=randSuchen(im); }catch(e){} if(g&&g.g>.45){ q=g.q; s=streifen(g); } else q=GANZ.map(e=>e.map(v=>v?.94:.06)); }
+      const c=malen(im,1600), cv=document.createElement('canvas'), quer=k%2; cv.width=quer?c.height:c.width; cv.height=quer?c.width:c.height; const x=cv.getContext('2d'); x.translate(cv.width/2,cv.height/2); x.rotate(k*Math.PI/2); x.drawImage(c,-c.width/2,-c.height/2); frei(c); Z={i,k,cv,s,q:q.map(e=>e.slice()),W:im.naturalWidth,H:im.naturalHeight,zieh:-1}; } finally{ URL.revokeObjectURL(u); }
     const f=$('zsFeld'); f.querySelectorAll('canvas.zsb').forEach(e=>e.remove()); Z.cv.className='zsb'; f.prepend(Z.cv); $('zs').classList.add('show'); zsLage(); }
   catch(e){ toast('Das Bild lässt sich gerade nicht laden'); } }
 function zsZu(){ if(!Z) return; frei(Z.cv); Z.cv.remove(); Z=null; $('zs').classList.remove('show'); $('zsLupe').classList.remove('an'); }
@@ -779,16 +816,16 @@ function zsMalen(){ const f=Z.f, P=[0,1,2,3].map(zsPunkt), t=P.map(p=>p.map(v=>v
 function her4(){ const k=drehung(Z.q); return [0,1,2,3].map(i=>Z.q[(i+k)%4]); }
 /* Lupe: Der Finger verdeckt die Ecke, deshalb erscheint sie vergrößert auf der anderen Seite */
 function zsLupe(i){ const l=$('zsLupe'), f=Z.f, p=zsPunkt(i), x=l.getContext('2d'), G=l.width, v=2.4, s=Z.cv.width/f.b, D=G/2/v*s, n=(p[0]-f.x)*s, m=(p[1]-f.y)*s; l.classList.add('an'); l.classList.toggle('rechts',p[0]<f.B/2); x.fillStyle='#0d1519'; x.fillRect(0,0,G,G); x.drawImage(Z.cv,n-D/2,m-D/2,D,D,0,0,G,G); x.strokeStyle='#5fd0e6'; x.lineWidth=3; for(const j of [(i+1)%4,(i+3)%4]){ const e=zsPunkt(j), d=Math.hypot(e[0]-p[0],e[1]-p[1])||1; x.beginPath(); x.moveTo(G/2,G/2); x.lineTo(G/2+(e[0]-p[0])/d*G,G/2+(e[1]-p[1])/d*G); x.stroke(); } }
-function zsSchieben(i,dx,dy){ const f=Z.f, p=hin(Z.q[i],Z.k), n=[Math.max(-.02,Math.min(1.02,p[0]+dx/f.b)),Math.max(-.02,Math.min(1.02,p[1]+dy/f.h))]; Z.q[i]=her(n,Z.k); zsMalen(); }
-function zsRunter(e){ if(!Z||Z.zieh>=0) return; const r=$('zsFeld').getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; let b=-1, m=90; for(let i=0;i<4;i++){ const p=zsPunkt(i), d=Math.hypot(p[0]-x,p[1]-y); if(d<m){ m=d; b=i; } } if(b<0) return; e.preventDefault(); Z.zieh=b; Z.pid=e.pointerId; Z.x=e.clientX; Z.y=e.clientY; const p=zsPunkt(b); /* eine Ecke außerhalb des Fotos zuerst dorthin holen, wo sie zu sehen ist */ Z.q[b]=her([(p[0]-Z.f.x)/Z.f.b,(p[1]-Z.f.y)/Z.f.h],Z.k); try{ $('zsFeld').setPointerCapture(e.pointerId); }catch(x){} zsLupe(b); }
+function zsSchieben(i,dx,dy){ const f=Z.f, p=hin(Z.q[i],Z.k), n=[Math.max(-.02,Math.min(1.02,p[0]+dx/f.b)),Math.max(-.02,Math.min(1.02,p[1]+dy/f.h))]; Z.q[i]=her(n,Z.k); Z.s=null; zsMalen(); }
+function zsRunter(e){ if(!Z||Z.zieh>=0) return; const r=$('zsFeld').getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; let b=-1, m=90; for(let i=0;i<4;i++){ const p=zsPunkt(i), d=Math.hypot(p[0]-x,p[1]-y); if(d<m){ m=d; b=i; } } if(b<0) return; e.preventDefault(); Z.zieh=b; Z.s=null; Z.pid=e.pointerId; Z.x=e.clientX; Z.y=e.clientY; const p=zsPunkt(b); /* eine Ecke außerhalb des Fotos zuerst dorthin holen, wo sie zu sehen ist */ Z.q[b]=her([(p[0]-Z.f.x)/Z.f.b,(p[1]-Z.f.y)/Z.f.h],Z.k); try{ $('zsFeld').setPointerCapture(e.pointerId); }catch(x){} zsLupe(b); }
 function zsZug(e){ if(!Z||Z.zieh<0||e.pointerId!==Z.pid) return; e.preventDefault(); zsSchieben(Z.zieh,e.clientX-Z.x,e.clientY-Z.y); Z.x=e.clientX; Z.y=e.clientY; zsLupe(Z.zieh); }
 function zsHoch(e){ if(!Z||e.pointerId!==Z.pid) return; Z.zieh=-1; $('zsLupe').classList.remove('an'); }
 function zsTaste(e,i){ const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!d||!Z) return; e.preventDefault(); const s=e.shiftKey?10:2; zsSchieben(i,d[0]*s,d[1]*s); }
-function zsGanzesFoto(){ if(!Z) return; Z.q=ganzGedreht(Z.k).map(e=>e.slice()); zsMalen(); }
-function zsAuto(){ if(!Z) return; const c=document.createElement('canvas'), quer=Z.k%2; c.width=quer?Z.cv.height:Z.cv.width; c.height=quer?Z.cv.width:Z.cv.height; const x=c.getContext('2d'); x.translate(c.width/2,c.height/2); x.rotate(-Z.k*Math.PI/2); x.drawImage(Z.cv,-Z.cv.width/2,-Z.cv.height/2); let g=null; try{ g=randSuchen(c); }catch(e){} frei(c); if(!g||g.g<.45){ toast('Der Papierrand ist nicht eindeutig. Zieh die Ecken bitte selbst.'); return; } Z.q=[0,1,2,3].map(i=>g.q[(i-Z.k+4)%4]); zsMalen(); }
+function zsGanzesFoto(){ if(!Z) return; Z.q=ganzGedreht(Z.k).map(e=>e.slice()); Z.s=null; zsMalen(); }
+function zsAuto(){ if(!Z) return; const c=document.createElement('canvas'), quer=Z.k%2; c.width=quer?Z.cv.height:Z.cv.width; c.height=quer?Z.cv.width:Z.cv.height; const x=c.getContext('2d'); x.translate(c.width/2,c.height/2); x.rotate(-Z.k*Math.PI/2); x.drawImage(Z.cv,-Z.cv.width/2,-Z.cv.height/2); let g=null; try{ g=randSuchen(c); }catch(e){} frei(c); if(!g||g.g<.45){ toast('Der Papierrand ist nicht eindeutig. Zieh die Ecken bitte selbst.'); return; } Z.q=[0,1,2,3].map(i=>g.q[(i-Z.k+4)%4]); Z.s=streifenGedreht(streifen(g),Z.k); zsMalen(); }
 /* Die Ecken müssen ein Viereck ohne einspringende Ecke bilden, sonst lässt sich nichts entzerren */
 function zsGueltig(q,W,H){ const P=q.map(p=>[p[0]*W,p[1]*H]); let f=0; for(let i=0;i<4;i++){ const a=P[i], b=P[(i+1)%4], c=P[(i+2)%4], k=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]); if(k<=Math.hypot(b[0]-a[0],b[1]-a[1])*Math.hypot(c[0]-b[0],c[1]-b[1])*.12) return false; f+=a[0]*b[1]-b[0]*a[1]; } return f/2>W*H*.01; }
-async function zsFertig(){ if(!Z||S.arbeit) return; const {i,q,W,H}=Z; if(!zsGueltig(q,W,H)){ toast('So lässt sich das Bild nicht zuschneiden. Zieh die vier Ecken auf die Ecken des Zettels.',4200); return; } $('zsOk').disabled=true; try{ if(await seiteNeu(i,q)){ zsZu(); if(F) grossZeigen(i); } } finally{ $('zsOk').disabled=false; } }
+async function zsFertig(){ if(!Z||S.arbeit) return; const {i,q,s,W,H}=Z; if(!zsGueltig(q,W,H)){ toast('So lässt sich das Bild nicht zuschneiden. Zieh die vier Ecken auf die Ecken des Zettels.',4200); return; } $('zsOk').disabled=true; try{ if(await seiteNeu(i,q,s)){ zsZu(); if(F) grossZeigen(i); } } finally{ $('zsOk').disabled=false; } }
 
 /* ---------- Scannen: jedes Foto wird sofort ein eigener, gespeicherter Beleg ---------- */
 function pick(which){ if(which==='cam') kameraAuf(); const el=$(which); el.value=''; el.click(); }
@@ -906,7 +943,7 @@ function eigenbelegText(m,d){
 }
 function dateiVon(r,b,sendung){ const d=new Date(r.t), base=stamp(d)+'_'+safe(ccName(r));
   if(b.pdf){ const fl=[r.status==='open'?'#offen':'#bezahlt'].concat(eltern(r)?['#'+safe(cfg.en).toLowerCase()]:[]).concat(r.typ==='hausmeister'?['#hausmeister']:[]); return new File([b.pdf],base+' '+fl.join(' ')+'.pdf',{type:'application/pdf'}); }
-  const m=meta(r,sendung), json=new TextEncoder().encode(JSON.stringify(m,null,1));
+  const m=meta(r,sendung); if(b&&b.pages.some(p=>p.s)) m.streifen=b.pages.map(p=>p.s||null); /* nur für die Texterkennung am Mac */ const json=new TextEncoder().encode(JSON.stringify(m,null,1));
   return new File([buildPdf({ images:b.pages, text:b.pages.length?null:eigenbelegText(m,d), attach:{name:'hauptbuch.json',data:json}, title:(m.titel||'Beleg')+' '+safe(ccName(r)), date:d })],base+'.pdf',{type:'application/pdf'}); }
 /* Die Sendung steht in jedem PDF. So merkt der Mac, wenn einer der Belege nicht angekommen ist. */
 function packen(R,am){ const sd={ am:am||new Date().toISOString(), teile:R.map(r=>[r.id,r.nr,r.cc||'']) }; return R.map(r=>dateiVon(r,bild.get(r.id),sd)); }
@@ -941,7 +978,7 @@ function openSettings(){
 function linkEinfuegen(){ const v=$('sLink').value.trim(); if(!v) return; const o=cfgAus(v); if(!o){ toast('Das ist kein Link aus dem Hauptbuch'); return; } cfg=o; if(!Array.isArray(cfg.pj)) cfg.pj=[]; if(!cfg.en) cfg.en='Eltern'; try{ localStorage.setItem(CFG_KEY,JSON.stringify(cfg)); }catch(e){} if(S.cc&&!cfg.cc.some(c=>c[0]===S.cc)){ S.cc=''; S.pj=''; } render(); openSettings(); toast(mz(cfg.cc.length,'Kostenstelle','Kostenstellen')+' vom Mac übernommen'); }
 function closeSettings(){ $('settings').classList.remove('show'); }
 function saveSettings(){
-  const cc=$('sCc').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [n,c]=l.split('|').map(s=>s.trim()); const old=cfg.cc.find(x=>x[0]===n); return [safe(n),/chf/i.test(c||'')?'CHF':(/eur|€/i.test(c||'')?'EUR':(old?old[1]:'')),old?old[2]:'']; });
+  const cc=$('sCc').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [n,c]=l.split('|').map(s=>s.trim()); const old=cfg.cc.find(x=>x[0]===n); return [safe(n),/chf/i.test(c||'')?'CHF':(/eur|€/i.test(c||'')?'EUR':(old?old[1]:'')),old?old[2]:'',old&&old[3]||'']; });
   const pj=$('sPj').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [n,c]=l.split('|').map(s=>s.trim()); return [safe(n),safe(c||'')]; });
   cfg=Object.assign({},cfg,{ cc, pj, en:$('sEn').value.trim()||'Eltern', sr:num($('sRate').value), el:$('sEl').value, t:Date.now(), src:cfg.src==='Link vom Mac'?'Link vom Mac':'iPhone' });
   try{ localStorage.setItem(CFG_KEY,JSON.stringify(cfg)); }catch(e){}

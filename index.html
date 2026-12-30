@@ -120,7 +120,6 @@ tr:hover .row-actions{opacity:1}
 
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--surface-3);color:var(--ink-2);white-space:nowrap}
 .tag.accent{background:var(--accent-w);color:var(--accent-d)}
-.tag.gold{background:#fff;color:#3d7a5f;box-shadow:inset 0 0 0 1px #8cc7ae}
 .tag.warn{background:var(--warn-w);color:var(--warn)}
 .tag.danger{background:var(--danger-w);color:var(--danger-d)}
 .tag.pos{background:var(--positive-w);color:var(--positive)}
@@ -381,7 +380,32 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 .ib-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
 .ib-tags .tag .spin{margin-right:2px}
 .ib-card>.icon-btn{position:absolute;top:6px;right:6px}
-.cc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 auto;font-style:normal}
+/* Zugehörigkeit: Farbe und Zeichen je Kostenstelle und Immobilie. Der Name steht immer daneben, die Farbe trägt nie allein die Aussage */
+.zg{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#556070;color:#fff;flex:0 0 auto;vertical-align:-1.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zg svg{width:13px;height:13px;display:block}
+.zg.s{width:15px;height:15px;border-radius:4px;vertical-align:-1.5px;margin-right:5px}
+.zg.s svg{width:11px;height:11px}
+.zg.l{width:30px;height:30px;border-radius:8px}
+.zg.l svg{width:20px;height:20px}
+/* gestrichelt und leer: noch keiner Kostenstelle zugeordnet */
+.zg.ohne,.icard-ico.ohne{background:none;border:1.5px dashed #7f8f99;color:var(--ink-2)}
+.tag.zt{color:var(--ink);padding:3px 10px 3px 4px}
+.tag .zg{border-radius:50%}
+.tag.zp{background:#fff;color:var(--ink-2);padding-left:7px}
+.tag.zp svg{width:12px;height:12px;flex:0 0 auto}
+.icard-ico.zk{color:#fff}
+.icard-ico.zk svg{width:25px;height:25px}
+.zg-h{display:flex;align-items:baseline;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink);margin:20px 2px 9px}
+.zg-h span{font-weight:400;font-size:.8rem;color:var(--muted)}
+.radar-main .ttl>span:last-child{min-width:0;overflow-wrap:anywhere}
+@media(min-width:561px){ .nur-sm{display:none} }
+@media(max-width:560px){
+  .nur-sm{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin-top:7px}
+  .op-row:has(>.zg.l){display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:5px 12px}
+  .op-row>.zg.l{align-self:start}
+  .op-row>.zg.l~.op-main{grid-column:2/4}
+  .op-row>.zg.l~.op-amt{grid-column:2}
+}
 .ib-dropov{position:fixed;inset:0;z-index:250;background:rgba(0,118,141,.12);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;pointer-events:none}
 .ib-dropov.show{display:flex}
 .ib-dropov div{background:var(--surface);padding:18px 26px;border-radius:14px;box-shadow:var(--shadow-lg);font-weight:600;color:var(--accent-d);font-size:1.02rem}
@@ -412,10 +436,15 @@ select.inp,input.inp{padding:8px 12px;border:1px solid var(--line);border-radius
 .ib-inline{display:flex;gap:6px;margin-top:6px}
 .ib-inline[hidden]{display:none}
 .ib-inline input,.ib-inline select{padding:7px 9px !important;font-size:.84rem !important;min-width:0}
-.cc-colors{display:flex;gap:7px;flex-wrap:wrap;padding-top:6px}
-.cc-col input{display:none}
-.cc-col span{display:block;width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
-.cc-col input:checked+span{box-shadow:0 0 0 2px var(--ink)}
+.cc-colors{display:flex;gap:10px 18px;flex-wrap:wrap;padding-top:2px}
+.cc-col{position:relative;margin:0 !important;font-size:0 !important}
+.cc-col input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cc-col span{display:block;width:30px;height:30px;border-radius:9px;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.cc-col input:checked+span{box-shadow:0 0 0 2.5px var(--ink)}
+.cc-col input:focus-visible+span{outline:2px solid var(--accent);outline-offset:4px}
+.cc-fam{display:flex;flex-direction:column;gap:5px}
+.cc-fam small{font-size:.74rem;color:var(--muted)}
+.cc-fam div{display:flex;gap:7px}
 .prj-bar{height:8px;background:var(--surface-3);border-radius:6px;overflow:hidden}
 .prj-bar i{display:block;height:100%;background:var(--accent);border-radius:6px}
 .prj-bar.over i{background:var(--danger)}
@@ -472,6 +501,7 @@ tr:focus-within .row-actions{opacity:1}
 .rent-sum b{color:var(--ink);margin-left:5px}
 .rent-row{display:grid;grid-template-columns:minmax(0,1.5fr) 112px minmax(0,1.35fr) 178px;gap:8px 18px;align-items:center;padding:11px 20px;border-bottom:1px solid var(--line-2)}
 .rent-row:last-child{border-bottom:none}
+.rr-kopf{display:flex;align-items:center;gap:11px;min-width:0}
 .rr-main{min-width:0;display:flex;flex-direction:column}
 .rr-main b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rr-main span{font-size:.8rem;color:var(--muted)}
@@ -707,7 +737,9 @@ details.rj-d>summary small{font-weight:400;color:var(--muted);margin-left:auto;f
 .jr-t tr.jr-h td{background:var(--surface-2);font-weight:600;font-size:.86rem;color:var(--ink);padding:8px 14px}
 .jr-t tr.jr-h td span{font-weight:500;color:var(--muted);font-size:.76rem;margin-left:10px}
 .jr-u{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-left:7px;background:var(--surface-2);border-radius:5px;padding:0 5px}
-.jr-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.jr-t .zg.s{margin-right:8px}
+.jr-p h2 .zg.l{width:26px;height:26px;border-radius:7px}
+.jr-p h2 .zg.l svg{width:18px;height:18px}
 .jr-t.mon{font-size:.8rem}
 .jr-t.mon th,.jr-t.mon td{padding:7px 7px}
 .jr-t.mon td.jl,.jr-t.mon th.jl{padding-left:14px;min-width:190px}
@@ -797,7 +829,12 @@ details.rj-d>summary small{font-weight:400;color:var(--muted);margin-left:auto;f
 #jr_print .jr-t tr.ind td.jl{padding-left:14pt}
 #jr_print .jr-t tr.jr-h td{background:none;padding-top:6pt;font-size:8.5pt;border-bottom:0.6pt solid #999}
 #jr_print .jr-u{background:none;padding:0}
-#jr_print .jr-dot,#jr_print .jr-t .car{display:none}
+#jr_print .jr-t .car{display:none}
+#jr_print .zg,#jr_print .zg.s{width:10pt;height:10pt;border-radius:2.5pt;vertical-align:-.7pt;margin-right:4pt}
+#jr_print .zg svg,#jr_print .zg.s svg{width:7.5pt;height:7.5pt}
+#jr_print h2 b{font-weight:600}
+#jr_print h2 .zg{width:13pt;height:13pt;border-radius:3pt;vertical-align:-1pt;margin-right:5pt}
+#jr_print h2 .zg svg{width:9.5pt;height:9.5pt}
 #jr_print .jr-t tr.info td{font-size:inherit;color:#555}
 #jr_print .jr-t tr.info td.s{font-weight:400}
 #jr_print.land .jr-t{font-size:7.6pt}
@@ -914,7 +951,7 @@ details.rj-d>summary small{font-weight:400;color:var(--muted);margin-left:auto;f
       <button onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 0 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 7 2.6h.1A1.6 1.6 0 0 0 8 1.1V1a2 2 0 0 1 4 0v.1A1.6 1.6 0 0 0 17 2.6a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-1.1 2.7v.1a1.6 1.6 0 0 0 1.5 1H23a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Einstellungen &amp; Sicherheit</button>
       <button onclick="openBackup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Sicherung<span class="badge" id="badge-bk" style="display:none" title="Letzte vollständige Sicherung ist älter als 30 Tage">!</span></button>
       <button id="lgBtn" onclick="go('protokoll')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"/><path d="M3.5 3.8v4.6h4.6M12 7.5V12l3 2"/></svg>Änderungsprotokoll</button>
-      <button class="side-ver" onclick="checkForUpdate(true)" title="Nach einer neuen Version suchen">Version 30.12.2026 (2) · <span>Update prüfen</span></button>
+      <button class="side-ver" onclick="checkForUpdate(true)" title="Nach einer neuen Version suchen">Version 30.12.2026 (4) · <span>Update prüfen</span></button>
     </div>
   </aside>
 
@@ -956,7 +993,7 @@ details.rj-d>summary small{font-weight:400;color:var(--muted);margin-left:auto;f
    ========================================================= */
 const STORE_KEY='hauptbuch_v1';
 const SCHEMA=5;
-const APP_BUILD='2026-12-30.2'; /* bei jeder neuen Version erhöhen: JJJJ-MM-TT, mehrere am Tag .2, .3 */
+const APP_BUILD='2026-12-30.4'; /* bei jeder neuen Version erhöhen: JJJJ-MM-TT, mehrere am Tag .2, .3 */
 const DEFAULT_DB={ schema:SCHEMA, accounts:[], investments:[], insurances:[], contracts:[], expenses:[], liabilities:[], tasks:[], documents:[], properties:[], trips:[], taxdocs:[], events:[], history:[], costCenters:[], projects:[], inbox:[], inboxSeen:[], inboxSidecars:{}, vendorMemory:{}, readerMemory:{}, readStats:null, phoneSend:[], units:[], leases:[], trash:[], log:[],
   settings:{ baseCurrency:'EUR', eurChf:0.93, proxyUrl:'', tdKey:'', aiKey:'', aiModel:'claude-sonnet-4-6', lastSync:null,
     senderName:'', senderStreet:'', senderCity:'', signature:'', sigW:0, sigH:0 } };
@@ -1665,7 +1702,7 @@ function viewDashboard(){
       return `<div class="radar-item s-${it.status}" onclick="go('${it.go}')" style="cursor:pointer">
         <div class="radar-when"><div class="d">${d.getDate()}</div><div class="m">${d.toLocaleDateString('de-DE',{month:'short'})} '${String(d.getFullYear()).slice(2)}</div></div>
         <div class="radar-bar"></div>
-        <div class="radar-main"><div class="ttl"><span class="fl">${flagOf(it.country)}</span>${esc(it.title)}</div><div class="desc">${esc(it.desc)}</div></div>
+        <div class="radar-main"><div class="ttl"><span class="fl">${flagOf(it.country)}</span>${zg(it.zg)}<span>${esc(it.title)}</span></div><div class="desc">${esc(it.desc)}</div></div>
         <div class="radar-right"><div class="rel" style="color:${it.status==='over'?'var(--danger)':it.status==='soon'?'var(--warn)':'var(--muted)'}">${relText(it.days)}</div>${radarActs(it)}</div>
       </div>`;
     }).join('')+'</div>';
@@ -2294,7 +2331,7 @@ function empty(icon,title,text,action,actionLabel){
 }
 
 /* ===================== MODAL ENGINE ===================== */
-function openModal(html,opts){ const _m=document.getElementById('modal'); _m.classList.toggle('wide',!!(opts&&opts.wide)); _m.innerHTML=html; document.getElementById('overlay').classList.add('show'); setTimeout(()=>{ const f=document.querySelector('#modal input,#modal select'); if(f) f.focus(); },60); }
+function openModal(html,opts){ const _m=document.getElementById('modal'); _m.classList.toggle('wide',!!(opts&&opts.wide)); _m.innerHTML=html; zgFelder(); document.getElementById('overlay').classList.add('show'); setTimeout(()=>{ const f=document.querySelector('#modal input,#modal select'); if(f) f.focus(); },60); }
 function closeModal(){ document.getElementById('overlay').classList.remove('show'); if(typeof ibRevCleanup==='function') ibRevCleanup(); }
 document.getElementById('overlay').addEventListener('click',e=>{ if(e.target.id==='overlay') closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
@@ -2817,6 +2854,8 @@ function delDocument(id){ confirmDel('Dokument löschen?','Der Eintrag wird entf
 
 /* ---------- Steuer & Belege · Fahrtenbuch · Immobilien ---------- */
 const TAX_CATS={ beruf:'Werbungskosten Beruf', doppelhh:'Doppelte Haushaltsführung', fortbildung:'Fortbildung & Fachliteratur', versicherung:'Versicherungen & Vorsorge', spende:'Spenden', handwerker:'Handwerker & haushaltsnahe Leistungen', vermietung:'Vermietung — Kosten', nebenkosten:'Vermietung — Betriebskosten', einnahme:'Vermietung — Einnahmen', sonstiges:'Sonstiges', privat:'Privat (nicht steuerlich)' };
+/* Bereich je Zweck. Fahrten zum Mietobjekt tragen die Farbe der Immobilie */
+const TRIP_BEREICH={ heimfahrt:'beruf', arbeitsweg:'beruf', dienst:'beruf', immobilie:'immobilie', privat:'haushalt' };
 const TRIP_PURPOSES={ heimfahrt:'Familienheimfahrt', arbeitsweg:'Arbeitsweg', dienst:'Dienstfahrt / beruflich', immobilie:'Fahrt zum Mietobjekt', privat:'Privat' };
 function fmtKm(n){ return new Intl.NumberFormat('de-DE',{maximumFractionDigits:1}).format(+n||0); }
 function sumByCur(arr){ const s={}; arr.forEach(x=>{ const a=+x.amount||0; if(!a) return; const c=x.currency||'EUR'; s[c]=(s[c]||0)+a; }); return s; }
@@ -2905,8 +2944,8 @@ function viewSteuer(){
   const sumPriv=sumByCur(list.filter(x=>x.category==='privat'));
   const yearSel=`<select class="inp" onchange="setTaxYear(this.value)">${['all',...years].map(v=>`<option value="${v}" ${v===y?'selected':''}>${v==='all'?'Alle Jahre':'Steuerjahr '+v}</option>`).join('')}</select>`;
   const needProp=pf!=='all'||(db.properties||[]).some(p=>!ccForProperty(p.id));
-  const propSel=needProp?`<select class="inp" onchange="setTaxProp(this.value)"><option value="all" ${pf==='all'?'selected':''}>Alle Objekte</option><option value="none" ${pf==='none'?'selected':''}>Allgemein (ohne Objekt)</option>${(db.properties||[]).map(p=>`<option value="${p.id}" ${pf===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:'';
-  const ccSel=`<select class="inp" onchange="setTaxCc(this.value)"><option value="all" ${cf==='all'?'selected':''}>Alle Kostenstellen</option><option value="none" ${cf==='none'?'selected':''}>ohne Kostenstelle</option>${ccList(true).map(c=>`<option value="${c.id}" ${cf===c.id?'selected':''}>${esc(c.name)}${c.archived?' (archiviert)':''}</option>`).join('')}</select>`;
+  const propSel=needProp?`<select class="inp" style="${zgKante(pf)}" onchange="setTaxProp(this.value)"><option value="all" ${pf==='all'?'selected':''}>Alle Objekte</option><option value="none" ${pf==='none'?'selected':''}>Allgemein (ohne Objekt)</option>${(db.properties||[]).map(p=>`<option value="${p.id}" ${pf===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:'';
+  const ccSel=`<select class="inp" style="${zgKante(cf)}" onchange="setTaxCc(this.value)"><option value="all" ${cf==='all'?'selected':''}>Alle Kostenstellen</option><option value="none" ${cf==='none'?'selected':''}>ohne Kostenstelle</option>${ccList(true).map(c=>`<option value="${c.id}" ${cf===c.id?'selected':''}>${esc(c.name)}${c.archived?' (archiviert)':''}</option>`).join('')}</select>`;
   const prjPool=(db.projects||[]).filter(p=>cf==='all'||cf==='none'||!p.costCenterId||p.costCenterId===cf||p.id===jf);
   const sf=state.taxPaid||'all';
   const nOpen=all.filter(x=>x.paid===false).length;
@@ -2943,10 +2982,10 @@ function taxCard(x){
   const prop=x.propertyId?(db.properties||[]).find(p=>p.id===x.propertyId):null;
   const cc=ccById(x.costCenterId);
   const showProp=prop&&!(cc&&cc.propertyId===prop.id);
-  const att=(x.attachments||[]);
+  const att=(x.attachments||[]), zc=cc||(prop?ccForProperty(prop.id)||{kind:'immobilie',name:prop.name}:null);
   return `<div class="icard">
     <div class="icard-top">
-      <div class="icard-ico" style="background:var(--surface-3);color:var(--ink-2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h12V21l-3-1.8L12 21l-3-1.8L6 21z"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg></div>
+      ${zc?`<div class="icard-ico zk" style="background:${ccFarbe(zc)}" title="${esc(zc.name)}">${zgBild(zc.kind)}</div>`:`<div class="icard-ico ohne" title="ohne Kostenstelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h12V21l-3-1.8L12 21l-3-1.8L6 21z"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg></div>`}
       <div class="ti"><div class="tt">${esc(x.title||'—')}</div><div class="td">${x.country?`<span class="fl">${flagOf(x.country)}</span> `:''}${fmtDate(x.date)}${showProp?' · '+esc(prop.name):''}</div></div>
       ${(+x.amount)?`<div class="num" style="font-weight:700;white-space:nowrap">${fmtN(x.amount,x.currency)}</div>`:''}
     </div>
@@ -3031,7 +3070,7 @@ function openTaxdoc(id,presetProp){
   renderAttachList(); txPaidVis();
 }
 function txPaidVis(){ const paid=val('tx_paid')!=='0'; const a=document.getElementById('tx_pd_wrap'), b=document.getElementById('tx_due_wrap'); if(a) a.style.display=paid?'':'none'; if(b) b.style.display=paid?'none':''; }
-function txCcChanged(){ const ccId=val('tx_cc'); const cc=ccById(ccId); const pe=document.getElementById('tx_prj'); if(pe){ const keep=pe.value; const p=prjById(keep); pe.innerHTML=prjOptionsHTML(ccId,(p&&(!p.costCenterId||p.costCenterId===ccId))?keep:''); } if(cc&&cc.kind==='immobilie'&&cc.propertyId){ const pr=document.getElementById('tx_prop'); if(pr) pr.value=cc.propertyId; } }
+function txCcChanged(){ const ccId=val('tx_cc'); const cc=ccById(ccId); const pe=document.getElementById('tx_prj'); if(pe){ const keep=pe.value; const p=prjById(keep); pe.innerHTML=prjOptionsHTML(ccId,(p&&(!p.costCenterId||p.costCenterId===ccId))?keep:''); } if(cc&&cc.kind==='immobilie'&&cc.propertyId){ const pr=document.getElementById('tx_prop'); if(pr) pr.value=cc.propertyId; } zgFelder(); }
 function txPrjChanged(){ const p=prjById(val('tx_prj')); const ce=document.getElementById('tx_cc'); if(p&&p.costCenterId&&ce&&ce.value!==p.costCenterId){ ce.value=p.costCenterId; txCcChanged(); const pe=document.getElementById('tx_prj'); if(pe) pe.value=p.id; } }
 function txPropChanged(){ const c=ccForProperty(val('tx_prop')); const ce=document.getElementById('tx_cc'); if(c&&ce&&ce.value!==c.id){ ce.value=c.id; txCcChanged(); } }
 
@@ -3151,15 +3190,16 @@ function viewFahrten(){
   <div class="icard" style="margin-bottom:10px"><div class="icard-body">
     ${Object.entries(TRIP_PURPOSES).map(([k,l])=>st.by[k]?`<div class="kv"><span class="k">${l}</span><span class="v">${st.by[k].count} ${st.by[k].count===1?'Fahrt':'Fahrten'} · <strong>${fmtKm(st.by[k].km)} km</strong></span></div>`:'').join('')||'<div class="kv"><span class="k">Noch keine Fahrten in diesem Zeitraum</span><span class="v">—</span></div>'}
   </div></div>
-  <div class="panel"><div class="panel-body" style="padding:0"><table>${list.length?'<thead><tr><th class="hide-sm">Datum</th><th>Strecke</th><th>Zweck</th><th class="r">km</th><th></th></tr></thead>':''}<tbody>${rows}</tbody></table></div></div>`;
+  <div class="panel"><div class="panel-body" style="padding:0"><table>${list.length?'<thead><tr><th class="hide-sm">Datum</th><th>Strecke</th><th class="hide-sm">Zweck</th><th class="r">km</th><th></th></tr></thead>':''}<tbody>${rows}</tbody></table></div></div>`;
 }
 function tripRow(t){
   const prop=t.propertyId?(db.properties||[]).find(x=>x.id===t.propertyId):null;
   const sub=[t.vehicle,prop?prop.name:'',t.notes].filter(Boolean).map(esc).join(' · ');
+  const z=t.purpose==='immobilie'?(prop&&ccForProperty(prop.id))||{kind:'immobilie'}:TRIP_BEREICH[t.purpose]?zgArt(TRIP_BEREICH[t.purpose]):{kind:'sonstiges'}, zweck=`<span class="tag zt" style="background:${ccFarbe(z)}21">${zg(z)}${TRIP_PURPOSES[t.purpose]||esc(t.purpose||'')}</span>`, tag=t.date?new Date(t.date+'T00:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'2-digit'}):'—';
   return `<tr>
-    <td class="hide-sm num t-sub" style="white-space:nowrap">${t.date?new Date(t.date+'T00:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'2-digit'}):'—'}</td>
-    <td><div class="t-name">${esc(t.from||'—')} → ${esc(t.to||'—')}</div>${sub?`<div class="t-sub">${sub}</div>`:''}</td>
-    <td><span class="tag">${TRIP_PURPOSES[t.purpose]||esc(t.purpose||'')}</span></td>
+    <td class="hide-sm num t-sub" style="white-space:nowrap">${tag}</td>
+    <td><div class="t-name">${esc(t.from||'—')} → ${esc(t.to||'—')}</div>${sub?`<div class="t-sub">${sub}</div>`:''}<div class="nur-sm">${zweck}<span class="t-sub">${tag}</span></div></td>
+    <td class="hide-sm">${zweck}</td>
     <td class="r num" style="font-weight:600;white-space:nowrap">${fmtKm(t.km)}</td>
     <td class="r"><div class="row-actions">
       <button class="icon-btn" onclick="dupTrip('${t.id}')" aria-label="Duplizieren" title="Fahrt duplizieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
@@ -3297,7 +3337,7 @@ function rentPanel(ix){
   const ym=state.rentMonth||ymNow(), rows=rentRows(ym,ix), alt=rentOverdue(ix).filter(o=>o.ym!==ym);
   const sum=f=>{ const o={}; rows.forEach(({l,s})=>{ if(s.st==='vorher') return; const c=leaseCur(l); o[c]=(o[c]||0)+f(s); }); return Object.keys(o).length?Object.entries(o).map(([c,v])=>fmtN(v,c)).join(' · '):'—'; };
   const offen=rows.filter(({s})=>rentIsOpen(s)), buchbar=rows.some(({s})=>rentCanBook(s));
-  const row=(l,m,s,btn)=>`<div class="rent-row"><div class="rr-main"><b>${esc(l.tenant)}</b><span>${esc(leaseWhere(l))}${m!==ym?' · <strong>'+ymLabel(m)+'</strong>':''}</span></div><div class="rr-amt num">${fmtN(m!==ym?s.rest:s.soll,leaseCur(l))}</div><div class="rr-st">${rentTag(l,s)}</div><div class="rr-act">${btn}<button class="icon-btn" onclick="openRent('${l.id}','${m}')" aria-label="Einzelheiten ${ymLabel(m)}" title="Anderer Betrag, anderes Datum, Buchungen">${ICO_EDIT}</button></div></div>`;
+  const row=(l,m,s,btn)=>`<div class="rent-row"><div class="rr-kopf">${zgProp((leaseProp(l)||{}).id,'l')}<div class="rr-main"><b>${esc(l.tenant)}</b><span>${esc(leaseWhere(l))}${m!==ym?' · <strong>'+ymLabel(m)+'</strong>':''}</span></div></div><div class="rr-amt num">${fmtN(m!==ym?s.rest:s.soll,leaseCur(l))}</div><div class="rr-st">${rentTag(l,s)}</div><div class="rr-act">${btn}<button class="icon-btn" onclick="openRent('${l.id}','${m}')" aria-label="Einzelheiten ${ymLabel(m)}" title="Anderer Betrag, anderes Datum, Buchungen">${ICO_EDIT}</button></div></div>`;
   return `<div class="panel rent">
     <div class="panel-head rent-head"><h2><span class="pin"></span>Mieteingang</h2>
       <div class="rent-nav"><button class="icon-btn" onclick="rentNav(-1)" aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${ymLabel(ym)}</b><button class="icon-btn" onclick="rentNav(1)" aria-label="Nächster Monat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>${ym!==ymNow()?'<button class="btn ghost sm" onclick="rentNav(0)">Aktueller Monat</button>':''}</div></div>
@@ -3332,7 +3372,7 @@ function propCard(p,y,ix){
       ${jahr.map(l=>{ const t=leaseTerm(l,now>=y+'-01'&&now<=y+'-12'?now:y+'-12'), c=leaseCur(l); return `<button type="button" class="u-lease" onclick="openLease('${l.id}')"><span><b>${esc(l.tenant)}</b> seit ${fmtDM(l.start)}${l.start.slice(0,4)}${l.end?' bis '+fmtDM(l.end)+l.end.slice(0,4):''}</span><span class="num">${fmtN(t.cold+t.nk,c)}<small>${fmtN(t.cold,c)} + ${fmtN(t.nk,c)} NK</small></span></button>${rentStrip(l,y,ix)}`; }).join('')||`<div class="jr-empty" style="padding:6px 0 10px">${ls.length?'In '+y+' nicht vermietet. ':'Noch kein Mietverhältnis. '}<button type="button" class="lnk" onclick="openLease('','${u.id}')">Anlegen</button></div>`}</div>`; };
   return `<div class="icard">
     <div class="icard-top">
-      <div class="icard-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="7" height="12"/><rect x="13.5" y="3" width="7" height="18"/><path d="M6.5 12.5h1M6.5 16h1M16.5 7h1M16.5 11h1M16.5 15h1"/></svg></div>
+      <div class="icard-ico zk" style="background:${ccFarbe(ccForProperty(p.id))}">${zgBild('immobilie')}</div>
       <div class="ti"><div class="pv" style="margin:0">${esc(p.name||'—')}</div><div class="t-sub" style="font-family:inherit">${esc(p.address||'')}</div></div>${frei?`<span class="tag muted">${frei} leer</span>`:''}
     </div>
     <div class="icard-body">
@@ -3357,10 +3397,11 @@ function propCard(p,y,ix){
 
 /* ---------- Dialoge: Immobilie, Einheit ---------- */
 function openProperty(id){
-  const d=id?propById(id):{};
+  const d=id?propById(id):{}, kst=id?ccForProperty(id):null; _ccEigen=false;
   openModal(modalShell(id?'Immobilie bearbeiten':'Immobilie anlegen',`
     ${field('pr_name','Bezeichnung',d.name,{ph:'z. B. Miethaus Musterstraße 12'})}
     ${field('pr_address','Adresse',d.address,{ph:'Straße, PLZ Ort'})}
+    ${id&&!kst?'':ccFarbwahl(kst?ccFarbe(kst):ccNextColor(db,'immobilie'))}
     ${field('pr_nk','Nebenkosten werden abgerechnet zum Ende von',d.nkEnd==null?12:d.nkEnd,{type:'select',options:MONATE.map((m,i)=>[i+1,m+(i===11?' (Kalenderjahr)':'')]).reverse().concat([[0,'keine Abrechnung, Pauschale oder Eigennutzung']])})}
     ${field('pr_notes','Notiz',d.notes,{type:'textarea',ph:'Baujahr, Verwaltung, Besonderheiten …'})}
   `,`saveProperty('${id||''}')`));
@@ -3368,7 +3409,9 @@ function openProperty(id){
 function saveProperty(id){
   const obj={ name:val('pr_name'), address:val('pr_address'), nkEnd:+val('pr_nk')||0, notes:val('pr_notes') };
   if(!obj.name){ toast('Bitte eine Bezeichnung angeben','warn'); return; }
+  const f=ccFarbeGewaehlt();
   if(id){ const p=propById(id); if(p) Object.assign(p,obj); } else { obj.id=uid(); obj.nkDone={}; db.properties.push(obj); ccEnsureProperties(db); }
+  const kst=ccForProperty(id||obj.id); if(kst&&f) kst.color=f; /* die Farbe gehört zur Kostenstelle der Immobilie */
   save(); closeModal(); render(); toast('Immobilie gespeichert');
 }
 function delProperty(id){
@@ -3446,7 +3489,7 @@ function delLease(id){ const l=leaseById(id); if(!l) return; const n=(db.taxdocs
 function openRent(lid,ym,mehr){
   const l=leaseById(lid); if(!l) return; const s=rentState(l,ym), t=leaseTerm(l,ym), c=leaseCur(l), voll=s.st==='bezahlt'&&!mehr;
   const teil=(l.start.slice(0,7)===ym&&l.start.slice(8)!=='01')||(l.end&&l.end.slice(0,7)===ym&&l.end!==ymLast(ym)), rest=s.rest, date=rentDefaultDate(ym);
-  const kopf=`<div class="bk-state"><div class="kv"><span class="k">${esc(l.tenant)}</span><span class="v">${esc(leaseWhere(l))}</span></div><div class="kv"><span class="k">Vereinbart</span><span class="v num">${fmtN(s.soll,c)}<small>${fmtN(t.cold,c)} Kaltmiete + ${fmtN(t.nk,c)} Nebenkosten</small></span></div><div class="kv"><span class="k">Stand</span><span class="v">${rentTag(l,s)}</span></div></div>`;
+  const kopf=`<div class="bk-state"><div class="kv"><span class="k">${esc(l.tenant)}</span><span class="v">${zgProp((leaseProp(l)||{}).id,'s')}${esc(leaseWhere(l))}</span></div><div class="kv"><span class="k">Vereinbart</span><span class="v num">${fmtN(s.soll,c)}<small>${fmtN(t.cold,c)} Kaltmiete + ${fmtN(t.nk,c)} Nebenkosten</small></span></div><div class="kv"><span class="k">Stand</span><span class="v">${rentTag(l,s)}</span></div></div>`;
   const liste=s.ds.length?`<div class="section-div">Gebucht</div>${s.ds.map(d=>`<div class="op-row"><div class="op-main"><b>${fmtDate(d.paidDate||d.date)}</b><span>Steuerjahr ${d.year}${d.notes?' · '+esc(d.notes):''}</span></div><div class="op-amt">${fmtN(d.amount,d.currency)}</div><button type="button" class="icon-btn" onclick="openTaxdoc('${d.id}')" aria-label="Beleg bearbeiten">${ICO_EDIT}</button><button type="button" class="icon-btn del" onclick="rentDel('${d.id}')" aria-label="Buchung löschen">${ICO_DEL}</button></div>`).join('')}`:'';
   if(voll){ openModal(`<div class="modal-head"><h2>Miete ${ymLabel(ym)}</h2><button class="x" onclick="closeModal()" aria-label="Schließen">${IB_ICO.x}</button></div><div class="modal-body">${kopf}${liste}</div><div class="modal-foot"><button class="btn ghost" onclick="openRent('${lid}','${ym}',true)">Weitere Zahlung</button><button class="btn primary" onclick="closeModal()">Schließen</button></div>`); return; }
   openModal(modalShell('Miete '+ymLabel(ym),`${kopf}
@@ -3470,7 +3513,7 @@ function saveRent(lid,ym){ const l=leaseById(lid); if(!l) return; const amount=n
 function rentDel(id){ const t=trashDoc(id); if(!t) return; save(); closeModal(); render(); toastUndo('Buchung gelöscht',()=>trashRestore(id)); }
 /* Mieten in "Steuer & Belege" zusammenfassen statt als Dutzende Einzelkarten */
 function rentSummaryHTML(ds){ if(!ds.length) return ''; const g=new Map(); ds.forEach(d=>{ if(!g.has(d.leaseId)) g.set(d.leaseId,[]); g.get(d.leaseId).push(d); });
-  return `<div class="panel rs"><div class="panel-head"><h3>Mieteingang</h3><button class="btn ghost sm" onclick="go('immobilien')">Zu den Immobilien</button></div><div class="panel-body">${[...g].map(([k,v])=>{ const l=leaseById(k); return `<details><summary><span class="n"><b>${esc(l?l.tenant:(v[0].title||'Miete'))}</b>${l?' '+esc(leaseWhere(l)):''}</span><span class="c">${v.length} ${v.length===1?'Buchung':'Buchungen'}</span><span class="num">${fmtSums(sumByCur(v))}</span></summary>${jrDocList(v)}</details>`; }).join('')}</div></div>`; }
+  return `<div class="panel rs"><div class="panel-head"><h3>Mieteingang</h3><button class="btn ghost sm" onclick="go('immobilien')">Zu den Immobilien</button></div><div class="panel-body">${[...g].map(([k,v])=>{ const l=leaseById(k); return `<details><summary><span class="n">${l?zgProp((leaseProp(l)||{}).id,'s'):zgId(v[0].costCenterId,'s')}<b>${esc(l?l.tenant:(v[0].title||'Miete'))}</b>${l?' '+esc(leaseWhere(l)):''}</span><span class="c">${v.length} ${v.length===1?'Buchung':'Buchungen'}</span><span class="num">${fmtSums(sumByCur(v))}</span></summary>${jrDocList(v)}</details>`; }).join('')}</div></div>`; }
 
 /* --- Kalender --- */
 const EVENT_TYPES={ dienst:'Rufbereitschaft / Dienst', fortbildung:'Fortbildung / Kongress', fahrt:'Fahrt / Reise', termin:'Termin' };
@@ -3868,6 +3911,7 @@ function lgWert(c,k,v,o,S){
   if(c==='documents'&&k==='value') return '(nicht im Protokoll)'; /* Ausweis- und Versicherungsnummern nicht doppelt aufheben */
   const T={ category:{taxdocs:TAX_CATS,documents:DOC_CATS}[c], type:{insurances:INS_TYPES,contracts:CON_TYPES,accounts:ACC_TYPES,investments:INV_TYPES,liabilities:LIAB_TYPES}[c], purpose:TRIP_PURPOSES, paidMethod:PAY_METHODS, kind:CC_KINDS, status:PRJ_STATUS, planInterval:INTERVALS }[k]; if(T&&T[v]) return T[v];
   if(k==='country') return (COUNTRY[v]||{label:v}).label;
+  if(k==='color') return ccTonName(v)||v;
   if(v==='true') return 'ja';
   try{
     if(k==='rates') return JSON.parse(v).map(([f,a,i,w])=>(f?'ab '+lgDatum(f)+': ':'')+fmtN(a,w)+' '+(INTERVALS[i]||i)).join('; ');
@@ -4240,7 +4284,7 @@ function importBundle(obj){
     const dc=db.costCenters.find(x=>nrm(x.name)===nrm(k.name))||(pr?db.costCenters.find(x=>x.propertyId===pr.id):null); if(dc){ if(k.id) mapC[k.id]=dc.id; return; }
     const kind=CC_KINDS[k.kind]?k.kind:(pr?'immobilie':'sonstiges');
     const kid=uid(); if(k.id) mapC[k.id]=kid;
-    db.costCenters.push({ id:kid, name:n(k.name), kind, propertyId:pr?pr.id:'', color:/^#[0-9a-f]{6}$/i.test(n(k.color))?n(k.color):ccNextColor(db), currency:k.currency==='CHF'?'CHF':(k.currency==='EUR'?'EUR':''), keywords:n(k.keywords), notes:n(k.notes), archived:!!k.archived });
+    db.costCenters.push({ id:kid, name:n(k.name), kind, propertyId:pr?pr.id:'', color:ccFarbeOk(n(k.color))?n(k.color):ccNextColor(db,kind), currency:k.currency==='CHF'?'CHF':(k.currency==='EUR'?'EUR':''), keywords:n(k.keywords), notes:n(k.notes), archived:!!k.archived });
     c.costCenters++;
   });
   ccEnsureProperties(db);
@@ -4371,7 +4415,26 @@ function loadDemo(){
    ===================================================================== */
 const CC_KINDS={ immobilie:'Immobilie', beruf:'Beruf', haushalt:'Haushalt / privat', projekt:'Vorhaben', sonstiges:'Sonstiges' };
 const CC_KIND_TAX={ immobilie:'vermietung', beruf:'beruf', haushalt:'privat', projekt:'', sonstiges:'' };
-const CC_COLORS=['#0f766e','#9c7b3c','#1f6feb','#b45309','#7c3aed','#be185d','#15803d','#64748b'];
+/* Zugehörigkeit auf einen Blick. Die Farbfamilie zeigt den Bereich (Vermietung grün, Beruf blau, Privat violett), der Farbton die einzelne Kostenstelle
+   bzw. Immobilie. Die Farbe steht fest beim Eintrag (costCenters.color) und wechselt nicht mit der Reihenfolge. Dazu gehören immer das Zeichen des
+   Bereichs und der Name. Die Farben für bezahlt, offen und überfällig kommen hier nicht vor. „Beleg" (erfassen.html) hat dieselbe Tafel. */
+const CC_TOENE={
+  immobilie:[["#047030","Tannengrün"],["#949904","Limette"],["#049988","Seegrün"],["#2f4210","Moosgrün"],["#43923d","Grasgrün"]],
+  beruf:[["#2f6fd6","Blau"],["#142463","Nachtblau"],["#5599d3","Himmelblau"]],
+  haushalt:[["#713499","Violett"],["#a068ae","Flieder"],["#5c1a4b","Pflaume"]],
+  projekt:[["#b8147a","Magenta"],["#5f3d30","Umbra"]],
+  sonstiges:[["#556070","Schiefer"],["#33373f","Graphit"]]
+};
+const CC_ZEICHEN={
+  immobilie:'<path d="M12 3 2.6 11.2h2.9V20h4.7v-5.4h3.6V20h4.7v-8.8h2.9z"/>',
+  beruf:'<path fill-rule="evenodd" d="M9.2 4h5.6a1.7 1.7 0 0 1 1.7 1.7v1.8h3a1.8 1.8 0 0 1 1.8 1.8v3.4H2.7V9.3a1.8 1.8 0 0 1 1.8-1.8h3V5.7A1.7 1.7 0 0 1 9.2 4zm.3 2v1.5h5V6zM2.7 14.3h7v1.9h4.6v-1.9h7v3.4a1.8 1.8 0 0 1-1.8 1.8h-15a1.8 1.8 0 0 1-1.8-1.8z"/>',
+  haushalt:'<path d="M12 3.4a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zM3.6 20.6c0-4.4 3.7-6.9 8.4-6.9s8.4 2.5 8.4 6.9z"/>',
+  projekt:'<path d="M4.8 3h2.1v18H4.8zM8.2 4.1h11.9l-3.3 4.7 3.3 4.7H8.2z"/>',
+  sonstiges:'<path d="M5.2 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm6.8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm6.8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>'
+};
+const CC_BEREICH={ immobilie:'Vermietung', beruf:'Beruf', haushalt:'Privat', projekt:'Vorhaben', sonstiges:'Sonstiges' };
+/* Farben bis Version 30.12.2026 (3): der Reihe nach vergeben, ohne Bezug zum Bereich. Wer noch eine davon hat, bekommt eine aus der Tafel */
+const CC_ALTFARBEN=['#0f766e','#9c7b3c','#1f6feb','#b45309','#7c3aed','#be185d','#15803d','#64748b'];
 const PRJ_STATUS={ geplant:'Geplant', aktiv:'Aktiv', abgeschlossen:'Abgeschlossen' };
 const INBOX_SRC={ ordner:'Ordner-Import', datei:'Dateiauswahl', drop:'Drag & Drop', paste:'Einfügen (⌘V)', kamera:'iPhone-Kamera' };
 const IB_PDF_MAX=15*1024*1024;
@@ -4391,19 +4454,44 @@ function ccName(id){ const c=ccById(id); return c?c.name:''; }
 function prjName(id){ const p=prjById(id); return p?p.name:''; }
 function ccForProperty(pid){ return pid?((db.costCenters||[]).find(c=>c.propertyId===pid)||null):null; }
 function ccGuessCur(p){ const a=String((p&&p.address)||''); if(/\bCH[- ]?\d{4}\b|schweiz|switzerland|suisse/i.test(a)) return 'CHF'; if(/\b\d{5}\b/.test(a)) return 'EUR'; if(/\b\d{4}\b/.test(a)) return 'CHF'; return 'EUR'; }
-function ccNextColor(d){ const list=(d&&d.costCenters)||[]; const used=new Set(list.map(c=>c.color)); return CC_COLORS.find(c=>!used.has(c))||CC_COLORS[list.length%CC_COLORS.length]; }
+function ccFarbeOk(f){ return typeof f==='string'&&/^#[0-9a-f]{6}$/i.test(f)&&!CC_ALTFARBEN.includes(f.toLowerCase()); }
+function ccFarbe(c){ return c&&ccFarbeOk(c.color)?c.color:'#556070'; }
+function ccTonName(f){ for(const T of Object.values(CC_TOENE)){ const t=T.find(x=>x[0]===String(f).toLowerCase()); if(t) return t[1]; } return ''; }
+/* Der im Bereich am wenigsten benutzte Ton, bei Gleichstand der vordere. Archivierte zählen nicht mit */
+function ccNextColor(d,kind){ const T=(CC_TOENE[kind]||CC_TOENE.sonstiges).map(t=>t[0]), L=((d&&d.costCenters)||[]).filter(c=>!c.archived).map(c=>String(c.color).toLowerCase()), n=T.map(t=>L.filter(f=>f===t).length); return T[n.indexOf(Math.min(...n))]; }
+/* Alte und fehlende Farben ersetzen: erst die aktiven Kostenstellen in ihrer Reihenfolge, dann die archivierten. „Beleg" rechnet genauso */
+function ccFarbenNeu(d){ const N=d.costCenters.filter(c=>!ccFarbeOk(c.color)); N.forEach(c=>{ c.color=''; }); [...N.filter(c=>!c.archived),...N.filter(c=>c.archived)].forEach(c=>{ c.color=ccNextColor(d,c.kind); }); }
+function zgBild(kind){ return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${CC_ZEICHEN[kind]||CC_ZEICHEN.sonstiges}</svg>`; }
+/* Farbiges Feld mit Zeichen. Größe: ohne Angabe 18 px, 's' klein in Textzeilen, 'l' groß am Zeilenanfang */
+function zg(c,g){ return c?`<i class="zg${g?' '+g:''}" style="background:${ccFarbe(c)}">${zgBild(c.kind)}</i>`:''; }
+function zgId(id,g){ return zg(ccById(id),g); }
+function zgOhne(g){ return `<i class="zg ohne${g?' '+g:''}"></i>`; }
+/* Immobilie: Farbe ihrer Kostenstelle. Ohne Kostenstelle grau mit Haus */
+function zgProp(pid,g){ return propById(pid)?zg(ccForProperty(pid)||{kind:'immobilie'},g):''; }
+function zgArt(kind){ return ccList().find(c=>c.kind===kind)||{kind,color:CC_TOENE[kind][0][0]}; }
+/* Auswahlfelder: farbige Kante zeigt, was gewählt ist */
+function zgKante(id){ const c=ccById(id)||ccForProperty(id); return c?'border-left:7px solid '+ccFarbe(c):''; }
+function zgFelder(){ document.querySelectorAll('#tx_cc,#tx_prop,#ib_cc,#pj_cc,#tr_prop,#ls_prop,#cc_prop,#gd_pcc').forEach(e=>{ const c=ccById(e.value)||ccForProperty(e.value); e.style.borderLeft=c?'7px solid '+ccFarbe(c):''; }); }
+document.addEventListener('change',zgFelder);
+/* Farbwahl im Dialog: alle Töne, nach Bereichen gruppiert. Eine eigene Farbe (z. B. aus einem Import) bleibt als letztes Feld wählbar */
+let _ccEigen=false;
+function ccFarbwahl(f){ const feld=(h,n)=>`<label class="cc-col" title="${n}"><input type="radio" name="cc_color" value="${h}" aria-label="${n}" ${h===String(f).toLowerCase()?'checked':''} onchange="_ccEigen=true"><span style="background:${h}"></span></label>`, fam=(l,h)=>`<div class="cc-fam"><small>${l}</small><div>${h}</div></div>`;
+  return `<div class="fg"><label>Farbe</label><div class="cc-colors" role="radiogroup" aria-label="Farbe">${Object.keys(CC_TOENE).map(k=>fam(CC_BEREICH[k],CC_TOENE[k].map(t=>feld(t[0],t[1])).join(''))).join('')}${ccTonName(f)?'':fam('Eigene',feld(String(f).toLowerCase(),'eigene Farbe'))}</div></div>`; }
+function ccFarbeGewaehlt(){ const e=document.querySelector('input[name=cc_color]:checked'); return e&&/^#[0-9a-f]{6}$/i.test(e.value)?e.value:''; }
+/* Art geändert: Farbe aus dem neuen Bereich vorschlagen, solange keine von Hand gewählt wurde */
+function ccArtGewaehlt(id){ if(_ccEigen) return; const k=val('cc_kind'), c=ccById(id), f=c&&c.kind===k?c.color:ccNextColor({costCenters:(db.costCenters||[]).filter(x=>x.id!==id)},k), e=[...document.querySelectorAll('input[name=cc_color]')].find(x=>x.value===String(f).toLowerCase()); if(e) e.checked=true; }
 function ccEnsureProperties(d){
   const dismissed=new Set((d.settings&&d.settings.ccDismissed)||[]);
   (d.properties||[]).forEach(p=>{
     if(!p||!p.id||dismissed.has(p.id)) return;
     if(d.costCenters.some(c=>c.propertyId===p.id)) return;
-    d.costCenters.push({ id:uid(), name:p.name||'Immobilie', kind:'immobilie', propertyId:p.id, color:ccNextColor(d), currency:ccGuessCur(p), keywords:'', notes:'', archived:false });
+    d.costCenters.push({ id:uid(), name:p.name||'Immobilie', kind:'immobilie', propertyId:p.id, color:ccNextColor(d,'immobilie'), currency:ccGuessCur(p), keywords:'', notes:'', archived:false });
   });
 }
 function ccSeed(d){
   ccEnsureProperties(d);
-  if(!d.costCenters.some(c=>c.kind==='beruf')) d.costCenters.push({ id:uid(), name:'Beruf', kind:'beruf', propertyId:'', color:ccNextColor(d), currency:'CHF', keywords:'Fortbildung, Weiterbildung, Kongress, Symposium, Seminar, Workshop, Fachbuch, Fachliteratur, Fachgesellschaft, Teilnahmegebühr, FMH, SIWF, MEBEKO, Ärztekammer', notes:'', archived:false });
-  if(!d.costCenters.some(c=>c.kind==='haushalt')) d.costCenters.push({ id:uid(), name:'Haushalt', kind:'haushalt', propertyId:'', color:ccNextColor(d), currency:'CHF', keywords:'Migros, Coop, Denner, Volg, Aldi, Lidl, Edeka, Rewe, Kaufland, Rossmann, dm-drogerie markt', notes:'', archived:false });
+  if(!d.costCenters.some(c=>c.kind==='beruf')) d.costCenters.push({ id:uid(), name:'Beruf', kind:'beruf', propertyId:'', color:ccNextColor(d,'beruf'), currency:'CHF', keywords:'Fortbildung, Weiterbildung, Kongress, Symposium, Seminar, Workshop, Fachbuch, Fachliteratur, Fachgesellschaft, Teilnahmegebühr, FMH, SIWF, MEBEKO, Ärztekammer', notes:'', archived:false });
+  if(!d.costCenters.some(c=>c.kind==='haushalt')) d.costCenters.push({ id:uid(), name:'Haushalt', kind:'haushalt', propertyId:'', color:ccNextColor(d,'haushalt'), currency:'CHF', keywords:'Migros, Coop, Denner, Volg, Aldi, Lidl, Edeka, Rewe, Kaufland, Rossmann, dm-drogerie markt', notes:'', archived:false });
 }
 /* Wird aus migrate() aufgerufen */
 function migrateLedger(d){
@@ -4418,7 +4506,8 @@ function migrateLedger(d){
   [...(d.insurances||[]),...(d.contracts||[])].forEach(x=>{ if(!Array.isArray(x.attachments)) x.attachments=[]; });
   if(!Array.isArray(d.settings.ccDismissed)) d.settings.ccDismissed=[];
   d.costCenters=d.costCenters.filter(c=>c&&typeof c==='object');
-  d.costCenters.forEach(c=>{ if(!c.id)c.id=uid(); c.name=String(c.name||'Kostenstelle'); if(!CC_KINDS[c.kind])c.kind='sonstiges'; if(c.propertyId==null)c.propertyId=''; if(!c.color)c.color=ccNextColor(d); if(c.currency!=='CHF'&&c.currency!=='EUR')c.currency=''; if(c.keywords==null)c.keywords=''; if(c.notes==null)c.notes=''; c.archived=!!c.archived; });
+  d.costCenters.forEach(c=>{ if(!c.id)c.id=uid(); c.name=String(c.name||'Kostenstelle'); if(!CC_KINDS[c.kind])c.kind='sonstiges'; if(c.propertyId==null)c.propertyId=''; if(c.currency!=='CHF'&&c.currency!=='EUR')c.currency=''; if(c.keywords==null)c.keywords=''; if(c.notes==null)c.notes=''; c.archived=!!c.archived; });
+  ccFarbenNeu(d);
   if(!d.settings.ccSeeded){ ccSeed(d); d.settings.ccSeeded=true; } else ccEnsureProperties(d);
   d.projects=d.projects.filter(p=>p&&typeof p==='object');
   d.projects.forEach(p=>{ if(!p.id)p.id=uid(); p.name=String(p.name||'Projekt'); if(!PRJ_STATUS[p.status])p.status='aktiv'; if(p.currency!=='CHF'&&p.currency!=='EUR')p.currency='EUR'; if(p.costCenterId==null||(p.costCenterId&&!d.costCenters.some(c=>c.id===p.costCenterId)))p.costCenterId=''; ['start','end','notes'].forEach(k=>{ if(p[k]==null)p[k]=''; }); p.budget=+p.budget||0; });
@@ -4451,8 +4540,8 @@ function prjOptionsHTML(ccId,sel){
   const pool=(db.projects||[]).filter(p=>(p.status!=='abgeschlossen'||p.id===sel)&&(!ccId||!p.costCenterId||p.costCenterId===ccId||p.id===sel));
   return `<option value="">— kein Projekt —</option>`+pool.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}${p.costCenterId&&p.costCenterId!==ccId?' ('+esc(ccName(p.costCenterId))+')':''}${p.status==='abgeschlossen'?' – abgeschlossen':''}</option>`).join('');
 }
-function ccTag(id){ const c=ccById(id); return c?`<span class="tag"><i class="cc-dot" style="background:${c.color}"></i>${esc(c.name)}</span>`:''; }
-function prjTag(id){ const p=prjById(id); return p?`<span class="tag gold">${esc(p.name)}</span>`:''; }
+function ccTag(id){ const c=ccById(id); return c?`<span class="tag zt" style="background:${ccFarbe(c)}21">${zg(c)}${esc(c.name)}</span>`:''; }
+function prjTag(id){ const p=prjById(id), f=p&&ccById(p.costCenterId)?ccFarbe(ccById(p.costCenterId)):'#7f8f99'; return p?`<span class="tag zp" style="box-shadow:inset 0 0 0 1.5px ${f}"><svg viewBox="0 0 24 24" style="fill:${f}" aria-hidden="true">${CC_ZEICHEN.projekt}</svg>${esc(p.name)}</span>`:''; }
 
 /* ---------- Händler-Gedächtnis ---------- */
 function ibVendorKey(v){ const n=nrm(v).replace(/\b(gmbh|ag|sa|sarl|kg|ohg|gbr|ek|e k|ug|ltd|inc|co|und|filiale|schweiz|deutschland|online|shop)\b/g,' ').replace(/\b\d+\b/g,' ').replace(/\s+/g,' ').trim(); return n?('v:'+n.split(' ').slice(0,3).join(' ')):''; }
@@ -4912,6 +5001,13 @@ function dlDatumRat(L,datum,heute){ if(datum&&datum<=heute) return ''; const J=+
 function dlStreit(list,alle){ const B=list[0]; if(!B||B.k!=='tot') return null; const C=list.slice(1,8).find(x=>x.k==='tot'&&x.s>=20&&dlEineZiffer(x.v,B.v)); if(!C) return null;
   const steuer=v=>(alle||list).some(u=>u!==B&&u!==C&&[0.19,0.07,0.2,0.1,0.081,0.077,0.026,0.025].some(q=>Math.abs(u.v-v*q/(1+q))<0.0101&&u.v>=0.05)), b=steuer(B.v), c=steuer(C.v); if(b!==c) return {sieger:b?B:C,sicher:true}; const summe=x=>/summe|total|gesamt/i.test(x.label||''); return {sieger:summe(C)&&!summe(B)?C:B,sicher:false}; }
 
+/* Passt die Summe zum übrigen Beleg? „19,35" statt „79,35" fällt auf, wenn ein einzelner Posten darüber teurer ist (außer die Summe steht mehrfach gleich da) oder die Zahlungszeile bis auf eine Ziffer gleich lautet.
+   Texterkennung liest das Komma dort gern als Doppelpunkt: „Kartenzahlung 79:35" */
+function dlUnstimmig(L,B){ const n=B.t.r, seite=L.rows[n]?L.rows[n].p:1; if(B.n<2&&L.rows.slice(0,n).some(r=>r.p===seite&&!/gegeben|erhalten|r(?:ü|u)ckgeld|guthaben|saldo|punkte|statt|uvp|rabatt|gespart|\bbar\b/i.test(r.t)&&r.cells.some(c=>dlGeld(c.s).some(g=>!g.neg&&!g.ganz&&g.v>B.v+.004)))) return true;
+  /* Mit Karte wird genau die Summe bezahlt. „79:35" zählt als Betrag, wenn es keine Uhrzeit sein kann */
+  return L.rows.some(r=>{ if(!/zahlung|karte|girocard|visa|master|maestro|summe|gesamt|total|\bbar\b/i.test(r.t)||/\buhr\b/i.test(r.t)) return false; const karte=/karten?zahlung|kreditkarte|girocard|\bec\b|visa|master ?card|maestro/i.test(r.t);
+    if(karte&&r.cells.some(c=>dlGeld(c.s).some(g=>!g.neg&&!g.ganz&&Math.abs(g.v-B.v)>.004))) return true;
+    return (r.t.match(/(?:^|\s)\d{1,4}[:;]\d\d(?=\s|$)/g)||[]).some(z=>{ const [h,m]=z.trim().split(/[:;]/).map(Number), v=h+m/100; return dlEineZiffer(v,B.v)||karte&&(h>23||m>59)&&Math.abs(v-B.v)>.004; }); }); }
 /* Wie brauchbar ist ein Leseergebnis? Zählt gefundene Angaben, sichere mehr als unsichere */
 function dlGuete(t){ if(!t) return 0; const un=t.unsicher||[], p=t.pol||t.con, w=(da,k,u,v)=>da?(u.includes(k)?v/2:v):0; let g=w(t.date,'date',un,1)+w(t.vendor,'vendor',un,1); if(p){ const pu=p.unsicher||[]; g+=1+((p.premium||p.cost)>0?(pu.includes('premium')||pu.includes('cost')?2:3):0)+(p.policyNo||p.number?1.5:0); } else if(t.amount>0) g+=(!un.includes('amount')?3:t.bn>1?2.25:1.5)*(t.bs>=34?1:.7); return g; }
 /* Zwei Lesungen desselben Dokuments: Widersprechen sie sich beim Betrag, muss er geprüft werden. Stimmen sie überein und eine ist sicher, gilt er als sicher */
@@ -4936,6 +5032,7 @@ function dlLies(L,o){
   if(B&&B.q<70&&!B.probe&&!un.includes('amount')) un.push('amount');
   if(B&&L.ocr&&art.ziel==='beleg'&&B.t&&B.t.g.ganz&&!un.includes('amount')) un.push('amount'); /* „SUMME EUR 9“: Von 99,70 blieb ein Bruchstück. Auf Belegen stehen Cent */
   if(B&&L.ocr&&art.ziel==='beleg'&&!un.includes('amount')&&!/summe|gesamt|total|betrag|zahlen/i.test(B.label||'')&&L.rows.some(r=>/^(?:summe|gesamt(?:summe|betrag)?|total|endbetrag|zu zahlen)(?: ?(?:eur|€|chf))?:?$/i.test(r.cells[0].s)&&!r.cells.some(c=>dlGeld(c.s).length))) un.push('amount'); /* Summenzeile ohne lesbaren Betrag: Was dafür einspringt, muss geprüft werden */ if(D[0]&&D[0].q<70&&!un.includes('date')) un.push('date');
+  if(B&&B.t&&L.ocr&&art.ziel==='beleg'&&!un.includes('amount')&&!(streit&&streit.sicher)&&dlUnstimmig(L,B)) un.push('amount');
   const rn=nummern.find(x=>x.k==='rnr'), nn=rn||nummern.find(x=>x.k==='bnr')||null; const ibm=(txt.toUpperCase().match(/\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,4})?\b/g)||[]).map(s=>s.replace(/\s/g,'')); const iban=ibm.find(ibIbanValid)||'';
   const fa=dlFinde(L,['fal'],dlHolDatum,{unten:2,weit:12}).sort((a,b)=>a.wo-b.wo)[0];
   const erg={ art, currency, dueDate:fa&&fa.v>=(datum||'')?fa.v:'', amount:B&&B.s>-10?B.v:0, bs:B?B.s:0, bn:B?B.n:0, date:datum, vendor, firma, invoiceNo:nn?nn.v:'', invoiceArt:nn?nn.art:'', iban, title, subj, nummern, doms:ab.doms.map(d=>d.d), kenn, gelernt:!!mem, fremd:fremd>chf+eur?'Fremdwährung':'', unsicher:un,
@@ -5005,6 +5102,10 @@ function ibXmlText(xml){ return xDecode(String(xml||'').replace(/<\?[\s\S]*?\?>/
 function dataURLToBytes(u){ const b64=String(u).split(',')[1]||''; const bin=atob(b64); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
 function dataURLText(u){ const s=String(u); const i=s.indexOf(','); const meta=s.slice(0,i), body=s.slice(i+1); if(/;base64/i.test(meta)) return new TextDecoder('utf-8').decode(dataURLToBytes(s)); try{ return decodeURIComponent(body); }catch(e){ return body; } }
 async function ibPdfOpen(data){ const pdfjs=await ensurePdfjs(); return await pdfjs.getDocument({data:dataURLToBytes(data),isEvalSupported:false}).promise; }
+/* „Beleg" lässt rund um den Zettel einen Streifen Tisch stehen und schickt mit, wie breit er ist (oben, rechts, unten, links). Die Texterkennung liest nur innerhalb davon, gespeichert bleibt das ganze Bild */
+function ibOhneStreifen(cv,s){ if(!s) return cv; const x=Math.round(cv.width*s[3]), y=Math.round(cv.height*s[0]), b=Math.round(cv.width*(1-s[1]))-x, h=Math.round(cv.height*(1-s[2]))-y; if(b<40||h<40) return cv; const c=document.createElement('canvas'); c.width=b; c.height=h; c.getContext('2d').drawImage(cv,x,y,b,h,0,0,b,h); return c; }
+/* Der Streifen nimmt Platz weg. Damit die Schrift genauso groß ankommt wie ohne ihn, wird die Seite entsprechend größer gezeichnet */
+async function ibNurPapier(pdf,i,s){ const f=s?1/(1-Math.max(s[0]+s[2],s[1]+s[3])):1; return ibOhneStreifen(await ibPdfRender(pdf,i,3*f,2600*f),s); }
 async function ibPdfRender(pdf,pageNo,scale,maxPx){
   const page=await pdf.getPage(pageNo); let vp=page.getViewport({scale});
   if(maxPx&&Math.max(vp.width,vp.height)>maxPx) vp=page.getViewport({scale:scale*maxPx/Math.max(vp.width,vp.height)});
@@ -5137,6 +5238,7 @@ function ibParseSidecarJSON(txt){
   const ss=pick('stundensatz','rate'); if(ss!=null) r.rate=+String(ss).replace(',','.')||0;
   const tk=pick('tatigkeit','taetigkeit','tatigkeiten','work'); if(tk) r.work=String(tk).slice(0,200);
   const src=pick('qulle','quelle','source'); if(src&&/hauptbuch erfassen/i.test(String(src))) r.fromApp=true;
+  if(r.fromApp&&Array.isArray(flat.streifen)) r.streifen=flat.streifen.slice(0,40).map(s=>Array.isArray(s)&&s.length===4&&s.every(v=>typeof v==='number'&&v>=0&&v<=.4)&&s[0]+s[2]<.7&&s[1]+s[3]<.7?s:null);
   if(r.fromApp&&!r.amount&&!flat.beleg) delete r.currency; /* ältere iPhone-Fassung: schickte ohne Betrag die Währung der Kostenstelle mit und überstimmte damit den Bon */
   return r;
 }
@@ -5173,7 +5275,7 @@ async function ibAnalyzeData(data,kind,o){
       say('Suche QR-Code …'); let qr=await ibScanQR(cv);
       if(!qr&&pages>1){ try{ qr=await ibScanQR(await ibPdfRender(pdf,pages,2,2000)); }catch(e){} }
       if(qr){ parts.push(Object.assign({w:4,src:'qr'},qr)); methods.push(qr.kind==='qrbill'?'Swiss QR-Rechnung':'GiroCode (QR)'); iban=qr.iban||''; }
-      if(!text){ say('Texterkennung …'); await ocr(i=>ibPdfRender(pdf,i,3,2600),Math.min(pages,4)); }
+      if(!text){ say('Texterkennung …'); const st=cap&&cap.streifen||[]; await ocr(i=>ibNurPapier(pdf,i,st[i-1]),Math.min(pages,4)); }
     } finally { try{ pdf.destroy(); }catch(e){} }
   } else if(kind==='image'){
     const img=await ibLoadImage(data); const cv=ibCanvasFrom(img,2600); thumbCv=cv;
@@ -5704,11 +5806,11 @@ function ibCcChanged(){
   const it=ibItem(_ibRev&&_ibRev.id);
   if(cc&&cc.currency&&it&&!(it.ex&&it.ex.currency)){ const ce=document.getElementById('ib_cur'); if(ce) ce.value=cc.currency; }
   if(cc&&_ibRev&&!_ibRev.catTouched){ const t=CC_KIND_TAX[cc.kind]; const ce=document.getElementById('ib_cat'); if(t&&ce) ce.value=t; }
-  ibUmlVis();
+  ibUmlVis(); zgFelder();
 }
 function ibPrjChanged(){ const p=prjById(val('ib_prj')); const ce=document.getElementById('ib_cc'); if(p&&p.costCenterId&&ce&&ce.value!==p.costCenterId){ ce.value=p.costCenterId; ibCcChanged(); const pe=document.getElementById('ib_prj'); if(pe) pe.value=p.id; } }
 function ibToggleNew(w){ const el=document.getElementById(w==='cc'?'ib_newcc':'ib_newprj'); if(!el) return; el.hidden=!el.hidden; if(!el.hidden){ const i=el.querySelector('input'); if(i) i.focus(); } }
-function ibCreateCc(){ const name=val('ib_newcc_name'); if(!name){ toast('Bitte einen Namen eingeben','warn'); return; } const kind=CC_KINDS[val('ib_newcc_kind')]?val('ib_newcc_kind'):'sonstiges'; const c={ id:uid(), name, kind, propertyId:'', color:ccNextColor(db), currency:val('ib_cur')||baseCur(), keywords:'', notes:'', archived:false }; db.costCenters.push(c); save(); const ce=document.getElementById('ib_cc'); if(ce){ ce.innerHTML=ccOptionsHTML(c.id); } document.getElementById('ib_newcc').hidden=true; ibCcChanged(); toast('Kostenstelle „'+name+'" angelegt'); }
+function ibCreateCc(){ const name=val('ib_newcc_name'); if(!name){ toast('Bitte einen Namen eingeben','warn'); return; } const kind=CC_KINDS[val('ib_newcc_kind')]?val('ib_newcc_kind'):'sonstiges'; const c={ id:uid(), name, kind, propertyId:'', color:ccNextColor(db,kind), currency:val('ib_cur')||baseCur(), keywords:'', notes:'', archived:false }; db.costCenters.push(c); save(); const ce=document.getElementById('ib_cc'); if(ce){ ce.innerHTML=ccOptionsHTML(c.id); } document.getElementById('ib_newcc').hidden=true; ibCcChanged(); toast('Kostenstelle „'+name+'" angelegt'); }
 function ibCreatePrj(){ const name=val('ib_newprj_name'); if(!name){ toast('Bitte einen Projektnamen eingeben','warn'); return; } const ccId=val('ib_cc'); const p={ id:uid(), name, costCenterId:ccId, status:'aktiv', budget:0, currency:val('ib_cur')||baseCur(), start:'', end:'', notes:'' }; db.projects.push(p); save(); const pe=document.getElementById('ib_prj'); if(pe) pe.innerHTML=prjOptionsHTML(ccId,p.id); document.getElementById('ib_newprj').hidden=true; toast('Projekt „'+name+'" angelegt'); }
 async function ibLoadPreview(it){
   const box=document.getElementById('ibPrev'); if(!box) return;
@@ -5773,7 +5875,7 @@ function viewKostenstellen(){
     const ds=docs.filter(d=>d.costCenterId===c.id); const inc=sumByCur(ds.filter(d=>d.category==='einnahme')); const np=prjs.filter(p=>p.costCenterId===c.id&&p.status!=='abgeschlossen').length;
     const prop=c.propertyId?(db.properties||[]).find(p=>p.id===c.propertyId):null;
     return `<div class="icard${c.archived?' expired':''}">
-      <div class="icard-top"><div class="icard-ico" style="background:${c.color}1f;color:${c.color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></div>
+      <div class="icard-top"><div class="icard-ico zk" style="background:${ccFarbe(c)}">${zgBild(c.kind)}</div>
         <div class="ti"><div class="typ">${esc(CC_KINDS[c.kind]||'')}${c.archived?' · archiviert':''}</div><div class="pv">${esc(c.name)}</div></div></div>
       <div class="icard-body">
         <div class="kv"><span class="k">Belege ${y==='all'?'gesamt':y}</span><span class="v">${ds.length}</span></div>
@@ -5796,10 +5898,10 @@ function viewKostenstellen(){
     const a=prjActual(p); const yd=docs.filter(d=>d.projectId===p.id); const b=+p.budget||0; const pct=b>0?Math.min(100,a.total/b*100):0; const over=b>0&&a.total>b;
     const st={aktiv:'accent',geplant:'muted',abgeschlossen:'pos'}[p.status]||'muted';
     return `<div class="icard${p.status==='abgeschlossen'?' expired':''}">
-      <div class="icard-top"><div class="icard-ico" style="background:#f4eddc;color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5.5a1 1 0 0 1 1.5-.9L12 8l6.5-3.4A1 1 0 0 1 20 5.5V17"/><path d="M4 20h16"/></svg></div>
+      <div class="icard-top"><div class="icard-ico zk" style="background:${ccFarbe(ccById(p.costCenterId))}">${zgBild('projekt')}</div>
         <div class="ti"><div class="typ">Projekt · <span class="tag ${st}" style="font-size:.66rem;padding:1px 7px">${PRJ_STATUS[p.status]||p.status}</span></div><div class="pv">${esc(p.name)}</div></div></div>
       <div class="icard-body">
-        <div class="kv"><span class="k">Kostenstelle</span><span class="v">${p.costCenterId?esc(ccName(p.costCenterId)):'übergreifend'}</span></div>
+        <div class="kv"><span class="k">Kostenstelle</span><span class="v">${p.costCenterId?zgId(p.costCenterId,'s')+esc(ccName(p.costCenterId)):'übergreifend'}</span></div>
         ${(p.start||p.end)?`<div class="kv"><span class="k">Zeitraum</span><span class="v">${p.start?fmtDate(p.start):'…'} – ${p.end?fmtDate(p.end):'offen'}</span></div>`:''}
         <div class="kv"><span class="k">Ist gesamt (${a.count} ${a.count===1?'Beleg':'Belege'})</span><span class="v" style="font-weight:600">${fmtN(a.total,p.currency)}${a.mixed?' <span title="inkl. umgerechneter Beträge (Kurs aus Einstellungen)">≈</span>':''}</span></div>
         ${y!=='all'&&yd.length!==a.count?`<div class="kv"><span class="k">davon ${y}</span><span class="v">${fmtSums(costSum(yd))}</span></div>`:''}
@@ -5820,25 +5922,22 @@ function viewKostenstellen(){
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px">${yearSel}<span style="flex:1"></span>${(db.inbox||[]).length?`<button class="btn ghost sm" onclick="go('eingang')">${(db.inbox||[]).length} im Beleg-Eingang</button>`:''}</div>
   ${noCc.length?`<div class="ib-warn" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span><b>${noCc.length} ${noCc.length===1?'Beleg':'Belege'} ohne Kostenstelle</b> (${fmtSums(costSum(noCc))})</span><button class="btn ghost sm" onclick="showDocs({cc:'none',year:'${y}'})">anzeigen &amp; zuordnen</button></div>`:''}
-  <div class="nav-label" style="margin:6px 2px 8px">Kostenstellen</div>
-  ${act.length?`<div class="cardgrid">${act.map(ccCard).join('')}</div>`:empty('chart','Noch keine Kostenstellen','Kostenstellen bündeln Belege nach Herkunft – z. B. je Mietobjekt, Beruf und Haushalt. Die Auswertung zeigt Kosten pro Jahr, der Eingang schlägt sie automatisch vor.','openCostCenter()','Kostenstelle anlegen')}
-  <div class="nav-label" style="margin:22px 2px 8px">Projekte</div>
+  ${act.length?Object.keys(CC_BEREICH).map(k=>{ const G=act.filter(c=>c.kind===k); return G.length?`<div class="zg-h">${CC_BEREICH[k]}<span>${G.length===1?'1 Kostenstelle':G.length+' Kostenstellen'}</span></div><div class="cardgrid">${G.map(ccCard).join('')}</div>`:''; }).join(''):empty('chart','Noch keine Kostenstellen','Kostenstellen bündeln Belege nach Herkunft – z. B. je Mietobjekt, Beruf und Haushalt. Die Auswertung zeigt Kosten pro Jahr, der Eingang schlägt sie automatisch vor.','openCostCenter()','Kostenstelle anlegen')}
+  <div class="zg-h" style="margin-top:28px">Projekte<span>in der Farbe ihrer Kostenstelle</span></div>
   ${prjs.length?`<div class="cardgrid">${prjs.map(prjCard).join('')}</div>`:`<div class="icard-note" style="margin-bottom:10px">Projekte fassen zusammengehörige Ausgaben über Jahresgrenzen hinweg zusammen – z. B. eine Sanierung, eine Anschaffung oder einen Kongress – optional mit Budget. <a href="#" onclick="event.preventDefault();openProject()">Erstes Projekt anlegen</a></div>`}
-  ${arch.length?`<div class="nav-label" style="margin:22px 2px 8px">Archiviert</div><div class="cardgrid">${arch.map(ccCard).join('')}</div>`:''}`;
+  ${arch.length?`<div class="zg-h" style="margin-top:28px">Archiviert</div><div class="cardgrid">${arch.map(ccCard).join('')}</div>`:''}`;
 }
 function openCostCenter(id){
-  const d=id?ccById(id):{kind:'sonstiges',currency:baseCur(),color:ccNextColor(db)}; if(!d) return;
+  const d=id?ccById(id):{kind:'sonstiges',currency:baseCur(),color:ccNextColor(db,'sonstiges')}; if(!d) return; _ccEigen=false;
   const propOpts=[['','— keine —']].concat((db.properties||[]).map(p=>[p.id,p.name]));
   openModal(modalShell(id?'Kostenstelle bearbeiten':'Kostenstelle anlegen',`
     ${field('cc_name','Bezeichnung',d.name,{ph:'z. B. Mühlenstraße 7 · Beruf · Haushalt · Fahrzeug'})}
     <div class="fg-row">
-      ${field('cc_kind','Art',d.kind||'sonstiges',{type:'select',options:Object.entries(CC_KINDS)})}
+      ${field('cc_kind','Art',d.kind||'sonstiges',{type:'select',options:Object.entries(CC_KINDS),onchange:`ccArtGewaehlt('${id||''}')`})}
       ${field('cc_cur','Standardwährung',d.currency||baseCur(),{type:'select',options:CUR_OPTS})}
     </div>
-    <div class="fg-row">
-      ${field('cc_prop','Verknüpfte Immobilie',d.propertyId||'',{type:'select',options:propOpts,hint:'nur bei Art „Immobilie"'})}
-      <div class="fg"><label>Farbe</label><div class="cc-colors">${CC_COLORS.map(c=>`<label class="cc-col"><input type="radio" name="cc_color" value="${c}" ${d.color===c?'checked':''}><span style="background:${c}"></span></label>`).join('')}</div></div>
-    </div>
+    ${field('cc_prop','Verknüpfte Immobilie',d.propertyId||'',{type:'select',options:propOpts,hint:'nur bei Art „Immobilie"'})}
+    ${ccFarbwahl(ccFarbe(d))}
     ${field('cc_kw','Stichwörter für den automatischen Vorschlag',d.keywords,{type:'textarea',ph:'Komma-getrennt, z. B. Name des Handwerkers, Mieter, Objektadresse'})}
     <div class="icard-note">Kommt eines dieser Wörter im erkannten Belegtext vor, schlägt der Eingang diese Kostenstelle vor. Bei Immobilien zählen Name und Straße automatisch. Zusätzlich merkt sich die App, welche Kostenstelle du welchem Händler zugeordnet hast.</div>
     ${field('cc_notes','Notiz',d.notes,{type:'textarea'})}
@@ -5848,8 +5947,7 @@ function openCostCenter(id){
 function saveCostCenter(id){
   const name=val('cc_name'); if(!name){ toast('Bitte eine Bezeichnung angeben','warn'); return; }
   const kind=CC_KINDS[val('cc_kind')]?val('cc_kind'):'sonstiges';
-  const colEl=document.querySelector('input[name=cc_color]:checked');
-  const obj={ name, kind, currency:val('cc_cur')==='CHF'?'CHF':'EUR', propertyId:kind==='immobilie'?val('cc_prop'):'', color:colEl?colEl.value:ccNextColor(db), keywords:val('cc_kw'), notes:val('cc_notes') };
+  const obj={ name, kind, currency:val('cc_cur')==='CHF'?'CHF':'EUR', propertyId:kind==='immobilie'?val('cc_prop'):'', color:ccFarbeGewaehlt()||ccNextColor(db,kind), keywords:val('cc_kw'), notes:val('cc_notes') };
   const ae=document.getElementById('cc_arch'); if(ae) obj.archived=ae.checked;
   if(obj.propertyId){ const other=(db.costCenters||[]).find(c=>c.propertyId===obj.propertyId&&c.id!==id); if(other){ toast('Diese Immobilie ist bereits mit „'+other.name+'" verknüpft','warn'); return; } }
   if(id){ const c=ccById(id); if(!c) return; const oldProp=c.propertyId; Object.assign(c,obj); if(oldProp!==c.propertyId){ (db.taxdocs||[]).forEach(d=>{ if(d.costCenterId===c.id) d.propertyId=c.propertyId||''; }); if(oldProp&&!c.propertyId) db.settings.ccDismissed=[...new Set([...(db.settings.ccDismissed||[]),oldProp])]; } }
@@ -5943,7 +6041,7 @@ function openIphoneGuide(){
       <ol>
         <li>Den QR-Code mit der <b>iPhone-Kamera</b> scannen und den Link in <b>Safari</b> öffnen.</li>
         <li>In Safari <b>Teilen</b> <span class="en">(Quadrat mit Pfeil)</span> › <b>Zum Home-Bildschirm</b> › <b>Hinzufügen</b>. Auf dem Home-Bildschirm erscheint „Beleg".</li>
-        <li>Fertig. Deine Kostenstellen und Projekte sind schon eingetragen. Kommen später neue dazu, klick unten auf „Link kopieren" und füg ihn auf dem iPhone in „Beleg" unter dem Zahnrad ein. So bleiben gespeicherte Belege erhalten.</li>
+        <li>Fertig. Deine Kostenstellen und Projekte sind mit ihren Farben schon eingetragen. Kommen später neue dazu oder änderst du eine Farbe, klick unten auf „Link kopieren" und füg ihn auf dem iPhone in „Beleg" unter dem Zahnrad ein. So bleiben gespeicherte Belege erhalten.</li>
       </ol>
     </div>
     <div class="copy" style="align-items:center"><code id="gd_link" style="flex:1;word-break:break-all"></code><button type="button" class="btn ghost sm" onclick="copyCapLink()">Link kopieren</button></div>
@@ -6058,9 +6156,9 @@ function openItemsHTML(){
   const groups={}; open.filter(d=>d.payee).forEach(d=>{ (groups[d.payee]=groups[d.payee]||[]).push(d); });
   const bills=open.filter(d=>!d.payee).sort((a,b)=>(a.dueDate||'9999').localeCompare(b.dueDate||'9999'));
   const gHTML=Object.keys(groups).map(p=>{ const ds=groups[p]; const oldest=ds.map(d=>d.date||'').filter(Boolean).sort()[0];
-    return `<div class="op-row"><div class="op-main"><b>Erstattung an ${esc(p)}</b><span>${ds.length} ${ds.length===1?'Posten':'Posten'}${oldest?' · ältester vom '+fmtDate(oldest):''}</span></div><div class="op-amt">${fmtSums(sumByCur(ds))}</div><button class="btn primary sm" onclick="openSettle('${encodeURIComponent(p)}')">Erstattung erfassen</button></div>`; }).join('');
+    const ks=[...new Set(ds.map(d=>d.costCenterId||''))]; return `<div class="op-row">${ks.length>1?zg({kind:'sonstiges'},'l'):zgId(ks[0],'l')||zgOhne('l')}<div class="op-main"><b>Erstattung an ${esc(p)}</b><span>${ds.length} ${ds.length===1?'Posten':'Posten'}${oldest?' · ältester vom '+fmtDate(oldest):''}</span></div><div class="op-amt">${fmtSums(sumByCur(ds))}</div><button class="btn primary sm" onclick="openSettle('${encodeURIComponent(p)}')">Erstattung erfassen</button></div>`; }).join('');
   const bHTML=bills.slice(0,5).map(d=>{ const dd=d.dueDate?daysUntil(new Date(d.dueDate+'T00:00:00')):null;
-    return `<div class="op-row"><div class="op-main"><b>${esc(d.title||'Beleg')}</b><span>${d.dueDate?('fällig '+fmtDate(d.dueDate)+(dd<0?' · <em class="tag st-over" style="font-style:normal">überfällig</em>':' · '+relText(dd))):'ohne Fälligkeit'}${d.costCenterId?' · '+esc(ccName(d.costCenterId)):''}</span></div><div class="op-amt">${fmtN(+d.amount||0,d.currency||'EUR')}</div><button class="btn ghost sm" onclick="markPaid('${d.id}')">✓ Bezahlt</button></div>`; }).join('');
+    return `<div class="op-row">${zgId(d.costCenterId,'l')||zgOhne('l')}<div class="op-main"><b>${esc(d.title||'Beleg')}</b><span>${d.dueDate?('fällig '+fmtDate(d.dueDate)+(dd<0?' · <em class="tag st-over" style="font-style:normal">überfällig</em>':' · '+relText(dd))):'ohne Fälligkeit'}${d.costCenterId?' · '+esc(ccName(d.costCenterId)):''}</span></div><div class="op-amt">${fmtN(+d.amount||0,d.currency||'EUR')}</div><button class="btn ghost sm" onclick="markPaid('${d.id}')">✓ Bezahlt</button></div>`; }).join('');
   return `<div class="panel op"><div class="panel-head"><h3>Offene Posten</h3><span class="hint">${open.length} offen${bills.length>5?` · <a href="#" onclick="event.preventDefault();state.taxPaid='open';state.taxYear='all';render()">alle anzeigen</a>`:''}</span></div><div class="panel-body" style="padding:4px 18px 8px">${gHTML}${bHTML}</div></div>`;
 }
 
@@ -6070,7 +6168,7 @@ function openSettle(enc){
   const payee=decodeURIComponent(enc); const ds=settleDocs(payee);
   if(!ds.length){ toast('Keine offenen Posten für '+payee,'warn'); return; }
   openModal(modalShell('Erstattung an '+esc(payee),`
-    <div class="settle-list">${ds.map(d=>`<label class="settle-row"><input type="checkbox" class="st_on" value="${d.id}" checked onchange="settleSum()"><span class="sd">${fmtDate(d.date)}</span><span class="st">${esc(d.title||'Beleg')}${d.costCenterId?`<small>${esc(ccName(d.costCenterId))}${d.projectId?' › '+esc(prjName(d.projectId)):''}</small>`:''}</span><span class="sa">${fmtN(+d.amount||0,d.currency||'EUR')}</span></label>`).join('')}</div>
+    <div class="settle-list">${ds.map(d=>`<label class="settle-row"><input type="checkbox" class="st_on" value="${d.id}" checked onchange="settleSum()"><span class="sd">${fmtDate(d.date)}</span><span class="st">${esc(d.title||'Beleg')}${d.costCenterId?`<small>${zgId(d.costCenterId,'s')}${esc(ccName(d.costCenterId))}${d.projectId?' › '+esc(prjName(d.projectId)):''}</small>`:''}</span><span class="sa">${fmtN(+d.amount||0,d.currency||'EUR')}</span></label>`).join('')}</div>
     <div class="settle-total">Summe: <b id="st_sum">${fmtSums(sumByCur(ds))}</b></div>
     <div class="fg-row">
       ${field('st_date','Überwiesen am',todayISO(),{type:'date'})}
@@ -6122,7 +6220,7 @@ function saveSettle(enc){
 
 /* ---------- iPhone-App „Beleg": Einrichtungs-Link und QR-Code ---------- */
 function capConfig(){
-  const cc=ccList().map(c=>[ibSafeName(c.name),c.currency||'',c.kind]);
+  const cc=ccList().map(c=>[ibSafeName(c.name),c.currency||'',c.kind,ccFarbe(c).slice(1)]);
   const pj=(db.projects||[]).filter(p=>p.status!=='abgeschlossen').map(p=>[ibSafeName(p.name),p.costCenterId?ibSafeName(ccName(p.costCenterId)):'']);
   const el=parentsCcId();
   return { v:1, t:Date.now(), cc, pj, el:el?ibSafeName(ccName(el)):'', en:parentsName(), sr:+(db.settings&&db.settings.parentsRate)||0 };
@@ -6210,9 +6308,9 @@ function radarActs(it){
 function radarDone(id){ const t=db.tasks.find(x=>x.id===id); if(!t) return; t.done=true; t.doneAt=todayISO(); save(); render(); toastUndo('Erledigt: '+(t.title||'Aufgabe'),()=>{ t.done=false; t.doneAt=null; save(); render(); }); }
 function radarDelEvent(id){ const i=(db.events||[]).findIndex(x=>x.id===id); if(i<0) return; const e=db.events[i]; db.events.splice(i,1); save(); render(); toastUndo('Termin gelöscht: '+(e.title||'Termin'),()=>{ db.events.splice(Math.min(i,db.events.length),0,e); save(); render(); }); }
 function upcomingLedger(items){
-  rentOverdue().slice(0,12).forEach(o=>{ const c=leaseCur(o.l); items.push({ date:new Date(o.s.due+'T00:00:00'), title:'Miete überfällig: '+o.l.tenant+', '+ymLabel(o.ym), desc:fmtN(o.s.rest,c)+' · '+leaseWhere(o.l), country:c==='CHF'?'ch':'de', kind:'rent', go:'immobilien' }); });
-  (db.properties||[]).forEach(p=>nkOpen(p).forEach(k=>items.push({ date:k.frist, title:'Nebenkostenabrechnung '+k.label+': '+p.name, desc:'muss bis dahin beim Mieter sein (§ 556 Abs. 3 BGB)', country:'de', kind:'nk', go:'immobilien' })));
-  (db.taxdocs||[]).forEach(d=>{ if(d.paid===false&&d.dueDate&&!d.payee) items.push({ date:new Date(d.dueDate+'T00:00:00'), title:'Rechnung fällig: '+(d.title||'Beleg'), desc:fmtN(+d.amount||0,d.currency||'EUR')+(d.costCenterId?' · '+ccName(d.costCenterId):''), country:d.country||null, kind:'bill', go:'steuer', id:d.id }); });
+  rentOverdue().slice(0,12).forEach(o=>{ const c=leaseCur(o.l); items.push({ date:new Date(o.s.due+'T00:00:00'), title:'Miete überfällig: '+o.l.tenant+', '+ymLabel(o.ym), desc:fmtN(o.s.rest,c)+' · '+leaseWhere(o.l), country:c==='CHF'?'ch':'de', kind:'rent', go:'immobilien', zg:ccForProperty((leaseProp(o.l)||{}).id)||{kind:'immobilie'} }); });
+  (db.properties||[]).forEach(p=>nkOpen(p).forEach(k=>items.push({ date:k.frist, title:'Nebenkostenabrechnung '+k.label+': '+p.name, desc:'muss bis dahin beim Mieter sein (§ 556 Abs. 3 BGB)', country:'de', kind:'nk', go:'immobilien', zg:ccForProperty(p.id)||{kind:'immobilie'} })));
+  (db.taxdocs||[]).forEach(d=>{ if(d.paid===false&&d.dueDate&&!d.payee) items.push({ date:new Date(d.dueDate+'T00:00:00'), title:'Rechnung fällig: '+(d.title||'Beleg'), desc:fmtN(+d.amount||0,d.currency||'EUR')+(d.costCenterId?' · '+ccName(d.costCenterId):''), country:d.country||null, kind:'bill', go:'steuer', id:d.id, zg:ccById(d.costCenterId) }); });
   const g={}; (db.taxdocs||[]).forEach(d=>{ if(d.paid===false&&d.payee) (g[d.payee]=g[d.payee]||[]).push(d); });
   Object.keys(g).forEach(p=>{ const ds=g[p]; const oldest=ds.map(d=>d.date||todayISO()).sort()[0]; const when=new Date(ibAddDays(oldest,30)+'T00:00:00'); items.push({ date:when, title:'Erstattung an '+p+' offen', desc:ds.length+' Posten · '+fmtSums(sumByCur(ds)), country:null, kind:'settle', go:'steuer', id:p }); });
 }
@@ -6240,6 +6338,7 @@ function jrYears(){ const cy=String(new Date().getFullYear()); const ys=[...new 
 function jrDefaultYear(){ const now=new Date(), prev=String(now.getFullYear()-1); return now.getMonth()<6&&((db.taxdocs||[]).some(d=>jrDocYear(d)===prev)||rateJahre().includes(prev))?prev:String(now.getFullYear()); }
 function jrObjKey(d){ const c=ccById(d.costCenterId); if(c&&c.kind==='immobilie') return c.id; if(d.propertyId&&(db.properties||[]).some(p=>p.id===d.propertyId)){ const c2=ccForProperty(d.propertyId); return c2?c2.id:'p:'+d.propertyId; } return ''; }
 function jrObjProp(k){ const pid=!k?'':(k.startsWith('p:')?k.slice(2):((ccById(k)||{}).propertyId||'')); return pid?((db.properties||[]).find(p=>p.id===pid)||null):null; }
+function jrObjZg(k,g){ return !k?'':k.startsWith('p:')?zgProp(k.slice(2),g):zgId(k,g); }
 function jrObjName(k){ if(!k) return 'Ohne Objektzuordnung'; if(k.startsWith('p:')){ const p=jrObjProp(k); return p?p.name:'Objekt'; } return ccName(k)||'Objekt'; }
 function jrLine(key,label,unit,o){ return Object.assign({key,label,unit,mon:new Array(13).fill(0),sum:0,n:0,docs:[]},o||{}); }
 function jrGroup(docs,keyOf,labelOf,mi,prefix,o){
@@ -6302,7 +6401,7 @@ function jrModel(y,paidOnly){
   const costDocs=docs.filter(d=>d.category!=='einnahme');
   const ccLines=[];
   ccList(true).forEach(c=>{ const cds=costDocs.filter(d=>d.costCenterId===c.id); if(!cds.length) return;
-    ccLines.push(...jrGroup(cds,()=>c.id,()=>c.name,mi,'cc',{color:c.color}));
+    ccLines.push(...jrGroup(cds,()=>c.id,()=>c.name,mi,'cc',{zg:c.id}));
     (db.projects||[]).filter(p=>p.costCenterId===c.id).forEach(p=>ccLines.push(...jrGroup(cds.filter(d=>d.projectId===p.id),()=>p.id,()=>'› '+p.name,mi,'pj',{info:true,indent:true}))); });
   const noCc=costDocs.filter(d=>!d.costCenterId||!ccById(d.costCenterId));
   if(noCc.length){ ccLines.push(...jrGroup(noCc,()=>'none',()=>'ohne Kostenstelle',mi,'cc'));
@@ -6364,7 +6463,7 @@ function jrCell(v,unit){ if(Math.abs(v)<0.005) return ''; if(unit==='km') return
 function jrSumTxt(v,unit){ return unit==='km'?fmtKm(v)+' km':fmtN(v,unit); }
 function jrDocList(ds,o){
   const s=[...ds].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-  return `<div class="jr-docs">${s.map(d=>`<div class="jr-doc"${o&&o.print?'':` onclick="event.stopPropagation();openTaxdoc('${d.id}')"`}><span class="d">${fmtDate(d.date)}</span><span class="n">${esc(d.title||'Beleg')}${d.costCenterId||d.projectId?`<small>${esc([ccName(d.costCenterId),prjName(d.projectId)].filter(Boolean).join(' › '))}</small>`:''}</span><span class="g">${d.paid===false?`<span class="tag st-open">${d.payee?'zu erstatten':'offen'}</span>`:''}${(d.attachments||[]).length||d.leaseId?'':'<span class="tag muted">ohne Datei</span>'}</span><span class="a num">${fmtN(+d.amount||0,d.currency||'EUR')}</span></div>`).join('')}</div>`;
+  return `<div class="jr-docs">${s.map(d=>`<div class="jr-doc"${o&&o.print?'':` onclick="event.stopPropagation();openTaxdoc('${d.id}')"`}><span class="d">${fmtDate(d.date)}</span><span class="n">${esc(d.title||'Beleg')}${d.costCenterId||d.projectId?`<small>${zgId(d.costCenterId,'s')}${esc([ccName(d.costCenterId),prjName(d.projectId)].filter(Boolean).join(' › '))}</small>`:''}</span><span class="g">${d.paid===false?`<span class="tag st-open">${d.payee?'zu erstatten':'offen'}</span>`:''}${(d.attachments||[]).length||d.leaseId?'':'<span class="tag muted">ohne Datei</span>'}</span><span class="a num">${fmtN(+d.amount||0,d.currency||'EUR')}</span></div>`).join('')}</div>`;
 }
 function jrTable(lines,months,o){
   o=o||{}; if(!lines.length) return '';
@@ -6382,7 +6481,7 @@ function jrTable(lines,months,o){
     const cells=months?l.mon.slice(0,extra?13:12).map((v,i)=>`<td class="r num"${max&&v>0&&i<12?` style="background:rgba(0,118,141,${(0.05+0.17*v/max).toFixed(3)})"`:''}>${jrCell(v,l.unit)}</td>`).join('')
                       :`<td class="r num c">${l.total||l.result?'':(l.n||'')}</td>`;
     const sc=l.result?(l.sum<-0.004?' neg':l.sum>0.004?' pos':''):'';
-    return `<tr class="${cls}"${can?` onclick="jrToggle('${encodeURIComponent(l.key)}')" title="Belege anzeigen"`:''}><td class="jl">${can?'<span class="car"></span>':''}${l.color?`<span class="jr-dot" style="background:${l.color}"></span>`:''}${esc(l.label)}${tag(l)}</td>${cells}<td class="r num s${sc}">${jrSumTxt(l.sum,l.unit)}</td></tr>${open?`<tr class="jr-det"><td colspan="${nCol}">${jrDocList(l.docs)}</td></tr>`:''}`;
+    return `<tr class="${cls}"${can?` onclick="jrToggle('${encodeURIComponent(l.key)}')" title="Belege anzeigen"`:''}><td class="jl">${can?'<span class="car"></span>':''}${l.zg?zgId(l.zg,'s'):''}${esc(l.label)}${tag(l)}</td>${cells}<td class="r num s${sc}">${jrSumTxt(l.sum,l.unit)}</td></tr>${open?`<tr class="jr-det"><td colspan="${nCol}">${jrDocList(l.docs)}</td></tr>`:''}`;
   }).join('');
   return `<div class="jr-tw"><table class="jr-t${months?' mon':''}"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -6429,7 +6528,7 @@ function viewJahr(){
   const y=state.jrYear, months=state.jrMode==='monate', M=jrModel(y,state.jrPaid!==false), k=M.kpi;
   const seg=(cur,opts,fn)=>`<div class="seg">${opts.map(([v,l,t])=>`<button class="${cur===v?'on':''}" onclick="${fn}('${v}')"${t?` title="${t}"`:''}>${l}</button>`).join('')}</div>`;
   const panel=(title,form,body,extra)=>`<div class="panel jr-p"><div class="panel-head"><h2>${title}</h2>${form?`<span class="jr-form">${form}</span>`:''}</div><div class="panel-body">${body}</div>${extra||''}</div>`;
-  const objHTML=M.objects.map(o=>panel(`<span class="pin"></span>${esc(o.name)}`,'Anlage V'+(o.addr?' · '+esc(o.addr):''),
+  const objHTML=M.objects.map(o=>panel(`${jrObjZg(o.key,'l')||'<span class="pin" style="background:var(--muted)"></span>'}${esc(o.name)}`,'Anlage V'+(o.addr?' · '+esc(o.addr):''),
       o.lines.length?jrTable(o.lines,months):`<div class="jr-empty">Keine Vermietungs-Belege ${M.paidOnly?'(bezahlt) ':''}in ${y}.</div>`,
       o.nTrips?`<div class="jr-foot">Fahrten zum Objekt laut Fahrtenbuch: ${o.nTrips} · <b>${fmtKm(o.km)} km</b></div>`:'')).join('');
   const deL=jrCountryLines('de',M.countries.de), chL=jrCountryLines('ch',M.countries.ch);
@@ -6510,7 +6609,7 @@ function jrPrintHTML(M,o){
   const sums=(s,neg)=>{ const e=Object.entries(s).filter(([,v])=>Math.abs(v)>0.004); return e.length?e.map(([c,v])=>`<span class="${neg&&v<0?'neg':''}">${fmtN(v,c)}</span>`).join('<br>'):'—'; };
   let h=`<header class="jp-h"><div><div class="jp-k">Jahresübersicht für die Steuererklärung</div><h1>Steuerjahr ${y}</h1>${name?`<div class="jp-n">${esc(name)}</div>`:''}</div><div class="jp-m">Stand ${fmtDateLong(todayISO())}<br>${M.paidOnly?'Bezahlte Belege (Abflussprinzip)':'Alle Belege inkl. offener Posten'}<br>${M.docs.length} Belege · Monate nach Belegdatum</div></header>`;
   h+=`<table class="jp-kpi"><tr><td><small>Steuerliche Kosten</small>${sums(M.kpi.cost)}</td><td><small>Einnahmen Vermietung</small>${sums(M.kpi.inc)}</td><td><small>Ergebnis Vermietung</small>${sums(M.kpi.res,true)}</td><td><small>Offene Posten ${M.paidOnly?'(nicht enthalten)':'(enthalten)'}</small>${sums(M.kpi.open)}</td></tr></table>`;
-  M.objects.forEach(ob=>{ h+=sec('Anlage V · '+esc(ob.name),esc(ob.addr),(ob.lines.length?t(ob.lines):'<p class="jp-e">Keine Vermietungs-Belege.</p>')+(ob.nTrips?`<p class="jp-f">Fahrten zum Objekt laut Fahrtenbuch: ${ob.nTrips} · ${fmtKm(ob.km)} km</p>`:'')); });
+  M.objects.forEach(ob=>{ h+=sec('<b>'+jrObjZg(ob.key)+'Anlage V · '+esc(ob.name)+'</b>',esc(ob.addr),(ob.lines.length?t(ob.lines):'<p class="jp-e">Keine Vermietungs-Belege.</p>')+(ob.nTrips?`<p class="jp-f">Fahrten zum Objekt laut Fahrtenbuch: ${ob.nTrips} · ${fmtKm(ob.km)} km</p>`:'')); });
   const deL=jrCountryLines('de',M.countries.de), chL=jrCountryLines('ch',M.countries.ch);
   if(deL.length) h+=sec('Deutschland','Einkommensteuererklärung',t(deL));
   if(chL.length) h+=sec('Schweiz','Steuererklärung',t(chL));
